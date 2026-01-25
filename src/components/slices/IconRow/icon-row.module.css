@@ -1,0 +1,10 @@
+.icon {
+	& [data-backer] {
+		mask-image: var(--icon-mask-image);
+		mask-size: contain;
+
+		div {
+			filter: blur(10px);
+		}
+	}
+}

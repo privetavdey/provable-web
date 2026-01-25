@@ -1,0 +1,27 @@
+.text-with-image {
+  &:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  &:last-of-type {
+    margin-bottom: 9.6rem;
+  }
+}
+
+@keyframes scrollPattern {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animated-image {
+  animation: scrollPattern 20s linear infinite;
+}
+
+.animated-image img {
+  width: 100%;
+  min-width: 100%;
+}

@@ -1,0 +1,15 @@
+.logo-row {
+	@media screen and (min-width: 1024px) {
+		[data-logo]:nth-child(4) [data-line-row] {
+			padding-right: 0 !important;
+		}
+	}
+
+	[data-logo]:nth-child(2) [data-line-row] {
+		padding-right: 0 !important;
+	}
+
+	[data-logo][data-unfinished-row="true"] [data-line-row] {
+		display: none;
+	}
+}
