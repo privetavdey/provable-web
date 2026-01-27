@@ -9,7 +9,7 @@ import useResize from "@/lib/hooks/useResize";
 import { Resizer } from "@/lib/resize";
 
 export default function MobileNavPanel({ components }: { components: any }) {
-	const { activePanel, menuOpen } = useMenuStore();
+	const { menuOpen } = useMenuStore();
 	const lenis = useLenis();
 	const year = new Date().getFullYear();
 

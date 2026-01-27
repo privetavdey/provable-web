@@ -7,7 +7,7 @@ export default function Intersecting({
 }: {
 	children: React.ReactNode;
 }) {
-	const { ref } = useIntersection((inView) => {
+	const { ref } = useIntersection((_inView) => {
 		// console.log("inView", inView);
 	});
 

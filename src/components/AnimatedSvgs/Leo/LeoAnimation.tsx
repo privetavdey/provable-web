@@ -1,15 +1,4 @@
-import { useScreenStore } from "@/stores/screenStore";
-
 export default function LeoAnimation() {
-	const { device } = useScreenStore();
-
-	const props = {
-		type: "image/svg+xml",
-		className:
-			"!pointer-events-none relative z-1 !select-none [&_*]:!pointer-events-none [&_*]:!select-none",
-		title: "Leo",
-	};
-
 	return (
 		<div>
 			<div className="absolute inset-0 z-2 !pointer-events-auto" />

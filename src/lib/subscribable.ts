@@ -21,6 +21,8 @@ export class Subscribable {
 	}
 
 	notify(data) {
-		this.subscribers.forEach((sub) => sub.callback(data));
+		this.subscribers.forEach((sub) => {
+			sub.callback(data);
+		});
 	}
 }

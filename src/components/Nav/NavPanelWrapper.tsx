@@ -8,7 +8,7 @@ export default function NavPanelWrapper({
 	children: React.ReactNode;
 	index: number;
 }) {
-	const { activePanel, menuOpen } = useMenuStore();
+	const { activePanel } = useMenuStore();
 
 	return (
 		<div
