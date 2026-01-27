@@ -4,7 +4,10 @@ import cx from "classix";
 export default function NavPanelWrapper({
 	children,
 	index,
-}: { children: React.ReactNode; index: number }) {
+}: {
+	children: React.ReactNode;
+	index: number;
+}) {
 	const { activePanel, menuOpen } = useMenuStore();
 
 	return (

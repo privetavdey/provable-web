@@ -2,7 +2,7 @@ import Tempus from "tempus";
 
 interface UseRafOptions {
 	priority?: number;
-  fps?: number;
+	fps?: number;
 }
 
 export default function useRaf(

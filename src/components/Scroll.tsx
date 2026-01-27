@@ -8,30 +8,30 @@ import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect, useRef } from "react";
 
 interface ScrollProps {
-  children: React.ReactNode;
+	children: React.ReactNode;
 }
 
 export default function Scroll({ children }: ScrollProps) {
-  const lenisRef = useRef<any>(null);
-  const lenis = useLenis();
+	const lenisRef = useRef<any>(null);
+	const lenis = useLenis();
 
-  const { setSize } = useScreenStore();
+	const { setSize } = useScreenStore();
 
-  const updateScrollbar = () => {
-    const delta = window.innerWidth - document.body.clientWidth;
-    setCssVariable("--scrollbar", `${delta}px`);
-  };
+	const updateScrollbar = () => {
+		const delta = window.innerWidth - document.body.clientWidth;
+		setCssVariable("--scrollbar", `${delta}px`);
+	};
 
-  useResize(() => {
-    updateScrollbar();
-  });
-  useEffect(updateScrollbar, []);
+	useResize(() => {
+		updateScrollbar();
+	});
+	useEffect(updateScrollbar, []);
 
-  useRaf(lenis?.raf || (() => {}));
+	useRaf(lenis?.raf || (() => {}));
 
-  return (
-    <ReactLenis root options={{ autoRaf: false }} ref={lenisRef}>
-      {children}
-    </ReactLenis>
-  );
+	return (
+		<ReactLenis root options={{ autoRaf: false }} ref={lenisRef}>
+			{children}
+		</ReactLenis>
+	);
 }

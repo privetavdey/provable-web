@@ -1,7 +1,9 @@
 export default function GalileoLogo({
 	className,
 	...rest
-}: { className: string }) {
+}: {
+	className: string;
+}) {
 	return (
 		<svg
 			width="49"

@@ -2,7 +2,7 @@ export class Subscribable {
 	static subscribers = [];
 
 	static subscribe(cb) {
-		this.subscribers.push(cb);
+		Subscribable.subscribers.push(cb);
 	}
 
 	add(callback, priority = 0, id = Symbol()) {

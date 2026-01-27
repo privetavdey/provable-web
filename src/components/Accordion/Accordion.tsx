@@ -1,6 +1,5 @@
 import styles from "./accordion.module.css";
 import cx from "classix";
-import Button from "../Button";
 import type { ReactNode } from "react";
 import ArrowRight from "../ArrowRight";
 

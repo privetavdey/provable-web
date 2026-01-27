@@ -3,13 +3,13 @@
 import { useIntersection } from "@/lib/hooks/useIntersection";
 
 export default function Intersecting({
-  children,
+	children,
 }: {
-  children: React.ReactNode;
+	children: React.ReactNode;
 }) {
-  const { ref } = useIntersection((inView) => {
-    // console.log("inView", inView);
-  });
+	const { ref } = useIntersection((inView) => {
+		// console.log("inView", inView);
+	});
 
-  return <div ref={ref as React.RefObject<HTMLDivElement>}>{children}</div>;
+	return <div ref={ref as React.RefObject<HTMLDivElement>}>{children}</div>;
 }

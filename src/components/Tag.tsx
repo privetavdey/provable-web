@@ -4,7 +4,11 @@ export default function Tag({
 	icon,
 	label,
 	className,
-}: { icon: string; label: string; className?: string }) {
+}: {
+	icon: string;
+	label: string;
+	className?: string;
+}) {
 	return (
 		<div
 			data-tag

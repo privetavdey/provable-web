@@ -4,7 +4,9 @@ import Cross from "../Icons/Cross";
 
 export default function MenuButton({
 	isScrolledDown,
-}: { isScrolledDown: boolean }) {
+}: {
+	isScrolledDown: boolean;
+}) {
 	const { menuOpen, setMenuOpen } = useMenuStore();
 
 	const handleClick = () => {

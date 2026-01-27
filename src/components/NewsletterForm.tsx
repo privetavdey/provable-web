@@ -16,10 +16,7 @@ export default function NewsletterForm({
 	};
 
 	return (
-		<form
-			className="flex gap-8 lg:w-auto w-full"
-			onSubmit={handleSubmit}
-		>
+		<form className="flex gap-8 lg:w-auto w-full" onSubmit={handleSubmit}>
 			<TextInput placeholder="My@Email.com" className="w-full md:w-320" />
 			<Button hideIcon label="Subscribe" type="submit" />
 		</form>

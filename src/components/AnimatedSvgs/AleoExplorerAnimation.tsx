@@ -4,7 +4,9 @@ import Tag from "../Tag";
 
 export default function AleoExplorerAnimation({
 	tags,
-}: { tags: { label: string; icon: string }[] }) {
+}: {
+	tags: { label: string; icon: string }[];
+}) {
 	return (
 		<div className="relative z-2 grid grid-cols-2 md:block">
 			{tags?.[0] && (

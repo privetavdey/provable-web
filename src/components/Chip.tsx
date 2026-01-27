@@ -1,7 +1,10 @@
 export default function Chip({
 	label,
 	tag = "li",
-}: { label: string; tag?: "li" | "div" }) {
+}: {
+	label: string;
+	tag?: "li" | "div";
+}) {
 	const Component = tag;
 
 	return (

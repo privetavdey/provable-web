@@ -8,4 +8,3 @@ export default function ContentPage({ slices }: { slices: any[] }) {
 		</main>
 	);
 }
- 

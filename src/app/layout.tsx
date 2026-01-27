@@ -11,21 +11,21 @@ import { StaggerProvider } from "@/lib/animation";
 export const metadata = baseMetadata;
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <body
-        className={`antialiased ${fontVariables} font-sans text-offblack bg-[#F4F4F4] text-16`}
-      >
-        <StaggerProvider>
-          <Navbar />
-          <Scroll>{children}</Scroll>
-          <Footer />
-        </StaggerProvider>
-      </body>
-    </html>
-  );
+	return (
+		<html lang="en">
+			<body
+				className={`antialiased ${fontVariables} font-sans text-offblack bg-[#F4F4F4] text-16`}
+			>
+				<StaggerProvider>
+					<Navbar />
+					<Scroll>{children}</Scroll>
+					<Footer />
+				</StaggerProvider>
+			</body>
+		</html>
+	);
 }
