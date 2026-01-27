@@ -5,7 +5,6 @@ import HeadingGroup from "../HeadingGroup";
 import HorizontalScroll from "../HorizontalScroll";
 import LineArrangement from "../LineArrangement";
 import LinkGridItem from "../LinkGridItem";
-import ResponsiveImage from "../ResponsiveImage";
 import Slice from "../Slice";
 import LeoLogo from "../Icons/LeoLogo";
 

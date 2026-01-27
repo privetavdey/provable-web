@@ -34,7 +34,7 @@ export default function MobileNavPanel({ components }: { components: any }) {
 			)}
 		>
 			<div>
-				{data.navbar.panels.map((panel, index) => (
+				{data.navbar.panels.map((panel) => (
 					<Accordion
 						name="nav-panel"
 						title={panel.label}

@@ -1,8 +1,6 @@
 "use client";
 
-import cx from "classix";
 import Slice from "../../Slice";
-import styles from "./icon-row.module.css";
 import IconRowItem from "./IconRowItem";
 
 export default function IconRow({

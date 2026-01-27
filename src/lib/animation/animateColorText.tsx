@@ -59,7 +59,7 @@ export function useAnimateColorText(options: AnimateColorTextOptions = {}) {
 	const { ref } = useBaseAnimation(
 		{ intersection: intersectionOptions, stagger: staggerOptions },
 		{
-			onEnter: (element, staggerDelay = 0) => {
+			onEnter: (_element, staggerDelay = 0) => {
 				if (!split.current || !split.current.chars) return;
 
 				gsap.set(split.current.chars, {
@@ -108,7 +108,7 @@ export function useAnimateColorText(options: AnimateColorTextOptions = {}) {
 					delay: totalDelay + 0.15,
 				});
 			},
-			onExit: (element) => {
+			onExit: (_element) => {
 				if (!split.current || !split.current.chars) return;
 
 				gsap.killTweensOf(split.current.chars);
@@ -172,7 +172,7 @@ export function useAnimateColorText(options: AnimateColorTextOptions = {}) {
 					});
 				}
 			},
-			onCleanup: (element) => {
+			onCleanup: (_element) => {
 				if (split.current) {
 					gsap.killTweensOf(split.current.chars);
 					// Revert SplitText to clean up DOM nodes and prevent memory leaks

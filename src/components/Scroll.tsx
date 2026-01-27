@@ -15,7 +15,7 @@ export default function Scroll({ children }: ScrollProps) {
 	const lenisRef = useRef<any>(null);
 	const lenis = useLenis();
 
-	const { setSize } = useScreenStore();
+	const { setSize: _setSize } = useScreenStore();
 
 	const updateScrollbar = () => {
 		const delta = window.innerWidth - document.body.clientWidth;

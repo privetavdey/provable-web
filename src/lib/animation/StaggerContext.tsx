@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { createContext, useContext, useRef, useCallback } from "react";
+import { createContext, useRef, useCallback } from "react";
 
 interface ElementPosition {
 	id: string;

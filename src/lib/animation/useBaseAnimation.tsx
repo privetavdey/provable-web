@@ -21,7 +21,7 @@ interface BaseAnimationOptions {
 	};
 }
 
-export function useBaseAnimation<T = any>(
+export function useBaseAnimation(
 	options: BaseAnimationOptions = {},
 	callbacks: {
 		onEnter: (element: Element, staggerDelay?: number) => void;

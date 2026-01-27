@@ -112,7 +112,7 @@ export const isHighDPIDevice = (): boolean => {
  */
 export const getPerformanceSettings = () => {
 	const isMobile = isMobileDevice();
-	const isHighDPI = isHighDPIDevice();
+	const _isHighDPI = isHighDPIDevice();
 
 	return {
 		// Reduce DPR on mobile for better performance

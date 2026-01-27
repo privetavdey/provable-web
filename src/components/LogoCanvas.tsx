@@ -7,7 +7,6 @@ import { useAnimateAlpha } from "@/lib/animation/animateAlpha";
 import {
 	getCanvasDimensions,
 	setCanvasDimensions,
-	getPerformanceSettings,
 } from "@/lib/webgl/canvasUtils";
 
 interface LogoCanvasProps {
@@ -99,9 +98,6 @@ export default function LogoCanvas({
 			desynchronized: true, // Hint for better performance
 		});
 		if (!ctx) return;
-
-		// Get performance settings for consistent DPR handling
-		const performanceSettings = getPerformanceSettings();
 
 		// Set up canvas size and pre-render images
 		const setupCanvas = () => {

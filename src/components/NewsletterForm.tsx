@@ -7,8 +7,8 @@ interface NewsletterFormProps {
 }
 
 export default function NewsletterForm({
-	heading,
-	blurb,
+	heading: _heading,
+	blurb: _blurb,
 }: NewsletterFormProps) {
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();

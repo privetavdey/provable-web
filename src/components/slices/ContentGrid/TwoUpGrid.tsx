@@ -1,7 +1,6 @@
 "use client";
 
 import ArrowRight from "@/components/ArrowRight";
-import Button from "@/components/Button";
 import Slice from "@/components/Slice";
 import type { ContentfulImage } from "@/types/data";
 import { useAnimateAlpha } from "@/lib/animation/animateAlpha";

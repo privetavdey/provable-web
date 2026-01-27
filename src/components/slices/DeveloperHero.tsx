@@ -1,4 +1,3 @@
-import Slice from "@/components/Slice";
 import type { ContentfulImage } from "@/types/data";
 
 interface DeveloperHeroProps {

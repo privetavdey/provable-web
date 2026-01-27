@@ -38,13 +38,13 @@ export function useAnimateSvgLines(options: AnimateSvgLinesOptions = {}) {
 	const { ref } = useBaseAnimation(
 		{ intersection: intersectionOptions },
 		{
-			onEnter: (element, staggerDelay = 0) => {
+			onEnter: (_element, _staggerDelay = 0) => {
 				// Resume all timelines
 				timelinesRef.current.forEach((timeline) => {
 					timeline.play();
 				});
 			},
-			onExit: (element) => {
+			onExit: (_element) => {
 				// Pause all timelines
 				timelinesRef.current.forEach((timeline) => {
 					timeline.pause();
@@ -115,7 +115,7 @@ export function useAnimateSvgLines(options: AnimateSvgLinesOptions = {}) {
 					timelinesRef.current.push(timeline);
 				});
 			},
-			onCleanup: (element) => {
+			onCleanup: (_element) => {
 				// Kill all timelines
 				timelinesRef.current.forEach((timeline) => {
 					timeline.kill();

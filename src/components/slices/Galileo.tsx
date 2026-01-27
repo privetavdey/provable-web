@@ -14,7 +14,11 @@ interface GalileoProps {
 	};
 }
 
-export default function Galileo({ heading, subheading, button }: GalileoProps) {
+export default function Galileo({
+	heading: _heading,
+	subheading,
+	button,
+}: GalileoProps) {
 	return (
 		<div className="relative">
 			<Slice className="pb-80 lg:pb-150">

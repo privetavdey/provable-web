@@ -1,5 +1,4 @@
 import ContentSections from "@/components/ContentSections";
-import Slice from "../../Slice";
 import ArticlesGrid from "./ArticlesGrid";
 import TwoUpGrid from "./TwoUpGrid";
 

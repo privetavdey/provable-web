@@ -13,7 +13,13 @@ interface CommunityCardsProps {
 	cards: CardProps[];
 }
 
-const Card = ({ href, logo, handle, heading, background }: CardProps) => {
+const Card = ({
+	href: _href,
+	logo,
+	handle,
+	heading,
+	background: _background,
+}: CardProps) => {
 	return (
 		<li className="h-190 w-full md:aspect-[2.5/1] md:w-490 rounded-md relative overflow-hidden bg-black/5">
 			<img

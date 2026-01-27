@@ -1,8 +1,5 @@
 import type { Link } from "@/types/data";
-import Chip from "../Chip";
-import GradientMask from "../GradientMask";
 import HeadingGroup from "../HeadingGroup";
-import ResponsiveImage from "../ResponsiveImage";
 import Slice from "../Slice";
 import AleoLogo from "../Icons/AleoLogo";
 import AleoExplorerAnimation from "../AnimatedSvgs/AleoExplorerAnimation";

@@ -17,7 +17,7 @@ export default function TextWithImage({
 	heading,
 	blurb,
 	cta,
-	secondaryText,
+	secondaryText: _secondaryText,
 	image,
 	subhead,
 }: TextWithImageProps) {

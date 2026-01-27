@@ -1,4 +1,4 @@
-import { useEffect, type DependencyList } from "react";
+import { useEffect } from "react";
 import { Resizer } from "@/lib/resize";
 
 const useResize = (callback: () => void) => {

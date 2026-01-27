@@ -589,7 +589,7 @@ export default {
 						label: "Read more",
 						href: "",
 					},
-					articles: Array.from({ length: 5 }, (_, i) => ({
+					articles: Array.from({ length: 5 }, (_, _i) => ({
 						heading: "Announcing snarkOS v3.6.x",
 						category: "Releases",
 						// thumbnail: "",

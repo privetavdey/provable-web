@@ -27,7 +27,7 @@
 				"noImplicitAnyLet": "warn"
 			},
 			"performance": {
-				"noImgElement": "warn"
+				"noImgElement": "off"
 			},
 			"complexity": {
 				"noImportantStyles": "warn"
