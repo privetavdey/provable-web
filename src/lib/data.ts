@@ -498,16 +498,16 @@ export default {
 							src: "aleo.svg",
 						},
 						{
-							name: "Google Cloud",
-							src: "google-cloud.svg",
+							name: "coinbase",
+							src: "coinbase.svg",
 						},
 						{
 							name: "Forte",
 							src: "forte.svg",
 						},
 						{
-							name: "coinbase",
-							src: "coinbase.svg",
+							name: "Google Cloud",
+							src: "google-cloud.svg",
 						},
 					],
 				},
@@ -520,16 +520,16 @@ export default {
 							src: "a16z.svg",
 						},
 						{
+							name: "Softbank",
+							src: "softbank.svg",
+						},
+						{
+							name: "Kora",
+							src: "kora.svg",
+						},
+						{
 							name: "Coinbase Ventures",
 							src: "coinbase-ventures.svg",
-						},
-						{
-							name: "Variant",
-							src: "variant.svg",
-						},
-						{
-							name: "Tiger Global",
-							src: "tiger.svg",
 						},
 						{
 							name: "Etheral Ventures",
@@ -548,12 +548,12 @@ export default {
 							src: "samsung-next.svg",
 						},
 						{
-							name: "Kora",
-							src: "kora.svg",
+							name: "Variant",
+							src: "variant.svg",
 						},
 						{
-							name: "Softbank",
-							src: "softbank.svg",
+							name: "Tiger Global",
+							src: "tiger.svg",
 						},
 					],
 				},
