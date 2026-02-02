@@ -30,7 +30,11 @@ export default function Leo({ subheading, button, lists, chips }: LeoProps) {
 				</HeadingGroup>
 				<div className="relative">
 					<div className="relative z-2 mt-48 lg:mt-56">
-						<img src="/images/leo/leo_desktop.svg" alt="Leo" />
+						<img
+							src="/images/leo/leo_desktop.svg"
+							alt="Leo"
+							className="mx-auto"
+						/>
 						<GradientMask position="bottom" className="z-3 h-240 lg:h-460" />
 					</div>
 					<HorizontalScroll
