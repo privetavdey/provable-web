@@ -14,7 +14,10 @@ export default function ContentSections({
 	components,
 }: ContentSectionsProps) {
 	return (
-		<div key={sections.map((section) => section._type).join("-")}>
+		<div
+			className="contents"
+			key={sections.map((section) => section._type).join("-")}
+		>
 			{sections.map((section, i) => {
 				const Component = components[section._type];
 				if (!Component) {

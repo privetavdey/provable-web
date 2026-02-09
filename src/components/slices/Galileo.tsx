@@ -21,7 +21,7 @@ export default function Galileo({
 }: GalileoProps) {
 	return (
 		<div className="relative">
-			<Slice className="pb-80 lg:pb-150">
+			<Slice className="pb-80 lg:pb-150 flex flex-col items-center">
 				<HeadingGroup subheading={subheading} button={button}>
 					Experience privacy with
 					<div className="inline-flex ml-20 items-baseline gap-8">
@@ -29,7 +29,7 @@ export default function Galileo({
 						Galileo
 					</div>
 				</HeadingGroup>
-				<div className="mt-48 lg:mt-56">
+				<div className="mt-48 lg:mt-56 w-full">
 					<div className="relative">
 						<GradientMask position="bottom" className="z-3 h-240 lg:h-460" />
 

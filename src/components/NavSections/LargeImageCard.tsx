@@ -14,7 +14,7 @@ export default function LargeImageCard({
 	background,
 }: LargeImageCardProps) {
 	return (
-		<div className="rounded-md overflow-hidden text-white relative min-h-300 max-h-400 flex flex-col justify-between p-24 md:w-490">
+		<div className="rounded-md overflow-hidden text-white relative min-h-300 flex flex-col justify-between p-24 md:w-490">
 			<p className=" relative z-2 text-12-mono font-mono uppercase">
 				{subhead}
 			</p>

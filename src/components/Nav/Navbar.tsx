@@ -9,7 +9,7 @@ import MenuButton from "./MenuButton";
 import cx from "classix";
 import NavLinkGrid from "../NavSections/NavLinkGrid";
 import ContentSections from "../ContentSections";
-import NavPanelWrapper from "./NavPanelWrapper";
+import NavDropdownContainer from "./NavDropdownContainer";
 import { useLenis } from "lenis/react";
 import { screen } from "@/lib/screen";
 import LogoMark from "../LogoMark";
@@ -57,7 +57,10 @@ export default function Navbar() {
 	};
 
 	return (
-		<div className="fixed top-0 left-0 right-0 z-50" onMouseLeave={() => setActivePanel(null)}>
+		<div
+			className="fixed top-0 left-0 right-0 z-50"
+			onMouseLeave={() => setActivePanel(null)}
+		>
 			<nav
 				ref={el}
 				className={cx(
@@ -97,16 +100,15 @@ export default function Navbar() {
 					)}
 				/>
 			</nav>
-			<div className="grid-contain rounded-md bg-white/80 md:bg-transparent md:px-margin-1 overflow-y-auto h-screen md:h-auto md:overflow-y-visible hidden md:block">
-				{data.navbar.panels.map((panel, index) => (
-					<NavPanelWrapper key={panel.label} {...panel} index={index}>
-						<ContentSections
-							sections={panel.sections}
-							components={panelComponents}
-						/>
-					</NavPanelWrapper>
+			<NavDropdownContainer
+				panels={data.navbar.panels.map((panel) => (
+					<ContentSections
+						key={panel.label}
+						sections={panel.sections}
+						components={panelComponents}
+					/>
 				))}
-			</div>
+			/>
 			<MobileNavPanel components={panelComponents} />
 		</div>
 	);

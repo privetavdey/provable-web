@@ -42,3 +42,9 @@ next-env.d.ts
 
 
 __utils
+
+# claude
+CLAUDE.md
+
+# playwright
+test-results/

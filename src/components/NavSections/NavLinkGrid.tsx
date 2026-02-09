@@ -10,6 +10,7 @@ interface NavLinkGridProps {
 	blurb: string;
 	href: string;
 	size: "large" | "small";
+	fullWidth?: boolean;
 	links: {
 		label: string;
 		description: string;
@@ -31,12 +32,19 @@ export default function NavLinkGrid({
 	blurb,
 	href,
 	featured,
+	fullWidth,
 	size = "small",
 }: NavLinkGridProps) {
 	const HeadingWrapper = href ? "a" : "div";
 
 	return (
-		<div className="md:p-8 border-b border-b-black/8 md:border-b-0">
+		<div
+			className={cx(
+				"md:p-8 border-b border-b-black/8 md:border-b-0 flex flex-col",
+				fullWidth && "lg:col-span-full",
+				featured && "justify-between",
+			)}
+		>
 			{(heading || blurb) && (
 				<div className="mb-48 md:mb-58 md:pt-8 md:px-16">
 					{heading && (

@@ -128,15 +128,44 @@ export default {
 	navbar: {
 		cta: {
 			label: "We're hiring",
-			href: "",
+			href: "/careers",
 		},
 		panels: [
+			{
+				label: "Products",
+				sections: [
+					{
+						_type: "linkGrid",
+						heading: "Overview",
+						blurb: "Discover how Provable brings privacy to the world",
+						fullWidth: true,
+						links: [],
+					},
+					{
+						_type: "productCard",
+						heading: "Explorer",
+						blurb: "Let people stay in control of their data.",
+						href: "https://explorer.provable.com/",
+						background: "navigation/wallet-bg.webp",
+						image: "navigation/group-626522.webp",
+						productIcon: "explorer_white",
+					},
+					{
+						_type: "productCard",
+						heading: "Wallet",
+						blurb: "Secure, private and compliant crypto payments by Aleo",
+						href: "",
+						background: "navigation/explorer-bg.webp",
+						image: "navigation/home-shielded.webp",
+						productIcon: "wallet",
+					},
+				],
+			},
 			{
 				label: "Developers",
 				sections: [
 					{
 						_type: "linkGrid",
-
 						heading: "Leo",
 						size: "small",
 						blurb: "A purpose-built language for ZK applications",
@@ -145,92 +174,71 @@ export default {
 								label: "Playground",
 								description:
 									"Interactive environment to write and test Leo code",
+								href: "https://play.leo-lang.org/",
 								icon: "playground",
 							},
 							{
 								label: "Workshop",
 								description: "Hands-on learning resources for ZK programming",
+								href: "https://github.com/ProvableHQ/leo",
 								icon: "workshop",
 							},
 							{
 								label: "Documentation",
 								description: "Comprehensive guides for Leo developers",
+								href: "https://docs.leo-lang.org/",
 								icon: "documentation",
 							},
 						],
 					},
 					{
 						_type: "linkGrid",
-						heading: "Ecosystem overview",
+						heading: "Developer Ecosystem",
 						size: "large",
-						blurb: "Learn more about Provable’s tools for developers",
+						blurb: "Learn more about Provable's tools for developers",
 						links: [
 							{
 								label: "snarkOS",
 								description:
 									"The operating system powering Aleo's private blockchain",
+								href: "https://github.com/ProvableHQ/snarkOS",
 								icon: "snark_os",
 							},
 							{
 								label: "snarkVM",
 								description:
 									"Execute zero-knowledge proofs with efficiency and security",
+								href: "https://github.com/ProvableHQ/snarkVM",
 								icon: "snark_vm",
 							},
 							{
 								label: "SDK",
 								description:
 									"Complete toolkit for building ZK first apps on Aleo",
+								href: "https://github.com/ProvableHQ/sdk",
 								icon: "sdk",
 							},
 							{
 								label: "Wallet Adapter",
 								description: "Connect applications to Aleo wallets seamlessly",
+								href: "https://www.provable.tools/",
 								icon: "wallet_adapter",
 							},
 							{
 								label: "ARCs",
 								description:
 									"Standards ensuring consistent, interoperable applications",
+								href: "https://github.com/ProvableHQ/ARCs",
 								icon: "arcs",
 							},
 							{
 								label: "Explorer",
 								description:
 									"Navigate and analyze activity on the Aleo blockchain",
+								href: "https://explorer.provable.com/",
 								icon: "explorer",
 							},
 						],
-					},
-				],
-			},
-			{
-				label: "Solutions",
-				sections: [
-					{
-						_type: "linkGrid",
-						heading: "Solutions overview",
-						blurb: "Discover how Provable brings privacy to the world",
-						links: [
-							{
-								label: "Identity",
-								description: "Let people stay in control of their data",
-							},
-							{
-								label: "Payments",
-								description: "Secure, private and compliant crypto payments",
-							},
-						],
-					},
-					{
-						_type: "productCard",
-						heading: "Privacy first-hand",
-						blurb:
-							"The most private way to move stablecoins\u2014whether $100 or $100M",
-						href: "/products/leo",
-						background: "galileo/galileo_backer.jpg",
-						image: "galileo_screenshot.png",
-						productIcon: "galileo_logomark",
 					},
 				],
 			},
@@ -239,27 +247,16 @@ export default {
 				sections: [
 					{
 						_type: "linkGrid",
+						heading: "Blog",
+						href: "/blog",
+						blurb: "Stay up to date with ecosystem news",
 						featured: {
 							href: "/blog/galileo-wallet-announcement",
 							category: "Releases",
 							thumbnail: "/images/nav_placeholder.jpg",
 							title: "Announcing snarkOS v3.6.x",
 						},
-						links: [
-							{
-								label: "Blog",
-								description: "Stay up to date with ecosystem news",
-							},
-							{
-								label: "Articles",
-							},
-							{
-								label: "Announcements",
-							},
-							{
-								label: "Releases",
-							},
-						],
+						links: [],
 					},
 					{
 						_type: "communityCards",
@@ -269,14 +266,15 @@ export default {
 								logo: "x.svg",
 								handle: "@ProvableHQ",
 								heading: "Follow us on X",
-								background: "",
+								background: "/images/navigation/Vector.svg",
 							},
 							{
 								type: "discord",
 								href: "https://discord.gg/aleo",
 								logo: "discord.svg",
 								heading: "Join our Discord",
-								background: "",
+								handle: "450K+ members",
+								background: "/images/navigation/Vector.svg",
 							},
 						],
 					},
@@ -287,18 +285,20 @@ export default {
 				sections: [
 					{
 						_type: "linkGrid",
-						heading: "About us",
-						blurb: "Get to know the team, our mission and vision",
-						href: "/this/thing",
+						heading: "Company",
+						blurb: "Building the future of private technology",
 						links: [
 							{
-								label: "Press kit",
+								label: "Careers",
+								href: "/careers",
 							},
 							{
-								label: "Brand guidelines",
+								label: "Terms",
+								href: "/termsofuse",
 							},
 							{
-								label: "Get in touch",
+								label: "Privacy",
+								href: "/privacy",
 							},
 						],
 					},
@@ -306,10 +306,10 @@ export default {
 						_type: "largeImageCard",
 						subhead: "Privacy is the next frontier",
 						heading: "Help us build the future of private technology",
-						background: "/images/large_nav_card_bg.jpg",
+						background: "/images/navigation/hiring-bg.webp",
 						cta: {
 							label: "Join our team",
-							href: "",
+							href: "/careers",
 						},
 					},
 				],
@@ -329,7 +329,8 @@ export default {
 			},
 			callout: {
 				heading: "Shield App",
-				blurb: "The most private way to move stablecoins\u2014whether $100 or $100M",
+				blurb:
+					"The most private way to move stablecoins\u2014whether $100 or $100M",
 				href: "",
 				icon: "/icons/echelon.svg",
 			},
@@ -367,7 +368,8 @@ export default {
 		{
 			_type: "galileo",
 			heading: "Shield App",
-			subheading: "The most private way to move stablecoins\u2014whether $100 or $100M",
+			subheading:
+				"The most private way to move stablecoins\u2014whether $100 or $100M",
 			button: {
 				label: "Join waitlist",
 				href: "",
