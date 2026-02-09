@@ -14,17 +14,12 @@ export default function NavDropdownItem({
 	const handleMouseOver = (panel: number) => {
 		setActivePanel(panel);
 	};
-	const handleMouseLeave = () => {
-		setActivePanel(null);
-	};
 
 	return (
 		<li key={label}>
 			<button
 				onMouseOver={() => handleMouseOver(index)}
-				onMouseLeave={handleMouseLeave}
 				onFocus={() => handleMouseOver(index)}
-				onBlur={handleMouseLeave}
 				className={cx(
 					"uppercase flex relative items-center group duration-200 px-15 py-7 ease-quad-out gap-2",
 					activePanel === index && "text-white",

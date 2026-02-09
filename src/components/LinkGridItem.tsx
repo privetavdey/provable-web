@@ -10,12 +10,14 @@ export default function LinkGridItem({
 	description,
 	icon,
 	variant = "horizontal",
+	disableStagger = false,
 }: {
 	label: string;
 	href: string;
 	description: string;
 	icon: string;
 	variant: "vertical" | "horizontal";
+	disableStagger?: boolean;
 }) {
 	const iconSrc = `/icons/${icon}.svg`;
 
@@ -23,14 +25,13 @@ export default function LinkGridItem({
 		animation: {
 			duration: 1.2,
 			ease: "power2.out",
-			delay: 0.1,
 		},
 		intersection: {
 			threshold: 0.1,
 			triggerOnce: false,
 		},
 		stagger: {
-			enabled: true,
+			enabled: !disableStagger,
 			groupThreshold: 500,
 			staggerAmount: 0.08,
 		},

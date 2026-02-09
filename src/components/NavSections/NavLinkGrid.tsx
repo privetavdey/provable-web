@@ -67,7 +67,12 @@ export default function NavLinkGrid({
 			>
 				{links?.length > 0 &&
 					links.map((link) => (
-						<LinkGridItem key={link.label} {...link} variant="horizontal" />
+						<LinkGridItem
+							key={link.label}
+							{...link}
+							variant="horizontal"
+							disableStagger
+						/>
 					))}
 			</ul>
 			{featured && <FeaturedArticle {...featured} />}

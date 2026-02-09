@@ -58,7 +58,7 @@ export default {
 						href: "",
 					},
 					{
-						label: "Galileo Wallet",
+						label: "Shield App",
 						href: "",
 					},
 					{
@@ -226,7 +226,7 @@ export default {
 						_type: "productCard",
 						heading: "Privacy first-hand",
 						blurb:
-							"Secure wallet for managing assets and interacting with Aleo",
+							"The most private way to move stablecoins\u2014whether $100 or $100M",
 						href: "/products/leo",
 						background: "galileo/galileo_backer.jpg",
 						image: "galileo_screenshot.png",
@@ -328,8 +328,8 @@ export default {
 				href: "",
 			},
 			callout: {
-				heading: "Galileo Wallet",
-				blurb: "Secure wallet for managing assets and interacting with Aleo",
+				heading: "Shield App",
+				blurb: "The most private way to move stablecoins\u2014whether $100 or $100M",
 				href: "",
 				icon: "/icons/echelon.svg",
 			},
@@ -366,8 +366,8 @@ export default {
 		},
 		{
 			_type: "galileo",
-			heading: "Galileo Wallet",
-			subheading: "Secure wallet for managing assets and interacting with Aleo",
+			heading: "Shield App",
+			subheading: "The most private way to move stablecoins\u2014whether $100 or $100M",
 			button: {
 				label: "Join waitlist",
 				href: "",

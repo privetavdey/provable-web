@@ -19,8 +19,7 @@ export default function Aleo({ subheading, button, tags }: AleoProps) {
 				subheading={subheading}
 				button={button}
 			>
-				<div className="text-28">Aleo Blockchain </div>
-				<span className="inline-flex items-center gap-15 ml-20">
+				<span className="inline-flex items-center gap-15">
 					<AleoLogo className="h-[.8em] w-auto py-3" alt="Aleo" />
 					Explorer
 				</span>

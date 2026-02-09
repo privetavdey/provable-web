@@ -19,9 +19,11 @@ import NavDropdownItem from "./NavDropdownItem";
 import CommunityCards from "../NavSections/CommunityCards";
 import LargeImageCard from "../NavSections/LargeImageCard";
 import MobileNavPanel from "./MobileNavPanel";
+import { useMenuStore } from "@/stores/menuStore";
 
 export default function Navbar() {
 	const el = useRef<HTMLDivElement>(null);
+	const { setActivePanel } = useMenuStore();
 	const lenis = useLenis();
 	const [isScrolledDown, setIsScrolledDown] = useState(false);
 
@@ -55,7 +57,7 @@ export default function Navbar() {
 	};
 
 	return (
-		<div className="fixed top-0 left-0 right-0 z-50">
+		<div className="fixed top-0 left-0 right-0 z-50" onMouseLeave={() => setActivePanel(null)}>
 			<nav
 				ref={el}
 				className={cx(
