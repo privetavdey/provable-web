@@ -23,14 +23,13 @@ export default function NavDropdownContainer({
 		[],
 	);
 
-	// Measure a single panel's natural dimensions
+	// Measure a panel's natural dimensions
 	const measurePanel = useCallback((index: number) => {
 		const container = containerRef.current;
 		const inner = innerRef.current;
 		const panel = panelRefs.current[index];
 		if (!container || !inner || !panel) return { width: 0, height: 0 };
 
-		// Temporarily make container visible for measurement
 		const containerHidden = container.style.display === "none";
 		if (containerHidden) {
 			container.style.display = "block";
@@ -38,30 +37,39 @@ export default function NavDropdownContainer({
 			container.style.pointerEvents = "none";
 		}
 
-		// Save inner styles
 		const savedInner = {
 			width: inner.style.width,
 			height: inner.style.height,
 			overflow: inner.style.overflow,
 		};
-		inner.style.width = "auto";
-		inner.style.height = "auto";
+		inner.style.width = "";
+		inner.style.height = "";
 		inner.style.overflow = "visible";
 
-		// Save panel styles and make measurable
-		const savedPanel = panel.style.cssText;
+		const savedStyles = panelRefs.current.map(
+			(ref) => ref?.style.cssText || "",
+		);
+		panelRefs.current.forEach((ref) => {
+			if (ref) {
+				ref.style.position = "absolute";
+				ref.style.inset = "0";
+				ref.style.visibility = "hidden";
+				ref.style.opacity = "0";
+			}
+		});
 		panel.style.position = "relative";
+		panel.style.inset = "auto";
 		panel.style.visibility = "hidden";
 		panel.style.opacity = "1";
-		panel.style.pointerEvents = "none";
 
 		const dims = {
 			width: inner.offsetWidth,
 			height: inner.offsetHeight,
 		};
 
-		// Restore everything
-		panel.style.cssText = savedPanel;
+		panelRefs.current.forEach((ref, i) => {
+			if (ref) ref.style.cssText = savedStyles[i];
+		});
 		inner.style.width = savedInner.width;
 		inner.style.height = savedInner.height;
 		inner.style.overflow = savedInner.overflow;
@@ -93,12 +101,32 @@ export default function NavDropdownContainer({
 				// === OPEN ===
 				isOpenRef.current = true;
 
-				// Show container, set size, start hidden
 				gsap.set(container, {
 					display: "block",
 					visibility: "visible",
 					pointerEvents: "auto",
 				});
+
+				// Active panel in flow, others out of flow
+				panelRefs.current.forEach((ref, i) => {
+					if (!ref) return;
+					if (i === activePanel) {
+						gsap.set(ref, {
+							position: "relative",
+							inset: "auto",
+							opacity: 1,
+							pointerEvents: "auto",
+						});
+					} else {
+						gsap.set(ref, {
+							position: "absolute",
+							inset: "0",
+							opacity: 0,
+							pointerEvents: "none",
+						});
+					}
+				});
+
 				gsap.set(inner, {
 					width: dims.width,
 					height: dims.height,
@@ -107,32 +135,46 @@ export default function NavDropdownContainer({
 					scale: 0.98,
 				});
 
-				// Show only the active panel
-				panelRefs.current.forEach((ref, i) => {
-					if (!ref) return;
-					gsap.set(ref, {
-						opacity: i === activePanel ? 1 : 0,
-						pointerEvents: i === activePanel ? "auto" : "none",
-					});
-				});
-
-				// Animate in
 				gsap.to(inner, {
 					opacity: 1,
 					y: 0,
 					scale: 1,
 					duration: 0.25,
 					ease: "power3.out",
+					onComplete: () => {
+						inner.style.width = "";
+						inner.style.height = "";
+					},
 				});
 			} else {
 				// === SWITCH ===
 
-				// Morph container size
+				// Freeze current size for smooth morph
+				gsap.set(inner, {
+					width: inner.offsetWidth,
+					height: inner.offsetHeight,
+				});
+
+				// Swap positions: active in flow, others out
+				panelRefs.current.forEach((ref, i) => {
+					if (!ref) return;
+					if (i === activePanel) {
+						gsap.set(ref, { position: "relative", inset: "auto" });
+					} else if (ref.style.position !== "absolute") {
+						gsap.set(ref, { position: "absolute", inset: "0" });
+					}
+				});
+
+				// Morph container to new size
 				gsap.to(inner, {
 					width: dims.width,
 					height: dims.height,
 					duration: 0.35,
 					ease: "power3.out",
+					onComplete: () => {
+						inner.style.width = "";
+						inner.style.height = "";
+					},
 				});
 
 				// Crossfade panels
@@ -180,30 +222,22 @@ export default function NavDropdownContainer({
 				ease: "power3.in",
 				onComplete: () => {
 					gsap.set(container, { display: "none" });
+					inner.style.width = "";
+					inner.style.height = "";
 					panelRefs.current.forEach((ref) => {
-						if (ref) gsap.set(ref, { opacity: 0, pointerEvents: "none" });
+						if (ref) {
+							gsap.set(ref, {
+								position: "absolute",
+								inset: "0",
+								opacity: 0,
+								pointerEvents: "none",
+							});
+						}
 					});
 				},
 			});
 		}
 	}, [activePanel, measurePanel]);
-
-	// Re-measure on resize if open
-	useEffect(() => {
-		const onResize = () => {
-			if (activePanel !== null && innerRef.current) {
-				const dims = measurePanel(activePanel);
-				if (dims.width && dims.height) {
-					gsap.set(innerRef.current, {
-						width: dims.width,
-						height: dims.height,
-					});
-				}
-			}
-		};
-		window.addEventListener("resize", onResize);
-		return () => window.removeEventListener("resize", onResize);
-	}, [measurePanel, activePanel]);
 
 	return (
 		<div className="hidden md:contents">
@@ -214,15 +248,20 @@ export default function NavDropdownContainer({
 			>
 				<div
 					ref={innerRef}
-					className="rounded-md overflow-hidden backdrop-blur-[32px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset] relative"
+					className="grid relative rounded-md overflow-hidden backdrop-blur-[32px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset]"
 					style={{ transformOrigin: "top center" }}
 				>
 					{panels.map((panel, index) => (
 						<div
 							key={index}
 							ref={setPanelRef(index)}
-							className="flex flex-col lg:grid lg:grid-cols-[auto_auto] gap-8 p-8 absolute inset-0"
-							style={{ opacity: 0, pointerEvents: "none" }}
+							className="flex flex-col lg:grid lg:grid-cols-[auto_auto] gap-8 p-8 col-start-1 row-start-1"
+							style={{
+								opacity: 0,
+								pointerEvents: "none",
+								position: "absolute",
+								inset: "0",
+							}}
 						>
 							{panel}
 						</div>

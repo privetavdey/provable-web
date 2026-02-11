@@ -34,7 +34,7 @@ export default {
 					},
 					{
 						label: "SDK",
-						href: "",
+						href: "https://www.provable.tools/",
 					},
 					{
 						label: "Wallet Adapter",
@@ -215,7 +215,7 @@ export default {
 								label: "SDK",
 								description:
 									"Complete toolkit for building ZK first apps on Aleo",
-								href: "https://github.com/ProvableHQ/sdk",
+								href: "https://www.provable.tools/",
 								icon: "sdk",
 							},
 							{
@@ -427,6 +427,7 @@ export default {
 							label: "SDK",
 							description:
 								"Complete toolkit for building ZK first apps on Aleo",
+							href: "https://www.provable.tools/",
 							icon: "sdk",
 						},
 						{
