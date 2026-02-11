@@ -1,5 +1,4 @@
 import "@app/globals.css";
-import "lenis/dist/lenis.css";
 
 import { fontVariables } from "@/lib/fonts";
 import { baseMetadata } from "@/lib/metadata";

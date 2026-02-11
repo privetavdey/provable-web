@@ -10,8 +10,6 @@ import cx from "classix";
 import NavLinkGrid from "../NavSections/NavLinkGrid";
 import ContentSections from "../ContentSections";
 import NavDropdownContainer from "./NavDropdownContainer";
-import { useLenis } from "lenis/react";
-import { screen } from "@/lib/screen";
 import LogoMark from "../LogoMark";
 import styles from "./navbar.module.css";
 import ProductCard from "../NavSections/ProductCard";
@@ -24,23 +22,17 @@ import { useMenuStore } from "@/stores/menuStore";
 export default function Navbar() {
 	const el = useRef<HTMLDivElement>(null);
 	const { setActivePanel } = useMenuStore();
-	const lenis = useLenis();
 	const [isScrolledDown, setIsScrolledDown] = useState(false);
 
 	useEffect(() => {
-		lenis?.on("scroll", (d) => {
-			const windowHeight = screen.height;
-			const isScrolledPastHero = d.animatedScroll > windowHeight - 20;
+		const onScroll = () => {
+			const isScrolledPastHero = window.scrollY > window.innerHeight - 20;
+			setIsScrolledDown(isScrolledPastHero);
+		};
 
-			if (isScrolledPastHero) {
-				if (isScrolledDown) return;
-				setIsScrolledDown(true);
-			} else {
-				if (!isScrolledDown) return;
-				setIsScrolledDown(false);
-			}
-		});
-	});
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
 
 	const updateNavHeight = () => {
 		setCssVariable("--nav-height", `${el.current?.offsetHeight}px`);

@@ -4,9 +4,6 @@ import ContentSections from "../ContentSections";
 import Accordion from "../Accordion/Accordion";
 import cx from "classix";
 import { useEffect } from "react";
-import { useLenis } from "lenis/react";
-import useResize from "@/lib/hooks/useResize";
-import { Resizer } from "@/lib/resize";
 
 export default function MobileNavPanel({
 	components,
@@ -15,23 +12,17 @@ export default function MobileNavPanel({
 	components: Record<string, React.ComponentType<any>>;
 }) {
 	const { menuOpen } = useMenuStore();
-	const lenis = useLenis();
 	const year = new Date().getFullYear();
 
 	useEffect(() => {
-		if (!lenis) return;
-		menuOpen ? lenis.stop() : lenis.start();
-	}, [menuOpen, lenis]);
-
-	useResize(() => {
-		if (!Resizer.isMobile && lenis) {
-			lenis.start();
-		}
-	});
+		document.body.style.overflow = menuOpen ? "hidden" : "";
+		return () => {
+			document.body.style.overflow = "";
+		};
+	}, [menuOpen]);
 
 	return (
 		<div
-			data-lenis-prevent
 			className={cx(
 				"rounded-t-md md:!hidden justify-between flex flex-col md:absolute top-[calc(var(--nav-height)+1.6rem)] h-[calc(100lvh-var(--nav-height))] left-0 pb-16 md:left-margin-1 md:right-margin-1 overflow-y-auto z-10 backdrop-blur-[32px]  bg-white/80 shadow-glass-bright lg:right-auto right-0",
 				// activePanel !== index ? "lg:hidden" : "block",
@@ -46,7 +37,7 @@ export default function MobileNavPanel({
 						key={panel.label}
 						{...panel}
 					>
-						<div className="pt-29 px-16 flex flex-col gap-y-26 pb-32">
+						<div className="pt-16 px-16 flex flex-col gap-y-16 pb-20">
 							<ContentSections
 								sections={panel.sections}
 								components={components}
