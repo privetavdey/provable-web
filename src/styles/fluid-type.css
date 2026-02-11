@@ -39,6 +39,7 @@ html {
 	}
 
 	@media screen and (min-width: 2600px) {
+		/* biome-ignore lint/complexity/noImportantStyles: overrides fluid scaling at max width */
 		font-size: 62.5% !important;
 		--screen-width: calc(var(--max-scaling-width) * 1px - var(--scrollbar));
 	}
@@ -52,7 +53,9 @@ html {
 
 @media screen and (min-width: 540px) and (max-width: 768px) {
 	html {
+		/* biome-ignore lint/complexity/noImportantStyles: overrides fluid scaling at tablet breakpoint */
 		font-size: 62.5% !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides fluid delta at tablet breakpoint */
 		--delta: 1rem !important;
 	}
 }

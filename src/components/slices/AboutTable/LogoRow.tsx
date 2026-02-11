@@ -47,7 +47,7 @@ const Logo = ({
 
 	return (
 		<li
-			ref={ref as any}
+			ref={ref as React.RefObject<HTMLLIElement>}
 			data-logo
 			data-last={isLast}
 			data-unfinished-row={isInUnfinishedRow}

@@ -1,13 +1,10 @@
-import type { JSX } from "react";
-
 interface ContentSectionsProps {
 	sections: {
 		_type: string;
-		[key: string]: any;
+		[key: string]: unknown;
 	}[];
-	components: {
-		[key: string]: (props: any) => JSX.Element;
-	};
+	// biome-ignore lint/suspicious/noExplicitAny: slice components have varying prop types
+	components: Record<string, React.ComponentType<any>>;
 }
 export default function ContentSections({
 	sections,

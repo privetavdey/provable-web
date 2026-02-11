@@ -1,17 +1,17 @@
-import screen from "../utils/screen";
+import { screen } from "../lib/screen";
 import { lerp } from "../utils/math";
 
 class Mouse {
-	constructor() {
-		this._x = 0;
-		this._y = 0;
-		this._lerpedX = 0;
-		this._lerpedY = 0;
-		this._prevX = 0;
-		this._prevY = 0;
-		this._velocityX = 0;
-		this._velocityY = 0;
+	_x = 0;
+	_y = 0;
+	_lerpedX = 0;
+	_lerpedY = 0;
+	_prevX = 0;
+	_prevY = 0;
+	_velocityX = 0;
+	_velocityY = 0;
 
+	constructor() {
 		if (typeof window !== "undefined") {
 			this.addEvents();
 		}
@@ -22,8 +22,8 @@ class Mouse {
 	}
 
 	get normalizedCoords() {
-		const x = (this._lerpedX / screen.x) * 2 - 1;
-		const y = (this._lerpedY / screen.y) * 2 - 1;
+		const x = (this._lerpedX / screen.width) * 2 - 1;
+		const y = (this._lerpedY / screen.height) * 2 - 1;
 
 		return { x, y };
 	}

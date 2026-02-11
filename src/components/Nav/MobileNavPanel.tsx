@@ -8,7 +8,12 @@ import { useLenis } from "lenis/react";
 import useResize from "@/lib/hooks/useResize";
 import { Resizer } from "@/lib/resize";
 
-export default function MobileNavPanel({ components }: { components: any }) {
+export default function MobileNavPanel({
+	components,
+}: {
+	// biome-ignore lint/suspicious/noExplicitAny: slice components have varying prop types
+	components: Record<string, React.ComponentType<any>>;
+}) {
 	const { menuOpen } = useMenuStore();
 	const lenis = useLenis();
 	const year = new Date().getFullYear();
@@ -16,7 +21,7 @@ export default function MobileNavPanel({ components }: { components: any }) {
 	useEffect(() => {
 		if (!lenis) return;
 		menuOpen ? lenis.stop() : lenis.start();
-	}, [menuOpen]);
+	}, [menuOpen, lenis]);
 
 	useResize(() => {
 		if (!Resizer.isMobile && lenis) {

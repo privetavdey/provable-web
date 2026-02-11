@@ -34,7 +34,7 @@ const Card = ({ heading, icon, backgroundImage, href, subtext }: CardProps) => {
 
 	return (
 		<li
-			ref={ref as any}
+			ref={ref as React.RefObject<HTMLLIElement>}
 			className="relative bg-black/4 rounded-md overflow-hidden w-full aspect-[1/.82] md:aspect-auto md:h-270 md:w-auto"
 		>
 			<img
@@ -87,7 +87,7 @@ export default function TwoUpGrid({
 	return (
 		<Slice className="pb-96">
 			<h2
-				ref={ref as any}
+				ref={ref as React.RefObject<HTMLHeadingElement>}
 				className="text-28 mb-24 lg:mb-48 lg:text-48 font-bold"
 			>
 				{heading}

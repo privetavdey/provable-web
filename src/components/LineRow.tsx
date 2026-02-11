@@ -22,7 +22,7 @@ export default function LineRow({
 		dark: "bg-black",
 	};
 
-	const { ref } = animated ? useAnimateDotLines() : { ref: null };
+	const { ref } = useAnimateDotLines();
 
 	return (
 		<div
@@ -34,6 +34,7 @@ export default function LineRow({
 			)}
 		>
 			{Array.from({ length: count }).map((_, index) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: static decorative lines
 				<div className={cx("h-10 w-1", themeVariants[theme])} key={index} />
 			))}
 

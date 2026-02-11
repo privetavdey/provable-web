@@ -39,7 +39,7 @@ export default function LinkGridItem({
 
 	return (
 		<li
-			ref={ref as any}
+			ref={ref as React.RefObject<HTMLLIElement>}
 			className={cx(
 				"group cursor-pointer  duration-200 ease-quad-out group-hover:!bg-white/100 bg-white/0 rounded-md",
 				variant === "vertical" && "p-0",

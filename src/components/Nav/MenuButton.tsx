@@ -24,6 +24,7 @@ export default function MenuButton({
 			<div className={cx("flex flex-col gap-2", menuOpen ? "opacity-0" : "")}>
 				{Array.from({ length: 3 }).map((_, index) => (
 					<div
+						// biome-ignore lint/suspicious/noArrayIndexKey: static decorative bars
 						key={index}
 						className={cx(
 							"w-14 h-[.15rem] ",

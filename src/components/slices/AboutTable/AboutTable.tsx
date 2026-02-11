@@ -3,7 +3,11 @@ import Slice from "../../Slice";
 import TextWithImage from "./TextWithImage";
 import LogoRow from "./LogoRow";
 
-export default function AboutTable({ sections }: { sections: any[] }) {
+export default function AboutTable({
+	sections,
+}: {
+	sections: { _type: string; [key: string]: unknown }[];
+}) {
 	const components = {
 		textWithImage: TextWithImage,
 		logoRow: LogoRow,

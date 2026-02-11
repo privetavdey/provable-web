@@ -33,6 +33,7 @@ interface StaggerProviderProps {
 export function StaggerProvider({ children }: StaggerProviderProps) {
 	const elementsRef = useRef<Map<string, ElementPosition>>(new Map());
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: recalculateGroups is stable, defined after this callback
 	const updateElementPosition = useCallback(
 		(
 			elementId: string,

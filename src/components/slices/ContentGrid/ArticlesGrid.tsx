@@ -49,7 +49,7 @@ const ArticleCard = ({
 
 	return (
 		<li
-			ref={ref as any}
+			ref={ref as React.RefObject<HTMLLIElement>}
 			className={cx(
 				"w-[94%] md:w-auto cursor-pointer shrink-0 list-none",
 				size === "small" && "md:col-span-1",
@@ -126,7 +126,7 @@ export default function ArticlesGrid({
 			<ul className="md:grid md:grid-cols-2 lg:grid-cols-4 hidden gap-y-50 gap-x-8 lg:gap-x-16">
 				<li className="cols-span-1 lg:col-span-2 lg:w-495">
 					<h2
-						ref={headingRef1 as any}
+						ref={headingRef1 as React.RefObject<HTMLHeadingElement>}
 						className="text-28 mb-24 lg:mb-20 lg:text-48 font-bold"
 					>
 						{heading}
@@ -136,6 +136,7 @@ export default function ArticlesGrid({
 				{articles.map((article, index) => (
 					<ArticleCard
 						size={index === 0 ? "large" : "small"}
+						// biome-ignore lint/suspicious/noArrayIndexKey: index needed for size logic
 						key={index}
 						{...article}
 					/>
@@ -144,7 +145,7 @@ export default function ArticlesGrid({
 			<div className="block w-full overflow-hidden md:hidden">
 				<div className="px-margin-1">
 					<h2
-						ref={headingRef2 as any}
+						ref={headingRef2 as React.RefObject<HTMLHeadingElement>}
 						className="text-28 w-3/4 mb-24 lg:mb-20 lg:text-48 font-bold"
 					>
 						{heading}

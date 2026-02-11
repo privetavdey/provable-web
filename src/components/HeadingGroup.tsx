@@ -22,7 +22,6 @@ export default function HeadingGroup({
 }) {
 	const { ref } = useAnimateColorText();
 	const { ref: alphaRef } = useAnimateAlpha();
-	const { ref: buttonRef } = useAnimateAlpha();
 
 	return (
 		<div className={cx("mx-auto text-center", className)}>
@@ -45,13 +44,7 @@ export default function HeadingGroup({
 					{subheading}
 				</p>
 			)}
-			{button && (
-				<Button
-					ref={buttonRef as React.RefObject<HTMLButtonElement>}
-					className="mt-22"
-					{...button}
-				/>
-			)}
+			{button && <Button className="mt-22" {...button} />}
 		</div>
 	);
 }

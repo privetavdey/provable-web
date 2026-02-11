@@ -4,7 +4,7 @@ import useRaf from "@/lib/hooks/useRaf";
 import useResize from "@/lib/hooks/useResize";
 import { useScreenStore } from "@/stores/screenStore";
 import { setCssVariable } from "@/utils/css";
-import { ReactLenis, useLenis } from "lenis/react";
+import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
 import { useEffect, useRef } from "react";
 
 interface ScrollProps {
@@ -12,7 +12,7 @@ interface ScrollProps {
 }
 
 export default function Scroll({ children }: ScrollProps) {
-	const lenisRef = useRef<any>(null);
+	const lenisRef = useRef<LenisRef>(null);
 	const lenis = useLenis();
 
 	const { setSize: _setSize } = useScreenStore();

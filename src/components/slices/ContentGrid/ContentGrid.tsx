@@ -3,7 +3,12 @@ import ArticlesGrid from "./ArticlesGrid";
 import TwoUpGrid from "./TwoUpGrid";
 
 interface ContentGridProps {
-	sections: { _type: string; heading: string; cards: any[]; articles: any[] }[];
+	sections: {
+		_type: string;
+		heading: string;
+		cards: unknown[];
+		articles: unknown[];
+	}[];
 }
 
 export default function ContentGrid({ sections }: ContentGridProps) {

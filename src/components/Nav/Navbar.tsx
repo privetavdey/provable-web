@@ -57,6 +57,7 @@ export default function Navbar() {
 	};
 
 	return (
+		// biome-ignore lint/a11y/noStaticElementInteractions: wrapper needs onMouseLeave for nav dropdown
 		<div
 			className="fixed top-0 left-0 right-0 z-50"
 			onMouseLeave={() => setActivePanel(null)}

@@ -20,7 +20,7 @@ export default function Aleo({ subheading, button, tags }: AleoProps) {
 				button={button}
 			>
 				<span className="inline-flex items-center gap-15">
-					<AleoLogo className="h-[.8em] w-auto py-3" alt="Aleo" />
+					<AleoLogo className="h-[.8em] w-auto py-3" />
 					Explorer
 				</span>
 			</HeadingGroup>

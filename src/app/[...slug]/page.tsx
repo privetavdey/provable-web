@@ -12,5 +12,11 @@ export default async function Page({ params }: { params: { slug: string[] } }) {
 		return notFound();
 	}
 
-	return <ContentPage slices={data.slices} />;
+	return (
+		<ContentPage
+			slices={
+				(data.slices ?? []) as { _type: string; [key: string]: unknown }[]
+			}
+		/>
+	);
 }

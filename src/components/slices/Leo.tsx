@@ -14,7 +14,7 @@ interface LeoProps {
 	button: Link;
 	lists: {
 		heading: string;
-		items: { label: string; description: string; icon: string }[];
+		items: { label: string; description: string; icon: string; href: string }[];
 	}[];
 }
 

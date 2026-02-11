@@ -48,7 +48,7 @@ export default function Button({
 
 	return (
 		<Component
-			ref={ref as any}
+			ref={ref as React.RefObject<HTMLAnchorElement & HTMLButtonElement>}
 			type={href ? undefined : type}
 			className={cx(baseClasses, themeVariants[variant], className)}
 			href={href && href.length > 0 ? href : undefined}

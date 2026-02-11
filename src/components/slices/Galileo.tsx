@@ -1,3 +1,4 @@
+import type { Link } from "@/types/data";
 import GradientMask from "../GradientMask";
 import HeadingGroup from "../HeadingGroup";
 import GalileoLogo from "../Icons/GalileoLogo";
@@ -8,10 +9,7 @@ import Slice from "../Slice";
 interface GalileoProps {
 	heading: string;
 	subheading: string;
-	button: {
-		label: string;
-		target: string;
-	};
+	button: Link;
 }
 
 export default function Galileo({

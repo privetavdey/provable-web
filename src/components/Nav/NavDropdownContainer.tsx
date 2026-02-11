@@ -62,9 +62,10 @@ export default function NavDropdownContainer({
 		panel.style.visibility = "hidden";
 		panel.style.opacity = "1";
 
+		const rect = inner.getBoundingClientRect();
 		const dims = {
-			width: inner.offsetWidth,
-			height: inner.offsetHeight,
+			width: Math.ceil(rect.width),
+			height: Math.ceil(rect.height),
 		};
 
 		panelRefs.current.forEach((ref, i) => {
@@ -128,8 +129,6 @@ export default function NavDropdownContainer({
 				});
 
 				gsap.set(inner, {
-					width: dims.width,
-					height: dims.height,
 					opacity: 0,
 					y: -8,
 					scale: 0.98,
@@ -141,25 +140,26 @@ export default function NavDropdownContainer({
 					scale: 1,
 					duration: 0.25,
 					ease: "power3.out",
-					onComplete: () => {
-						inner.style.width = "";
-						inner.style.height = "";
-					},
 				});
 			} else {
 				// === SWITCH ===
 
 				// Freeze current size for smooth morph
+				const currentRect = inner.getBoundingClientRect();
 				gsap.set(inner, {
-					width: inner.offsetWidth,
-					height: inner.offsetHeight,
+					width: Math.ceil(currentRect.width),
+					height: Math.ceil(currentRect.height),
 				});
 
 				// Swap positions: active in flow, others out
 				panelRefs.current.forEach((ref, i) => {
 					if (!ref) return;
 					if (i === activePanel) {
-						gsap.set(ref, { position: "relative", inset: "auto" });
+						gsap.set(ref, {
+							position: "relative",
+							inset: "auto",
+							width: dims.width,
+						});
 					} else if (ref.style.position !== "absolute") {
 						gsap.set(ref, { position: "absolute", inset: "0" });
 					}
@@ -174,6 +174,9 @@ export default function NavDropdownContainer({
 					onComplete: () => {
 						inner.style.width = "";
 						inner.style.height = "";
+						// Release width lock on the active panel
+						const activeRef = panelRefs.current[activePanel];
+						if (activeRef) activeRef.style.width = "";
 					},
 				});
 
@@ -253,6 +256,7 @@ export default function NavDropdownContainer({
 				>
 					{panels.map((panel, index) => (
 						<div
+							// biome-ignore lint/suspicious/noArrayIndexKey: panels order is static
 							key={index}
 							ref={setPanelRef(index)}
 							className="flex flex-col lg:grid lg:grid-cols-[auto_auto] gap-8 p-8 col-start-1 row-start-1"

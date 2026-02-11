@@ -6,7 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 interface SliderProps {
 	children: React.ReactNode;
 	className?: string;
-	emblaOptions?: any;
+	emblaOptions?: Parameters<typeof useEmblaCarousel>[0];
 }
 
 export default function Slider({
