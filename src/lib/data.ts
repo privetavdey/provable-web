@@ -138,12 +138,12 @@ export default {
 						_type: "linkGrid",
 						heading: "Overview",
 						blurb: "Discover how Provable brings privacy to the world",
-						fullWidth: true,
 						links: [],
 					},
 					{
 						_type: "productCard",
 						heading: "Explorer",
+						title: "Navigate the blockchain",
 						blurb: "Let people stay in control of their data.",
 						href: "https://explorer.provable.com/",
 						background: "navigation/wallet-bg.webp",
@@ -152,12 +152,14 @@ export default {
 					},
 					{
 						_type: "productCard",
-						heading: "Wallet",
-						blurb: "Secure, private and compliant crypto payments by Aleo",
+						heading: "Shield",
+						title: "Privacy first-hand",
+						blurb:
+							"Secure wallet for managing assets and interacting with Aleo",
 						href: "",
 						background: "navigation/explorer-bg.webp",
 						image: "navigation/home-shielded.webp",
-						productIcon: "wallet",
+						productIcon: "shield-logo",
 					},
 				],
 			},
@@ -499,6 +501,7 @@ export default {
 						{
 							name: "Aleo",
 							src: "aleo.svg",
+							height: 44,
 						},
 						{
 							name: "coinbase",
@@ -507,6 +510,7 @@ export default {
 						{
 							name: "Forte",
 							src: "forte.svg",
+							height: 38,
 						},
 						{
 							name: "Google Cloud",
@@ -537,10 +541,12 @@ export default {
 						{
 							name: "Etheral Ventures",
 							src: "ethereal.svg",
+							height: 36,
 						},
 						{
 							name: "Galaxy",
 							src: "galaxy.svg",
+							height: 34,
 						},
 						{
 							name: "placeholder",
@@ -549,10 +555,12 @@ export default {
 						{
 							name: "Samsung Next",
 							src: "samsung-next.svg",
+							height: 42,
 						},
 						{
 							name: "Variant",
 							src: "variant.svg",
+							height: 34,
 						},
 						{
 							name: "Tiger Global",

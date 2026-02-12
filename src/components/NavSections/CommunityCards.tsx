@@ -18,7 +18,7 @@ const Card = ({ href, logo, handle, heading, background }: CardProps) => {
 		<li>
 			<a
 				href={href}
-				className="block h-150 w-full md:h-auto md:aspect-[2.5/1] md:w-490 rounded-md relative overflow-hidden bg-black/5"
+				className="block h-150 w-full md:h-auto md:aspect-[2.5/1] rounded-md relative overflow-hidden bg-black/5"
 			>
 				{background && (
 					<img

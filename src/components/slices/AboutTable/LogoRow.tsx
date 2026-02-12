@@ -12,18 +12,20 @@ import { useAnimateAlpha } from "@/lib/animation/animateAlpha";
 
 interface LogoRowProps {
 	subhead: string;
-	logos: { src: ContentfulImage; name: string }[];
+	logos: { src: ContentfulImage; name: string; height?: number }[];
 }
 
 const Logo = ({
 	src,
 	name,
+	height,
 	isLast,
 	isInUnfinishedRow,
 	index,
 }: {
 	src: string;
 	name: string;
+	height?: number;
 	isLast: boolean;
 	isInUnfinishedRow: boolean;
 	index: number;
@@ -56,7 +58,8 @@ const Logo = ({
 			<img
 				src={`/images/about/logos/${src}`}
 				alt={`${name} logo`}
-				className="w-auto object-contain max-w-[70%] h-30 mx-auto"
+				className="w-auto object-contain max-w-[70%] mx-auto"
+				style={{ height: height || 30 }}
 			/>
 			<LineRow
 				count={15}

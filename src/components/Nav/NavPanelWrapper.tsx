@@ -21,7 +21,7 @@ export default function NavPanelWrapper({
 		>
 			<div
 				className={cx(
-					"md:rounded-md lg:flex-row flex-col flex gap-16 p-8 backdrop-blur-[32px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset]",
+					"md:rounded-md flex-col flex gap-16 p-8 backdrop-blur-[32px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset]",
 				)}
 			>
 				{children}

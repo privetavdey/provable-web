@@ -23,6 +23,25 @@ export default function NavDropdownContainer({
 		[],
 	);
 
+	// Stagger-animate direct children of the active panel
+	const animatePanelChildren = useCallback((panelIndex: number) => {
+		const panel = panelRefs.current[panelIndex];
+		if (!panel) return;
+		const children = panel.children;
+		gsap.fromTo(
+			children,
+			{ opacity: 0, y: 8 },
+			{
+				opacity: 1,
+				y: 0,
+				duration: 0.3,
+				stagger: 0.05,
+				ease: "power2.out",
+				delay: 0.08,
+			},
+		);
+	}, []);
+
 	// Measure a panel's natural dimensions
 	const measurePanel = useCallback((index: number) => {
 		const container = containerRef.current;
@@ -141,6 +160,8 @@ export default function NavDropdownContainer({
 					duration: 0.25,
 					ease: "power3.out",
 				});
+
+				animatePanelChildren(activePanel);
 			} else {
 				// === SWITCH ===
 
@@ -195,6 +216,7 @@ export default function NavDropdownContainer({
 							},
 						);
 						ref.style.pointerEvents = "auto";
+						animatePanelChildren(i);
 					} else {
 						gsap.to(ref, {
 							opacity: 0,
@@ -240,7 +262,7 @@ export default function NavDropdownContainer({
 				},
 			});
 		}
-	}, [activePanel, measurePanel]);
+	}, [activePanel, measurePanel, animatePanelChildren]);
 
 	return (
 		<div className="hidden md:contents">
@@ -259,7 +281,7 @@ export default function NavDropdownContainer({
 							// biome-ignore lint/suspicious/noArrayIndexKey: panels order is static
 							key={index}
 							ref={setPanelRef(index)}
-							className="flex flex-col lg:grid lg:grid-cols-[auto_auto] gap-8 p-8 col-start-1 row-start-1"
+							className="flex flex-col gap-8 p-8 col-start-1 row-start-1 md:min-w-[490px]"
 							style={{
 								opacity: 0,
 								pointerEvents: "none",
