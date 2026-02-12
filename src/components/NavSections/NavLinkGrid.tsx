@@ -38,7 +38,7 @@ export default function NavLinkGrid({
 	return (
 		<div
 			className={cx(
-				"md:p-8 border-b border-b-black/8 md:border-b-0 flex flex-col",
+				"md:p-8 border-b border-b-black/8 md:border-b-0 flex flex-col pb-16 md:pb-0",
 				featured && "justify-between",
 			)}
 		>
