@@ -7,6 +7,8 @@ interface ProductCardProps {
 	href: string;
 	background: ContentfulImage;
 	image: ContentfulImage;
+	imageClassName?: string;
+	iconClassName?: string;
 	productIcon: ContentfulImage;
 }
 
@@ -17,6 +19,8 @@ export default function ProductCard({
 	href,
 	background,
 	image,
+	imageClassName,
+	iconClassName,
 	productIcon,
 }: ProductCardProps) {
 	const Wrapper = href ? "a" : "div";
@@ -27,15 +31,17 @@ export default function ProductCard({
 			className="rounded-md overflow-hidden text-white relative h-280 md:h-auto md:min-h-300 md:max-h-400 block"
 		>
 			<div className="absolute inset-0 z-2 p-24 flex flex-col justify-between">
-				<div className="flex items-center gap-8">
+				<div className="flex items-center gap-12">
 					{productIcon && (
 						<img
-							className="h-24 w-auto"
+							className={iconClassName || "h-24 w-auto"}
 							src={`/icons/${productIcon}.svg`}
 							alt=""
 						/>
 					)}
-					{heading && <span className="font-bold text-18">{heading}</span>}
+					{heading && (
+						<span className="font-bold text-24 md:text-28">{heading}</span>
+					)}
 				</div>
 				<div className="max-w-[55%]">
 					{title && (
@@ -55,7 +61,7 @@ export default function ProductCard({
 			/>
 			{image && (
 				<img
-					className="absolute right-0 top-1/2 -translate-y-[40%] z-2 w-[55%] h-auto object-contain"
+					className={`absolute z-2 h-auto object-contain ${imageClassName || "right-24 top-24 w-[40%]"}`}
 					src={`/images/${image}`}
 					alt=""
 				/>

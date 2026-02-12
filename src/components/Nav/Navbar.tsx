@@ -57,7 +57,7 @@ export default function Navbar() {
 			<nav
 				ref={el}
 				className={cx(
-					"text-12-mono duration-500 ease-quint-out uppercase font-mono py-18 px-margin-1 grid-contain ",
+					"text-12-mono duration-500 ease-quint-out uppercase font-mono py-18 px-margin-1 grid-contain max-w-[1536px] mx-auto",
 					isScrolledDown ? " text-black" : "text-white",
 				)}
 			>

@@ -147,7 +147,8 @@ export default {
 						blurb: "Let people stay in control of their data.",
 						href: "https://explorer.provable.com/",
 						background: "navigation/wallet-bg.webp",
-						image: "",
+						image: "developer/developer_explorer_media.png",
+						imageClassName: "right-0 top-0 w-[80%] translate-x-[35%]",
 						productIcon: "explorer_white",
 					},
 					{
@@ -158,8 +159,9 @@ export default {
 							"Secure wallet for managing assets and interacting with Aleo",
 						href: "",
 						background: "navigation/explorer-bg.webp",
-						image: "",
-						productIcon: "shield-logo",
+						image: "galileo/shield_mobile.png",
+						iconClassName: "h-28 w-auto",
+						productIcon: "shield-logo-white",
 					},
 				],
 			},
@@ -343,8 +345,8 @@ export default {
 			subheading:
 				"The most private way to move stablecoins\u2014whether $100 or $100M",
 			button: {
-				label: "Join waitlist",
-				href: "",
+				label: "Download Shield",
+				href: "https://shield.app/",
 			},
 		},
 		{

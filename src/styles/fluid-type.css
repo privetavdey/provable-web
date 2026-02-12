@@ -1,14 +1,11 @@
 html {
 	--column-count: 12;
-	--min-font-size: 10.5px;
 	--gutter: 1rem;
 	--margin: 2rem;
 	--scrollbar: 0px;
 	--nav-height: 0px;
-	--max-scaling-width: 2600;
 
-	--infinity: calc(infinity * 1px);
-	--screen-width: min(calc(100vw - var(--scrollbar)), var(--infinity));
+	--screen-width: calc(100vw - var(--scrollbar));
 
 	--all-gutters: calc(var(--gutter) * (var(--column-count) - 1));
 	--column-width: calc(
@@ -16,46 +13,13 @@ html {
 		var(--column-count)
 	);
 
-	--min-font-size: 10.8px;
-	--base-font-size: 10;
-
-	--figma-size: 1600; /* Example figma size, adjust as needed */
-
-	--delta: calc(var(--base-font-size) / var(--figma-size));
-	--fluid-size: calc(var(--delta) * 100 * 1vw);
-
-	--delta-max: calc(var(--base-font-size) / var(--max-scaling-width));
-	--max-fluid-size: calc(var(--delta-max) * var(--max-scaling-width) * 1px);
-
-	font-size: max(0px, var(--fluid-size));
+	font-size: 62.5%; /* 1rem = 10px */
 
 	@media screen and (max-width: 1024px) {
 		--margin: 2rem;
 	}
 
 	@media screen and (max-width: 768px) {
-		--figma-size: 360;
 		--margin: 2rem;
-	}
-
-	@media screen and (min-width: 2600px) {
-		/* biome-ignore lint/complexity/noImportantStyles: overrides fluid scaling at max width */
-		font-size: 62.5% !important;
-		--screen-width: calc(var(--max-scaling-width) * 1px - var(--scrollbar));
-	}
-}
-
-@media screen and (min-width: 769px) and (max-width: 1023px) {
-	html {
-		--figma-size: 1024;
-	}
-}
-
-@media screen and (min-width: 540px) and (max-width: 768px) {
-	html {
-		/* biome-ignore lint/complexity/noImportantStyles: overrides fluid scaling at tablet breakpoint */
-		font-size: 62.5% !important;
-		/* biome-ignore lint/complexity/noImportantStyles: overrides fluid delta at tablet breakpoint */
-		--delta: 1rem !important;
 	}
 }

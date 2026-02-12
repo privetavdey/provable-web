@@ -282,35 +282,37 @@ export default function NavDropdownContainer({
 				className="fixed inset-0 -z-1 backdrop-blur-[6px] bg-black/5 pointer-events-none"
 				style={{ display: "none", opacity: 0 }}
 			/>
-			<div
-				ref={containerRef}
-				className="absolute top-[var(--nav-height)] left-0 md:left-margin-1 z-10 pt-[1.6rem]"
-				style={{ display: "none" }}
-			>
+			<div className="absolute top-[var(--nav-height)] left-0 right-0 z-10 max-w-[1536px] mx-auto px-margin-1 pointer-events-none">
 				<div
-					ref={innerRef}
-					className="grid relative rounded-[20px] overflow-hidden shadow-[0_8px_40px_-8px_rgba(0,0,0,0.15),0_2px_12px_-2px_rgba(0,0,0,0.08)]"
-					style={{ transformOrigin: "top center" }}
+					ref={containerRef}
+					className="pt-[1.6rem] w-fit pointer-events-auto"
+					style={{ display: "none" }}
 				>
-					<div className="absolute inset-0 backdrop-blur-[8px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset] rounded-[20px]" />
-					{panels.map((panel, index) => (
-						<div
-							// biome-ignore lint/suspicious/noArrayIndexKey: panels order is static
-							key={index}
-							ref={setPanelRef(index)}
-							className="relative z-1 flex flex-col gap-8 p-8 col-start-1 row-start-1 md:min-w-[490px]"
-							style={{
-								opacity: 0,
-								pointerEvents: "none",
-								position: "absolute",
-								inset: "0",
-								transform: "translate3d(0,0,0)",
-								willChange: "transform, opacity",
-							}}
-						>
-							{panel}
-						</div>
-					))}
+					<div
+						ref={innerRef}
+						className="grid relative rounded-[20px] overflow-hidden shadow-[0_8px_40px_-8px_rgba(0,0,0,0.15),0_2px_12px_-2px_rgba(0,0,0,0.08)]"
+						style={{ transformOrigin: "top center" }}
+					>
+						<div className="absolute inset-0 backdrop-blur-[8px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset] rounded-[20px]" />
+						{panels.map((panel, index) => (
+							<div
+								// biome-ignore lint/suspicious/noArrayIndexKey: panels order is static
+								key={index}
+								ref={setPanelRef(index)}
+								className="relative z-1 flex flex-col gap-8 p-8 col-start-1 row-start-1 md:min-w-[490px]"
+								style={{
+									opacity: 0,
+									pointerEvents: "none",
+									position: "absolute",
+									inset: "0",
+									transform: "translate3d(0,0,0)",
+									willChange: "transform, opacity",
+								}}
+							>
+								{panel}
+							</div>
+						))}
+					</div>
 				</div>
 			</div>
 		</div>

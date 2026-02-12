@@ -37,7 +37,7 @@ export default function MobileNavPanel({
 						key={panel.label}
 						{...panel}
 					>
-						<div className="pt-16 px-16 flex flex-col gap-y-16 pb-20">
+						<div className="pt-16 px-16 flex flex-col gap-y-32 pb-20">
 							<ContentSections
 								sections={panel.sections}
 								components={components}

@@ -18,7 +18,7 @@ export default function ContentGrid({ sections }: ContentGridProps) {
 	};
 
 	return (
-		<section className="flex flex-col px-0 gap-64 lg:gap-112">
+		<section className="flex flex-col px-0 gap-64 lg:gap-112 max-w-[1536px] mx-auto w-full">
 			<ContentSections sections={sections} components={sectionComponents} />
 		</section>
 	);

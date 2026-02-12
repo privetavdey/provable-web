@@ -122,7 +122,7 @@ export default function ArticlesGrid({
 	});
 
 	return (
-		<section className="grid-contain px-0 md:px-margin-1 lg:px-100">
+		<section className="grid-contain px-0 md:px-margin-1">
 			<ul className="md:grid md:grid-cols-2 lg:grid-cols-4 hidden gap-y-50 gap-x-8 lg:gap-x-16">
 				<li className="cols-span-1 lg:col-span-2 lg:w-495">
 					<h2
