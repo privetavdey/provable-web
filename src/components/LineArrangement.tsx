@@ -17,7 +17,7 @@ export default function LineArrangement({
 	const imageSrc =
 		variant === "pageBreak"
 			? "/images/line_arrangement_page_break.svg"
-			: "/images/line_arrangement_shield.svg";
+			: "/images/line_arrangement_galileo.svg";
 
 	const altText = variant === "pageBreak" ? "Vertical Lines" : "Shield";
 
