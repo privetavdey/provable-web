@@ -20,11 +20,11 @@ export default function Shield({
 		<Slice className="pt-80 lg:pt-150 pb-80 lg:pb-150">
 			<HeadingGroup subheading={subheading} button={button}>
 				Experience privacy with
-				<span className="inline-flex ml-20 items-baseline gap-8">
+				<span className="inline-flex ml-20 items-baseline gap-16">
 					<img
 						src="/icons/shield-logo.svg"
 						alt="Shield"
-						className="h-[.875em] w-auto pt-3"
+						className="h-[.875em] w-auto pt-3 -ml-2"
 					/>
 					Shield
 				</span>
@@ -37,8 +37,8 @@ export default function Shield({
 						<ResponsiveImage
 							src={{
 								desktop: "/images/galileo/shield_desktop.png",
-								tablet: "/images/galileo/galileo_tablet.png",
-								mobile: "/images/galileo/galileo_mobile.png",
+								tablet: "/images/galileo/shield_tablet.png",
+								mobile: "/images/galileo/shield_mobile.png",
 							}}
 							alt="Shield"
 						/>
