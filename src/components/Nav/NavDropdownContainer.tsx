@@ -10,8 +10,10 @@ const MORPH_S = 0.25;
 
 export default function NavDropdownContainer({
 	panels,
+	panelGridClassNames,
 }: {
 	panels: React.ReactNode[];
+	panelGridClassNames?: (string | undefined)[];
 }) {
 	const { activePanel } = useMenuStore();
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -185,11 +187,12 @@ export default function NavDropdownContainer({
 				inner.style.width = `${Math.ceil(currentRect.width)}px`;
 				inner.style.height = `${Math.ceil(currentRect.height)}px`;
 
-				// Position active panel in flow
+				// Position active panel in flow, pin to target width to prevent text reflow
 				for (let i = 0; i < panelRefs.current.length; i++) {
 					const ref = panelRefs.current[i];
 					if (!ref) continue;
 					if (i === activePanel) {
+						ref.style.width = `${dims.width}px`;
 						ref.style.position = "relative";
 						ref.style.inset = "auto";
 						ref.style.opacity = "0";
@@ -213,6 +216,8 @@ export default function NavDropdownContainer({
 					onComplete: () => {
 						inner.style.width = "";
 						inner.style.height = "";
+						const activeRef = panelRefs.current[activePanel];
+						if (activeRef) activeRef.style.width = "";
 					},
 				});
 
@@ -299,7 +304,7 @@ export default function NavDropdownContainer({
 								// biome-ignore lint/suspicious/noArrayIndexKey: panels order is static
 								key={index}
 								ref={setPanelRef(index)}
-								className="relative z-1 flex flex-col gap-8 p-8 col-start-1 row-start-1 md:min-w-[490px]"
+								className={`relative z-1 grid grid-cols-1 ${panelGridClassNames?.[index] || "md:grid-cols-2"} gap-8 p-8 col-start-1 row-start-1 md:min-w-[900px]`}
 								style={{
 									opacity: 0,
 									pointerEvents: "none",

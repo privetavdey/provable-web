@@ -51,7 +51,7 @@ const Card = ({ href, logo, handle, heading, background }: CardProps) => {
 
 export default function CommunityCards({ cards }: CommunityCardsProps) {
 	return (
-		<ul className="flex flex-col gap-4">
+		<ul className="md:ml-[10%] flex flex-col gap-4">
 			{cards.map((card) => (
 				<Card key={card.href} {...card} />
 			))}

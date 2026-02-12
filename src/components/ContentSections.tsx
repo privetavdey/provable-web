@@ -1,11 +1,18 @@
 interface ContentSectionsProps {
 	sections: {
 		_type: string;
+		colSpan?: number;
 		[key: string]: unknown;
 	}[];
 	// biome-ignore lint/suspicious/noExplicitAny: slice components have varying prop types
 	components: Record<string, React.ComponentType<any>>;
 }
+
+const colSpanMap: Record<number, string> = {
+	2: "md:col-span-2",
+	3: "md:col-span-3",
+};
+
 export default function ContentSections({
 	sections,
 	components,
@@ -21,7 +28,16 @@ export default function ContentSections({
 					console.warn(`Component ${section._type} not found`);
 					return null;
 				}
-				return <Component {...section} key={`${section._type}-${i}`} />;
+				const { colSpan, ...rest } = section;
+				const spanClass = colSpan ? colSpanMap[colSpan] : undefined;
+				if (spanClass) {
+					return (
+						<div className={spanClass} key={`${section._type}-${i}`}>
+							<Component {...rest} />
+						</div>
+					);
+				}
+				return <Component {...rest} key={`${section._type}-${i}`} />;
 			})}
 		</div>
 	);

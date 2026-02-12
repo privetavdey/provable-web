@@ -101,6 +101,9 @@ export default function Navbar() {
 						components={panelComponents}
 					/>
 				))}
+				panelGridClassNames={data.navbar.panels.map(
+					(panel) => (panel as { gridClassName?: string }).gridClassName,
+				)}
 			/>
 			<MobileNavPanel components={panelComponents} />
 		</div>

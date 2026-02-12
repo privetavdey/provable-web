@@ -133,23 +133,14 @@ export default {
 		panels: [
 			{
 				label: "Products",
+				gridClassName: "md:grid-cols-2",
 				sections: [
 					{
 						_type: "linkGrid",
 						heading: "Overview",
 						blurb: "Discover how Provable brings privacy to the world",
+						colSpan: 2,
 						links: [],
-					},
-					{
-						_type: "productCard",
-						heading: "Explorer",
-						title: "Navigate the blockchain",
-						blurb: "Let people stay in control of their data.",
-						href: "https://explorer.provable.com/",
-						background: "navigation/wallet-bg.webp",
-						image: "developer/developer_explorer_media.png",
-						imageClassName: "right-0 top-0 w-[80%] translate-x-[35%]",
-						productIcon: "explorer_white",
 					},
 					{
 						_type: "productCard",
@@ -163,10 +154,22 @@ export default {
 						iconClassName: "h-28 w-auto",
 						productIcon: "shield-logo-white",
 					},
+					{
+						_type: "productCard",
+						heading: "Explorer",
+						title: "Navigate the blockchain",
+						blurb: "Let people stay in control of their data.",
+						href: "https://explorer.provable.com/",
+						background: "navigation/wallet-bg.webp",
+						image: "developer/developer_explorer_media.png",
+						imageClassName: "right-0 top-0 w-[80%] translate-x-[35%]",
+						productIcon: "explorer_white",
+					},
 				],
 			},
 			{
 				label: "Developers",
+				gridClassName: "md:grid-cols-3",
 				sections: [
 					{
 						_type: "linkGrid",
@@ -199,6 +202,7 @@ export default {
 						_type: "linkGrid",
 						heading: "Developer Ecosystem",
 						size: "large",
+						colSpan: 2,
 						blurb: "Learn more about Provable's tools for developers",
 						links: [
 							{
@@ -248,6 +252,7 @@ export default {
 			},
 			{
 				label: "Updates",
+				gridClassName: "md:grid-cols-2",
 				sections: [
 					{
 						_type: "linkGrid",
@@ -286,6 +291,7 @@ export default {
 			},
 			{
 				label: "Company",
+				gridClassName: "md:grid-cols-2",
 				sections: [
 					{
 						_type: "linkGrid",
