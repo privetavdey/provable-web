@@ -170,7 +170,7 @@ export default {
 			},
 			{
 				label: "Developers",
-				gridClassName: "md:grid-cols-3",
+				gridClassName: "md:grid-cols-3 pb-24",
 				sections: [
 					{
 						_type: "linkGrid",
@@ -358,7 +358,7 @@ export default {
 		},
 		{
 			_type: "aleo",
-			subheading: "Navigate and analyze activity on the Aleo blockchain",
+			subheading: "Gain insights with Provable's Explorer, a tool to seamlessly navigate and analyze activity on the Aleo blockchain.",
 			button: {
 				label: "Start exploring",
 			},
@@ -386,7 +386,7 @@ export default {
 					items: [
 						{
 							label: "Playground",
-							description: "Interactive environment to write and test Leo code",
+							description: "Experiment with Leo in a hands-on Playground, exploring its capabilities for building private, zero-knowledge apps.",
 							icon: "playground",
 						},
 						{
@@ -395,8 +395,8 @@ export default {
 							icon: "workshop",
 						},
 						{
-							label: "Documentation",
-							description: "Comprehensive guides for Leo developers",
+							label: "Developer Docs",
+							description: "Access detailed guides and resources to master Aleo's tools, from getting started with Leo to deploying ZK dApps.",
 							icon: "documentation",
 						},
 					],
@@ -407,7 +407,7 @@ export default {
 						{
 							label: "SDK",
 							description:
-								"Complete toolkit for building ZK first apps on Aleo",
+								"Our SDK simplifies building on Aleo, providing developers with the tools needed to create privacy-focused blockchain apps.",
 							href: "https://www.provable.tools/",
 							icon: "sdk",
 						},
@@ -419,7 +419,7 @@ export default {
 						{
 							label: "ARCs",
 							description:
-								"Standards ensuring consistent, interoperable applications",
+								"Access ARCs\u2014standards and guidelines for creating consistent, interoperable zero-knowledge applications across Aleo.",
 							icon: "arcs",
 						},
 					],
@@ -430,13 +430,13 @@ export default {
 						{
 							label: "snarkOS",
 							description:
-								"The operating system powering Aleo's private blockchain",
+								"snarkOS powers Aleo's private blockchain, offering the infrastructure to run scalable, ZK applications seamlessly.",
 							icon: "snark_os",
 						},
 						{
 							label: "snarkVM",
 							description:
-								"Execute zero-knowledge proofs with efficiency and security",
+								"snarkVM executes zero-knowledge proofs, enabling private computation and efficient, secure dApp functionality on Aleo.",
 							icon: "snark_vm",
 						},
 					],
@@ -469,7 +469,7 @@ export default {
 		{
 			_type: "pullquote",
 			heading:
-				"We equip developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy",
+				"Unlock the potential of zero-knowledge technology. Provable equips developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy.",
 			upperEyebrow: "Complete Zk Toolkit",
 			lowerEyebrow: "Private by default",
 		},
@@ -478,14 +478,14 @@ export default {
 			sections: [
 				{
 					_type: "textWithImage",
-					subhead: "About provable",
+					subhead: "About Us",
 					heading:
-						"We're creating the infrastructure for a private-by-default digital world",
+						"At Provable, our mission is to redefine trust and privacy in the digital world.",
 					blurb:
-						"Our tools and applications enable developers to build secure, compliant solutions that protect user data without compromising on performance or usability.",
+						"Simplifying zero-knowledge technology so developers can build applications that prioritize security, user control, and scalability.",
 					cta: {
-						label: "Our Story",
-						variant: "outline",
+						label: "Join Us",
+						variant: "dark",
 					},
 					image: "/images/about/about_illo.svg",
 				},

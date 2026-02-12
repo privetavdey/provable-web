@@ -67,13 +67,13 @@ export default function Leo({ subheading, button, lists, chips }: LeoProps) {
 					))}
 				</ul>
 
-				<ul className="grid grid-cols-1 mt-40 md:mt-72 lg:mt-40 md:grid-cols-2 lg:grid-cols-3 gap-y-48">
+				<ul className="grid grid-cols-1 mt-40 md:mt-72 lg:mt-40 md:grid-cols-2 lg:grid-cols-3 gap-x-24 gap-y-48">
 					{lists.map((list) => (
 						<li key={list.heading} className="list-none w-full">
 							<h3 className="text-12-mono mb-32 opacity-50 font-mono uppercase">
 								{list.heading}
 							</h3>
-							<ul className="flex flex-col lg:gap-y-40 gap-y-32">
+							<ul className="flex flex-col gap-y-24">
 								{list?.items?.map((item) => (
 									<LinkGridItem
 										variant="vertical"
