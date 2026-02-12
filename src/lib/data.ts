@@ -147,7 +147,7 @@ export default {
 						blurb: "Let people stay in control of their data.",
 						href: "https://explorer.provable.com/",
 						background: "navigation/wallet-bg.webp",
-						image: "navigation/group-626522.webp",
+						image: "",
 						productIcon: "explorer_white",
 					},
 					{
@@ -158,7 +158,7 @@ export default {
 							"Secure wallet for managing assets and interacting with Aleo",
 						href: "",
 						background: "navigation/explorer-bg.webp",
-						image: "navigation/home-shielded.webp",
+						image: "",
 						productIcon: "shield-logo",
 					},
 				],

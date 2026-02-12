@@ -53,11 +53,13 @@ export default function ProductCard({
 				src={`/images/${background}`}
 				alt=""
 			/>
-			<img
-				className="absolute right-0 top-1/2 -translate-y-[40%] z-2 w-[55%] h-auto object-contain"
-				src={`/images/${image}`}
-				alt=""
-			/>
+			{image && (
+				<img
+					className="absolute right-0 top-1/2 -translate-y-[40%] z-2 w-[55%] h-auto object-contain"
+					src={`/images/${image}`}
+					alt=""
+				/>
+			)}
 		</Wrapper>
 	);
 }

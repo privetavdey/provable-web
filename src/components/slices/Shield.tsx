@@ -20,11 +20,11 @@ export default function Shield({
 		<Slice className="pt-80 lg:pt-150 pb-80 lg:pb-150">
 			<HeadingGroup subheading={subheading} button={button}>
 				Experience privacy with
-				<span className="inline-flex ml-8 items-baseline gap-[16px]">
+				<span className="inline-flex ml-16 items-baseline gap-[16px]">
 					<img
 						src="/icons/shield-logo.svg"
 						alt="Shield"
-						className="h-[.875em] w-auto pt-3 -ml-2"
+						className="h-[.875em] w-auto pt-3"
 					/>
 					Shield
 				</span>
