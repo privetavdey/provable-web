@@ -38,7 +38,7 @@ const ArticleCard = ({
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: {
 			enabled: true,
@@ -103,7 +103,7 @@ export default function ArticlesGrid({
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 	});
 
@@ -117,7 +117,7 @@ export default function ArticlesGrid({
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 	});
 

@@ -25,7 +25,7 @@ export default function IconRowItem({ heading, icon, blurb }: IconItemProps) {
 		},
 		intersection: {
 			threshold: 0.2,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 	});
 

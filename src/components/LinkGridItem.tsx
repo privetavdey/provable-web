@@ -28,7 +28,7 @@ export default function LinkGridItem({
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: {
 			enabled: !disableStagger,

@@ -34,7 +34,7 @@ export function useBaseAnimation(
 		intersection: intersectionOptions = {
 			threshold: 0.01,
 			rootMargin: "0px",
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: staggerOptions = {
 			enabled: false,

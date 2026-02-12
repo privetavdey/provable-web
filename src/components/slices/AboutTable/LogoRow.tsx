@@ -36,7 +36,7 @@ const Logo = ({
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: {
 			enabled: true,
@@ -56,7 +56,7 @@ const Logo = ({
 			<img
 				src={`/images/about/logos/${src}`}
 				alt={`${name} logo`}
-				className="w-auto object-contain max-w-[60%] h-26 mx-auto"
+				className="w-auto object-contain max-w-[70%] h-30 mx-auto"
 			/>
 			<LineRow
 				count={15}

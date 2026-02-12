@@ -23,7 +23,7 @@ const Card = ({ heading, icon, backgroundImage, href, subtext }: CardProps) => {
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: {
 			enabled: true,
@@ -80,7 +80,7 @@ export default function TwoUpGrid({
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 	});
 
