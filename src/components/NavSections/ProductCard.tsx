@@ -19,7 +19,7 @@ export default function ProductCard({
 	productIcon,
 }: ProductCardProps) {
 	return (
-		<div className="rounded-md overflow-hidden text-white relative h-450 md:h-auto md:min-h-300 md:max-h-400 md:w-490">
+		<div className="rounded-md overflow-hidden text-white relative h-280 md:h-auto md:min-h-300 md:max-h-400 md:w-490">
 			{href && (
 				<Button
 					iconClassName="!size-20"

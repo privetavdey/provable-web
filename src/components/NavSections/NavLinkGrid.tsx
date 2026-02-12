@@ -46,7 +46,7 @@ export default function NavLinkGrid({
 			)}
 		>
 			{(heading || blurb) && (
-				<div className="mb-48 md:mb-58 md:pt-8 md:px-16">
+				<div className="mb-20 md:mb-58 md:pt-8 md:px-16">
 					{heading && (
 						<HeadingWrapper
 							className="flex items-center gap-8"
@@ -58,12 +58,16 @@ export default function NavLinkGrid({
 							)}
 						</HeadingWrapper>
 					)}
-					{blurb && <p className="opacity-65 text-14 mt-8">{blurb}</p>}
-					<LineRow
-						count={size === "large" ? 40 : 40}
-						className="mt-24 !opacity-15"
-						theme="dark"
-					/>
+					{blurb && (
+						<p className="hidden md:block opacity-65 text-14 mt-8">{blurb}</p>
+					)}
+					<div className="hidden md:block">
+						<LineRow
+							count={size === "large" ? 40 : 40}
+							className="mt-24 !opacity-15"
+							theme="dark"
+						/>
+					</div>
 				</div>
 			)}
 			<ul

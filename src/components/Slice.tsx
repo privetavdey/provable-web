@@ -15,7 +15,7 @@ export default function Slice({
 		<section
 			className={cx(
 				"w-full",
-				!unconstrained && "lg:px-100 mx-auto px-margin-1 grid-contain",
+				!unconstrained && "mx-auto px-margin-1 grid-contain",
 				className,
 			)}
 		>

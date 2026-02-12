@@ -58,7 +58,7 @@ export default {
 						href: "",
 					},
 					{
-						label: "Shield App",
+						label: "Shield",
 						href: "",
 					},
 					{
@@ -251,7 +251,7 @@ export default {
 						href: "/blog",
 						blurb: "Stay up to date with ecosystem news",
 						featured: {
-							href: "/blog/galileo-wallet-announcement",
+							href: "/blog/shield-wallet-announcement",
 							category: "Releases",
 							thumbnail: "/images/nav_placeholder.jpg",
 							title: "Announcing snarkOS v3.6.x",
@@ -328,7 +328,7 @@ export default {
 				href: "",
 			},
 			callout: {
-				heading: "Shield App",
+				heading: "Shield",
 				blurb:
 					"The most private way to move stablecoins\u2014whether $100 or $100M",
 				href: "",
@@ -336,38 +336,8 @@ export default {
 			},
 		},
 		{
-			_type: "iconRow",
-			icons: [
-				{
-					heading: "Privacy without compromise",
-					blurb:
-						"Technology that delivers security and scalability by design, not as an afterthought.",
-					icon: "/icons/privacy.svg",
-				},
-				{
-					heading: "Tools for every layer",
-					blurb:
-						"A unified suite spanning developer infrastructure to everyday applications.",
-					icon: "/icons/tools.svg",
-				},
-				{
-					heading: "Control where it belongs",
-					blurb:
-						"Technology that puts control of assets, identity, and privacy where they belong: with users.",
-					icon: "/icons/controls.svg",
-				},
-			],
-		},
-		{
-			_type: "pullquote",
-			heading:
-				"We equip developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy",
-			upperEyebrow: "Complete Zk Toolkit",
-			lowerEyebrow: "Private by default",
-		},
-		{
-			_type: "galileo",
-			heading: "Shield App",
+			_type: "shield",
+			heading: "Shield",
 			subheading:
 				"The most private way to move stablecoins\u2014whether $100 or $100M",
 			button: {
@@ -461,6 +431,36 @@ export default {
 					],
 				},
 			],
+		},
+		{
+			_type: "iconRow",
+			icons: [
+				{
+					heading: "Privacy without compromise",
+					blurb:
+						"Technology that delivers security and scalability by design, not as an afterthought.",
+					icon: "/icons/privacy.svg",
+				},
+				{
+					heading: "Tools for every layer",
+					blurb:
+						"A unified suite spanning developer infrastructure to everyday applications.",
+					icon: "/icons/tools.svg",
+				},
+				{
+					heading: "Control where it belongs",
+					blurb:
+						"Technology that puts control of assets, identity, and privacy where they belong: with users.",
+					icon: "/icons/controls.svg",
+				},
+			],
+		},
+		{
+			_type: "pullquote",
+			heading:
+				"We equip developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy",
+			upperEyebrow: "Complete Zk Toolkit",
+			lowerEyebrow: "Private by default",
 		},
 		{
 			_type: "aboutTable",

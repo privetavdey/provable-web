@@ -8,7 +8,7 @@ import DeveloperHero from "@/components/slices/DeveloperHero";
 import AboutTable from "@/components/slices/AboutTable/AboutTable";
 import Aleo from "@/components/slices/Aleo";
 import ContentGrid from "@/components/slices/ContentGrid/ContentGrid";
-import Galileo from "@/components/slices/Galileo";
+import Shield from "@/components/slices/Shield";
 import Hero from "@/components/slices/Hero/Hero";
 import IconRow from "@/components/slices/IconRow/IconRow";
 import Leo from "@/components/slices/Leo";
@@ -24,7 +24,7 @@ export const sections = {
 	iconRow: IconRow,
 	contentGrid: ContentGrid,
 	pullquote: Pullquote,
-	galileo: Galileo,
+	shield: Shield,
 	aleo: Aleo,
 	leo: Leo,
 	aboutTable: AboutTable,
