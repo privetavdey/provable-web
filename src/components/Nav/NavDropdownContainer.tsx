@@ -6,7 +6,7 @@ import { useMenuStore } from "@/stores/menuStore";
 
 const SLIDE_PX = 16;
 const TRANSITION_MS = 200;
-const MORPH_MS = 250;
+const MORPH_S = 0.25;
 
 export default function NavDropdownContainer({
 	panels,
@@ -55,7 +55,6 @@ export default function NavDropdownContainer({
 			(ref) => ref?.style.cssText || "",
 		);
 
-		// Hide all panels
 		for (const ref of panelRefs.current) {
 			if (ref) {
 				ref.style.position = "absolute";
@@ -65,7 +64,6 @@ export default function NavDropdownContainer({
 			}
 		}
 
-		// Measure each one in isolation
 		dimsCache.current = panelRefs.current.map((panel) => {
 			if (!panel) return { width: 0, height: 0 };
 			panel.style.position = "relative";
@@ -82,7 +80,6 @@ export default function NavDropdownContainer({
 			return dims;
 		});
 
-		// Restore everything
 		panelRefs.current.forEach((ref, i) => {
 			if (ref) ref.style.cssText = savedStyles[i];
 		});
@@ -97,7 +94,6 @@ export default function NavDropdownContainer({
 		}
 	}, []);
 
-	// Measure on mount and resize
 	useEffect(() => {
 		measureAllPanels();
 		const onResize = () => measureAllPanels();
@@ -120,12 +116,14 @@ export default function NavDropdownContainer({
 				// === OPEN ===
 				isOpenRef.current = true;
 
-				// Disable CSS transitions for instant setup
 				for (const ref of panelRefs.current) {
 					if (ref) ref.style.transition = "none";
 				}
 
-				// Set starting state BEFORE revealing container
+				// Size the container to the target panel immediately
+				inner.style.width = `${dims.width}px`;
+				inner.style.height = `${dims.height}px`;
+
 				gsap.set(inner, { opacity: 0, y: -8, scale: 0.98 });
 
 				for (let i = 0; i < panelRefs.current.length; i++) {
@@ -152,17 +150,12 @@ export default function NavDropdownContainer({
 					pointerEvents: "auto",
 				});
 
-				// Fade in backdrop
 				if (backdropRef.current) {
 					backdropRef.current.style.display = "block";
 					gsap.fromTo(
 						backdropRef.current,
 						{ opacity: 0 },
-						{
-							opacity: 1,
-							duration: MORPH_MS / 1000,
-							ease: "power2.out",
-						},
+						{ opacity: 1, duration: MORPH_S, ease: "power2.out" },
 					);
 				}
 
@@ -170,32 +163,35 @@ export default function NavDropdownContainer({
 					opacity: 1,
 					y: 0,
 					scale: 1,
-					duration: MORPH_MS / 1000,
+					duration: MORPH_S,
 					ease: "power3.out",
+					onComplete: () => {
+						inner.style.width = "";
+						inner.style.height = "";
+					},
 				});
 			} else {
 				// === SWITCH ===
 				const prev = prevPanelRef.current ?? 0;
 				const direction = activePanel > prev ? 1 : -1;
 
-				// Freeze current size for smooth morph
-				const currentRect = inner.getBoundingClientRect();
-				gsap.set(inner, {
-					width: Math.ceil(currentRect.width),
-					height: Math.ceil(currentRect.height),
-				});
+				// Disable transitions for instant layout swap
+				for (const ref of panelRefs.current) {
+					if (ref) ref.style.transition = "none";
+				}
 
-				// Position active panel in flow, others absolute
+				// Freeze current size
+				const currentRect = inner.getBoundingClientRect();
+				inner.style.width = `${Math.ceil(currentRect.width)}px`;
+				inner.style.height = `${Math.ceil(currentRect.height)}px`;
+
+				// Position active panel in flow
 				for (let i = 0; i < panelRefs.current.length; i++) {
 					const ref = panelRefs.current[i];
 					if (!ref) continue;
-					// Disable transitions for layout swap
-					ref.style.transition = "none";
 					if (i === activePanel) {
 						ref.style.position = "relative";
 						ref.style.inset = "auto";
-						ref.style.width = `${dims.width}px`;
-						// Start off-screen in direction
 						ref.style.opacity = "0";
 						ref.style.transform = `translate3d(${SLIDE_PX * direction}px,0,0)`;
 						ref.style.pointerEvents = "auto";
@@ -205,10 +201,22 @@ export default function NavDropdownContainer({
 					}
 				}
 
-				// Force reflow so the "no transition" state applies
+				// Force reflow so layout swap applies before transitions
 				void inner.offsetHeight;
 
-				// Now enable CSS transitions and animate
+				// Morph container size via GSAP (backdrop-blur is on a separate layer, so this is cheap)
+				gsap.to(inner, {
+					width: dims.width,
+					height: dims.height,
+					duration: MORPH_S,
+					ease: "power2.out",
+					onComplete: () => {
+						inner.style.width = "";
+						inner.style.height = "";
+					},
+				});
+
+				// CSS transitions for panel crossfade (compositor thread)
 				for (let i = 0; i < panelRefs.current.length; i++) {
 					const ref = panelRefs.current[i];
 					if (!ref) continue;
@@ -222,20 +230,6 @@ export default function NavDropdownContainer({
 						ref.style.pointerEvents = "none";
 					}
 				}
-
-				// Morph container size — only GSAP tween running
-				gsap.to(inner, {
-					width: dims.width,
-					height: dims.height,
-					duration: MORPH_MS / 1000,
-					ease: "power2.out",
-					onComplete: () => {
-						inner.style.width = "";
-						inner.style.height = "";
-						const activeRef = panelRefs.current[activePanel];
-						if (activeRef) activeRef.style.width = "";
-					},
-				});
 			}
 
 			prevPanelRef.current = activePanel;
@@ -246,11 +240,10 @@ export default function NavDropdownContainer({
 
 			gsap.killTweensOf(inner);
 
-			// Fade out backdrop
 			if (backdropRef.current) {
 				gsap.to(backdropRef.current, {
 					opacity: 0,
-					duration: MORPH_MS / 1000,
+					duration: MORPH_S,
 					ease: "power2.in",
 					onComplete: () => {
 						if (backdropRef.current) backdropRef.current.style.display = "none";
@@ -262,7 +255,7 @@ export default function NavDropdownContainer({
 				opacity: 0,
 				y: -8,
 				scale: 0.98,
-				duration: MORPH_MS / 1000,
+				duration: MORPH_S,
 				ease: "power3.in",
 				onComplete: () => {
 					gsap.set(container, { display: "none" });
@@ -286,7 +279,7 @@ export default function NavDropdownContainer({
 		<div className="hidden md:contents">
 			<div
 				ref={backdropRef}
-				className="fixed inset-0 -z-1 backdrop-blur-[6px] bg-black/5"
+				className="fixed inset-0 -z-1 backdrop-blur-[6px] bg-black/5 pointer-events-none"
 				style={{ display: "none", opacity: 0 }}
 			/>
 			<div
@@ -296,10 +289,10 @@ export default function NavDropdownContainer({
 			>
 				<div
 					ref={innerRef}
-					className="grid relative rounded-xl overflow-hidden shadow-[0_8px_40px_-8px_rgba(0,0,0,0.15),0_2px_12px_-2px_rgba(0,0,0,0.08)]"
+					className="grid relative rounded-[20px] overflow-hidden shadow-[0_8px_40px_-8px_rgba(0,0,0,0.15),0_2px_12px_-2px_rgba(0,0,0,0.08)]"
 					style={{ transformOrigin: "top center" }}
 				>
-					<div className="absolute inset-0 backdrop-blur-[8px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset] rounded-xl" />
+					<div className="absolute inset-0 backdrop-blur-[8px] bg-white/80 shadow-[0_0_40px_0_rgba(255,255,255,0.44)_inset] rounded-[20px]" />
 					{panels.map((panel, index) => (
 						<div
 							// biome-ignore lint/suspicious/noArrayIndexKey: panels order is static
