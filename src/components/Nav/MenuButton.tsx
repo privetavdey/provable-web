@@ -21,7 +21,12 @@ export default function MenuButton({
 			}
 			onClick={handleClick}
 		>
-			<div className={cx("flex flex-col gap-2", menuOpen ? "opacity-0" : "")}>
+			<div
+				className={cx(
+					"flex flex-col gap-2 transition-opacity duration-150 ease-quint-out",
+					menuOpen ? "opacity-0" : "",
+				)}
+			>
 				{Array.from({ length: 3 }).map((_, index) => (
 					<div
 						// biome-ignore lint/suspicious/noArrayIndexKey: static decorative bars
@@ -36,7 +41,7 @@ export default function MenuButton({
 
 			<Cross
 				className={cx(
-					"w-16 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-auto",
+					"w-16 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-auto transition-opacity duration-150 ease-quint-out",
 					menuOpen ? "opacity-100" : "opacity-0",
 				)}
 			/>

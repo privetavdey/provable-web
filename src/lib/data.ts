@@ -253,7 +253,7 @@ export default {
 			},
 			{
 				label: "Updates",
-				gridClassName: "md:grid-cols-2",
+				gridClassName: "md:grid-cols-2 md:max-w-[1006px]",
 				sections: [
 					{
 						_type: "linkGrid",

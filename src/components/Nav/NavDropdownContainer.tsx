@@ -4,9 +4,12 @@ import { useEffect, useRef, useCallback } from "react";
 import gsap from "@/lib/gsap";
 import { useMenuStore } from "@/stores/menuStore";
 
-const SLIDE_PX = 16;
-const TRANSITION_MS = 200;
-const MORPH_S = 0.25;
+const SLIDE_PX = 12;
+const TRANSITION_MS = 220;
+const MORPH_S = 0.35;
+const EASE_OPEN = "expo.out";
+const EASE_CLOSE = "power2.inOut";
+const CSS_EASE = "cubic-bezier(0.19, 1, 0.22, 1)";
 
 export default function NavDropdownContainer({
 	panels,
@@ -126,7 +129,7 @@ export default function NavDropdownContainer({
 				inner.style.width = `${dims.width}px`;
 				inner.style.height = `${dims.height}px`;
 
-				gsap.set(inner, { opacity: 0, y: -8, scale: 0.98 });
+				gsap.set(inner, { opacity: 0, y: -6, scale: 0.97 });
 
 				for (let i = 0; i < panelRefs.current.length; i++) {
 					const ref = panelRefs.current[i];
@@ -157,7 +160,7 @@ export default function NavDropdownContainer({
 					gsap.fromTo(
 						backdropRef.current,
 						{ opacity: 0 },
-						{ opacity: 1, duration: MORPH_S, ease: "power2.out" },
+						{ opacity: 1, duration: MORPH_S, ease: EASE_OPEN },
 					);
 				}
 
@@ -166,7 +169,8 @@ export default function NavDropdownContainer({
 					y: 0,
 					scale: 1,
 					duration: MORPH_S,
-					ease: "power3.out",
+					ease: EASE_OPEN,
+					delay: 0.04,
 					onComplete: () => {
 						inner.style.width = "";
 						inner.style.height = "";
@@ -209,7 +213,7 @@ export default function NavDropdownContainer({
 					width: dims.width,
 					height: dims.height,
 					duration: MORPH_S,
-					ease: "power2.out",
+					ease: EASE_OPEN,
 					onComplete: () => {
 						const activeRef = panelRefs.current[activePanel];
 						if (activeRef) {
@@ -226,7 +230,7 @@ export default function NavDropdownContainer({
 				for (let i = 0; i < panelRefs.current.length; i++) {
 					const ref = panelRefs.current[i];
 					if (!ref) continue;
-					ref.style.transition = `opacity ${TRANSITION_MS}ms ease-out, transform ${TRANSITION_MS}ms ease-out`;
+					ref.style.transition = `opacity ${TRANSITION_MS}ms ${CSS_EASE}, transform ${TRANSITION_MS}ms ${CSS_EASE}`;
 					if (i === activePanel) {
 						ref.style.opacity = "1";
 						ref.style.transform = "translate3d(0,0,0)";
@@ -249,8 +253,8 @@ export default function NavDropdownContainer({
 			if (backdropRef.current) {
 				gsap.to(backdropRef.current, {
 					opacity: 0,
-					duration: MORPH_S,
-					ease: "power2.in",
+					duration: MORPH_S * 0.7,
+					ease: EASE_CLOSE,
 					onComplete: () => {
 						if (backdropRef.current) backdropRef.current.style.display = "none";
 					},
@@ -259,10 +263,10 @@ export default function NavDropdownContainer({
 
 			gsap.to(inner, {
 				opacity: 0,
-				y: -8,
-				scale: 0.98,
-				duration: MORPH_S,
-				ease: "power3.in",
+				y: -6,
+				scale: 0.97,
+				duration: MORPH_S * 0.7,
+				ease: EASE_CLOSE,
 				onComplete: () => {
 					gsap.set(container, { display: "none" });
 					inner.style.width = "";
