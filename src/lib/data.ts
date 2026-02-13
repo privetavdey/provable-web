@@ -358,7 +358,8 @@ export default {
 		},
 		{
 			_type: "aleo",
-			subheading: "Gain insights with Provable's Explorer, a tool to seamlessly navigate and analyze activity on the Aleo blockchain.",
+			subheading:
+				"Gain insights with Provable's Explorer, a tool to seamlessly navigate and analyze activity on the Aleo blockchain.",
 			button: {
 				label: "Start exploring",
 			},
@@ -386,7 +387,8 @@ export default {
 					items: [
 						{
 							label: "Playground",
-							description: "Experiment with Leo in a hands-on Playground, exploring its capabilities for building private, zero-knowledge apps.",
+							description:
+								"Experiment with Leo in a hands-on Playground, exploring its capabilities for building private, zero-knowledge apps.",
 							icon: "playground",
 						},
 						{
@@ -396,7 +398,8 @@ export default {
 						},
 						{
 							label: "Developer Docs",
-							description: "Access detailed guides and resources to master Aleo's tools, from getting started with Leo to deploying ZK dApps.",
+							description:
+								"Access detailed guides and resources to master Aleo's tools, from getting started with Leo to deploying ZK dApps.",
 							icon: "documentation",
 						},
 					],
@@ -609,13 +612,7 @@ export default {
 						label: "Read more",
 						href: "",
 					},
-					articles: Array.from({ length: 5 }, (_, _i) => ({
-						heading: "Announcing snarkOS v3.6.x",
-						category: "Releases",
-						// thumbnail: "",
-						byline:
-							"The Provable team is happy to announce a new version of the snarkOS Aleo implementation. Aleo is a cryptocurrency enabling developers to build cryptographically secure dApps.",
-					})),
+					articles: [],
 				},
 			],
 		},

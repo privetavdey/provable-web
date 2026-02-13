@@ -7,9 +7,15 @@ import { useEffect } from "react";
 
 export default function MobileNavPanel({
 	components,
+	panels,
 }: {
 	// biome-ignore lint/suspicious/noExplicitAny: slice components have varying prop types
 	components: Record<string, React.ComponentType<any>>;
+	panels?: {
+		label: string;
+		sections: { _type: string; [key: string]: unknown }[];
+		[key: string]: unknown;
+	}[];
 }) {
 	const { menuOpen } = useMenuStore();
 	const year = new Date().getFullYear();
@@ -30,7 +36,7 @@ export default function MobileNavPanel({
 			)}
 		>
 			<div>
-				{data.navbar.panels.map((panel) => (
+				{(panels ?? data.navbar.panels).map((panel) => (
 					<Accordion
 						name="nav-panel"
 						title={panel.label}

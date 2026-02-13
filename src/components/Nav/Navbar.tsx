@@ -4,6 +4,7 @@ import data from "@/lib/data";
 import useResize from "@/lib/hooks/useResize";
 import { setCssVariable } from "@/utils/css";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import ArrowRight from "../ArrowRight";
 import MenuButton from "./MenuButton";
 import cx from "classix";
@@ -18,21 +19,33 @@ import CommunityCards from "../NavSections/CommunityCards";
 import LargeImageCard from "../NavSections/LargeImageCard";
 import MobileNavPanel from "./MobileNavPanel";
 import { useMenuStore } from "@/stores/menuStore";
+import type { FeaturedArticleData } from "@/lib/blog";
 
-export default function Navbar() {
+export default function Navbar({
+	featuredArticle,
+}: {
+	featuredArticle?: FeaturedArticleData | null;
+}) {
 	const el = useRef<HTMLDivElement>(null);
 	const { setActivePanel } = useMenuStore();
-	const [isScrolledDown, setIsScrolledDown] = useState(false);
+	const pathname = usePathname();
+	const forceDark = pathname.startsWith("/blog");
+	const [isScrolledDown, setIsScrolledDown] = useState(forceDark);
 
 	useEffect(() => {
+		if (forceDark) {
+			setIsScrolledDown(true);
+			return;
+		}
 		const onScroll = () => {
 			const isScrolledPastHero = window.scrollY > window.innerHeight - 20;
 			setIsScrolledDown(isScrolledPastHero);
 		};
 
+		onScroll();
 		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
-	}, []);
+	}, [forceDark]);
 
 	const updateNavHeight = () => {
 		setCssVariable("--nav-height", `${el.current?.offsetHeight}px`);
@@ -47,6 +60,18 @@ export default function Navbar() {
 		communityCards: CommunityCards,
 		largeImageCard: LargeImageCard,
 	};
+
+	const panels = data.navbar.panels.map((panel) => {
+		if (!featuredArticle || panel.label !== "Updates") return panel;
+		return {
+			...panel,
+			sections: panel.sections.map((section) => {
+				if (section._type !== "linkGrid" || !("featured" in section))
+					return section;
+				return { ...section, featured: featuredArticle };
+			}),
+		};
+	});
 
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: wrapper needs onMouseLeave for nav dropdown
@@ -65,7 +90,7 @@ export default function Navbar() {
 					<div className="flex items-center gap-24">
 						<LogoMark className="w-20 h-auto" />
 						<ul className="hidden md:flex gap-16 uppercase">
-							{data.navbar.panels.map((panel, index) => (
+							{panels.map((panel, index) => (
 								<NavDropdownItem
 									key={panel.label}
 									index={index}
@@ -94,18 +119,18 @@ export default function Navbar() {
 				/>
 			</nav>
 			<NavDropdownContainer
-				panels={data.navbar.panels.map((panel) => (
+				panels={panels.map((panel) => (
 					<ContentSections
 						key={panel.label}
 						sections={panel.sections}
 						components={panelComponents}
 					/>
 				))}
-				panelGridClassNames={data.navbar.panels.map(
+				panelGridClassNames={panels.map(
 					(panel) => (panel as { gridClassName?: string }).gridClassName,
 				)}
 			/>
-			<MobileNavPanel components={panelComponents} />
+			<MobileNavPanel components={panelComponents} panels={panels} />
 		</div>
 	);
 }

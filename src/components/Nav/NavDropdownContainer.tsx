@@ -187,37 +187,38 @@ export default function NavDropdownContainer({
 				inner.style.width = `${Math.ceil(currentRect.width)}px`;
 				inner.style.height = `${Math.ceil(currentRect.height)}px`;
 
-				// Position active panel in flow, pin to target width to prevent text reflow
+				// Keep ALL panels absolute during crossfade to prevent layout glitch
 				for (let i = 0; i < panelRefs.current.length; i++) {
 					const ref = panelRefs.current[i];
 					if (!ref) continue;
+					ref.style.position = "absolute";
+					ref.style.inset = "0";
 					if (i === activePanel) {
 						ref.style.width = `${dims.width}px`;
-						ref.style.position = "relative";
-						ref.style.inset = "auto";
 						ref.style.opacity = "0";
 						ref.style.transform = `translate3d(${SLIDE_PX * direction}px,0,0)`;
 						ref.style.pointerEvents = "auto";
-					} else if (ref.style.position !== "absolute") {
-						ref.style.position = "absolute";
-						ref.style.inset = "0";
 					}
 				}
 
 				// Force reflow so layout swap applies before transitions
 				void inner.offsetHeight;
 
-				// Morph container size via GSAP (backdrop-blur is on a separate layer, so this is cheap)
+				// Morph container size via GSAP
 				gsap.to(inner, {
 					width: dims.width,
 					height: dims.height,
 					duration: MORPH_S,
 					ease: "power2.out",
 					onComplete: () => {
+						const activeRef = panelRefs.current[activePanel];
+						if (activeRef) {
+							activeRef.style.position = "relative";
+							activeRef.style.inset = "auto";
+							activeRef.style.width = "";
+						}
 						inner.style.width = "";
 						inner.style.height = "";
-						const activeRef = panelRefs.current[activePanel];
-						if (activeRef) activeRef.style.width = "";
 					},
 				});
 
