@@ -23,7 +23,7 @@ export default async function BlogPage() {
 					<img src="/images/blog/graph-left.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
 					<img src="/images/blog/graph-right.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
 				</div>
-				<div className="max-w-[1400px] mx-auto relative">
+				<div className="relative">
 					<h1 className="text-48 font-bold mb-40 max-w-[485px]">
 						Read the latest from Provable
 					</h1>

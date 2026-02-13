@@ -103,8 +103,7 @@ export default async function BlogPostPage({
 			{/* Related Posts */}
 			{relatedPosts.length > 0 && (
 				<section className="w-full max-w-[1536px] mx-auto px-margin-1 mb-[12rem]">
-					<div className="max-w-[1400px] mx-auto">
-						<div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-32 lg:gap-48">
+					<div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-32 lg:gap-48">
 							<h2 className="text-32 font-bold shrink-0">Read more</h2>
 							<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-24 flex-1">
 								{relatedPosts.map((article) => (
@@ -137,7 +136,6 @@ export default async function BlogPostPage({
 								))}
 							</div>
 						</div>
-					</div>
 				</section>
 			)}
 		</main>
