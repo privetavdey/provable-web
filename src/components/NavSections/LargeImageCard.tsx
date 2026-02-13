@@ -25,7 +25,13 @@ export default function LargeImageCard({
 					</h3>
 				)}
 				{cta?.label && (
-					<Button className="mt-16" label={cta.label} variant="glass" />
+					<Button
+						className="mt-16"
+						label={cta.label}
+						href={cta.href}
+						variant="glass"
+						disableAnimation
+					/>
 				)}
 			</div>
 			<img

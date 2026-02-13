@@ -24,10 +24,6 @@
 				content-visibility var(--duration) var(--ease);
 		}
 
-		& button {
-			background: var(--color-white);
-		}
-
 		& [data-accordion="icon"] {
 			transform: rotate(180deg);
 			color: var(--color-black);

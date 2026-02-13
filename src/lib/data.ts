@@ -170,7 +170,7 @@ export default {
 			},
 			{
 				label: "Developers",
-				gridClassName: "md:grid-cols-3 pb-24",
+				gridClassName: "md:grid-cols-3 py-24",
 				sections: [
 					{
 						_type: "linkGrid",
@@ -204,6 +204,7 @@ export default {
 						heading: "Developer Ecosystem",
 						size: "large",
 						colSpan: 2,
+						borderLeft: true,
 						blurb: "Learn more about Provable's tools for developers",
 						links: [
 							{

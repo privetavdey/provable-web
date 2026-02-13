@@ -40,17 +40,21 @@ export default function ProductCard({
 						/>
 					)}
 					{heading && (
-						<span className="font-bold text-24 md:text-28">{heading}</span>
+						<span className="font-bold text-[20px] md:text-[32px] leading-none tracking-[-0.6px] md:tracking-[-0.96px]">
+							{heading}
+						</span>
 					)}
 				</div>
 				<div className="max-w-[55%]">
 					{title && (
-						<h3 className="font-bold text-24 md:text-28 leading-[1.15]">
+						<h3 className="font-bold text-[20px] md:text-[32px] leading-[1.15] tracking-[-0.6px] md:tracking-[-0.96px]">
 							{title}
 						</h3>
 					)}
 					{blurb && (
-						<p className="opacity-80 mt-12 text-14 leading-[1.4]">{blurb}</p>
+						<p className="opacity-80 mt-12 text-[14px] leading-[1.3] tracking-[-0.14px]">
+							{blurb}
+						</p>
 					)}
 				</div>
 			</div>

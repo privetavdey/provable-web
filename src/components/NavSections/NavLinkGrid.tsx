@@ -10,6 +10,7 @@ interface NavLinkGridProps {
 	blurb: string;
 	href: string;
 	size: "large" | "small";
+	borderLeft?: boolean;
 	links: {
 		label: string;
 		description: string;
@@ -31,6 +32,7 @@ export default function NavLinkGrid({
 	blurb,
 	href,
 	featured,
+	borderLeft = false,
 	size = "small",
 }: NavLinkGridProps) {
 	const HeadingWrapper = href ? "a" : "div";
@@ -38,8 +40,9 @@ export default function NavLinkGrid({
 	return (
 		<div
 			className={cx(
-				"md:p-8 border-b border-b-black/8 md:border-b-0 flex flex-col pb-16 md:pb-0",
+				"md:p-8 flex flex-col pb-16 md:pb-0",
 				featured && "justify-between",
+				borderLeft && "md:border-l md:border-black/10 md:pl-16",
 			)}
 		>
 			{(heading || blurb) && (
@@ -58,13 +61,11 @@ export default function NavLinkGrid({
 					{blurb && (
 						<p className="hidden md:block opacity-65 text-14 mt-8">{blurb}</p>
 					)}
-					<div className="hidden md:block">
-						<LineRow
-							count={size === "large" ? 40 : 40}
-							className="mt-24 !opacity-15"
-							theme="dark"
-						/>
-					</div>
+					<LineRow
+						count={40}
+						className="mt-24 !opacity-15"
+						theme="dark"
+					/>
 				</div>
 			)}
 			<ul
@@ -81,6 +82,7 @@ export default function NavLinkGrid({
 							{...link}
 							variant="horizontal"
 							disableStagger
+							disableAnimation
 						/>
 					))}
 			</ul>

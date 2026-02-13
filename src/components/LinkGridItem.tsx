@@ -11,6 +11,7 @@ export default function LinkGridItem({
 	icon,
 	variant = "horizontal",
 	disableStagger = false,
+	disableAnimation = false,
 }: {
 	label: string;
 	href: string;
@@ -18,10 +19,12 @@ export default function LinkGridItem({
 	icon: string;
 	variant: "vertical" | "horizontal";
 	disableStagger?: boolean;
+	disableAnimation?: boolean;
 }) {
 	const iconSrc = `/icons/${icon}.svg`;
 
 	const { ref } = useAnimateAlpha({
+		disabled: disableAnimation,
 		animation: {
 			duration: 1.2,
 			ease: "power2.out",

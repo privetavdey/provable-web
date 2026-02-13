@@ -88,7 +88,7 @@ export default function Navbar({
 			>
 				<div className="flex justify-between items-center">
 					<div className="flex items-center gap-24">
-						<LogoMark className="w-20 h-auto" />
+						<a href="/"><LogoMark className="w-20 h-auto" /></a>
 						<ul className="hidden md:flex gap-16 uppercase">
 							{panels.map((panel, index) => (
 								<NavDropdownItem

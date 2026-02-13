@@ -89,11 +89,13 @@ export default function MobileNavPanel({
 			<div className="mt-64 px-16">
 				<div className="text-12-mono uppercase font-mono">
 					<div className="mb-32 opacity-50">&copy; Provable {year}</div>
-					<img
-						src="/branding/logo_gradient.svg"
-						alt="Logo"
-						className="w-full h-auto"
-					/>
+					<a href="/">
+						<img
+							src="/branding/logo_gradient.svg"
+							alt="Logo"
+							className="w-full h-auto"
+						/>
+					</a>
 				</div>
 			</div>
 		</div>

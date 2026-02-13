@@ -13,6 +13,7 @@ export default function Button({
 	className = "",
 	iconClassName = "",
 	hideIcon = false,
+	disableAnimation = false,
 	type = "button",
 	...rest
 }: {
@@ -22,9 +23,10 @@ export default function Button({
 	className?: string;
 	iconClassName?: string;
 	hideIcon?: boolean;
+	disableAnimation?: boolean;
 	type?: "button" | "submit" | "reset";
 }) {
-	const { ref } = useAnimateAlpha();
+	const { ref } = useAnimateAlpha({ disabled: disableAnimation });
 	const Component = href ? "a" : "button";
 
 	const themeVariants = {
