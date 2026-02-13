@@ -402,16 +402,14 @@ button {
 	width: 3.2rem;
 	height: 3.2rem;
 	border-radius: 0.8rem;
-	background: rgba(7, 5, 4, 0.04);
-	border: 1px solid rgba(7, 5, 4, 0.06);
+	background: transparent;
+	border: none;
 	color: rgba(7, 5, 4, 0.4);
-	transition:
-		color 0.15s,
-		background 0.15s;
+	transition: color 0.15s;
 	z-index: 1;
 
 	&:hover {
-		background: rgba(7, 5, 4, 0.08);
+		color: rgba(7, 5, 4, 0.6);
 		color: rgba(7, 5, 4, 0.7);
 	}
 }

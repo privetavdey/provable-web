@@ -62,16 +62,16 @@ const Logo = ({
 				style={{ height: height || 30 }}
 			/>
 			<LineRow
-				count={15}
+				theme="dark"
 				className={cx(
-					"!absolute [&_div]:bg-black/20 bottom-0 px-20 left-0 right-0",
+					"!absolute !opacity-20 bottom-0 px-20 left-0 right-0",
 					isInUnfinishedRow ? "lg:bottom-0" : "",
 				)}
 			/>
 			<LineRow
-				count={15}
+				theme="dark"
 				className={cx(
-					"!absolute [&_div]:bg-black/20 top-0 px-20 left-0 right-0 ",
+					"!absolute !opacity-20 top-0 px-20 left-0 right-0",
 					index < 2 ? "block lg:hidden" : "hidden",
 				)}
 			/>

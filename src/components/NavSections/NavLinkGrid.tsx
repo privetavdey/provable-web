@@ -42,7 +42,7 @@ export default function NavLinkGrid({
 			className={cx(
 				"md:p-8 flex flex-col pb-16 md:pb-0",
 				featured && "justify-between",
-				borderLeft && "md:border-l md:border-black/10 md:pl-16",
+				borderLeft && "md:pl-16 md:relative md:before:absolute md:before:left-0 md:before:top-[16px] md:before:bottom-[16px] md:before:w-px md:before:bg-black/10",
 			)}
 		>
 			{(heading || blurb) && (

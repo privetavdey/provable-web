@@ -47,8 +47,12 @@ export default async function BlogPostPage({
 	return (
 		<main>
 			{/* Header */}
-			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[16rem] pb-48">
-				<div className="flex flex-col items-center gap-24 max-w-[924px] mx-auto">
+			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[16rem] pb-48 relative">
+				<div className="absolute top-0 left-0 right-0 flex justify-between pointer-events-none overflow-hidden" aria-hidden="true">
+					<img src="/images/blog/graph-left.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
+					<img src="/images/blog/graph-right.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
+				</div>
+				<div className="flex flex-col items-center gap-24 max-w-[924px] mx-auto relative">
 					<div className="flex flex-col items-center gap-16">
 						<span className="text-12-mono font-mono uppercase opacity-65">
 							{post.tag}

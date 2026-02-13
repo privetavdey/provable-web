@@ -170,7 +170,7 @@ export default {
 			},
 			{
 				label: "Developers",
-				gridClassName: "md:grid-cols-3 py-24",
+				gridClassName: "md:grid-cols-3 pb-24",
 				sections: [
 					{
 						_type: "linkGrid",
