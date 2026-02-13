@@ -278,6 +278,7 @@ button {
 	letter-spacing: -0.01em;
 	font-weight: 500;
 	color: rgba(7, 5, 4, 0.8);
+	overflow-wrap: break-word;
 
 	& > * + * {
 		margin-top: 2.4rem;
@@ -313,6 +314,8 @@ button {
 	& a {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
+		overflow-wrap: break-word;
+		word-break: break-word;
 	}
 
 	& ul {

@@ -47,7 +47,7 @@ export default async function BlogPostPage({
 	return (
 		<main>
 			{/* Header */}
-			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[16rem] pb-48 relative">
+			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[16rem] pb-48 relative overflow-hidden">
 				<div className="absolute top-0 left-0 right-0 hidden md:flex justify-between pointer-events-none overflow-hidden" aria-hidden="true">
 					<img src="/images/blog/graph-left.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
 					<img src="/images/blog/graph-right.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
