@@ -4,7 +4,7 @@ import HorizontalScroll from "./HorizontalScroll";
 import { useAnimateAlpha } from "@/lib/animation/animateAlpha";
 
 interface LineArrangementProps {
-	variant: "pageBreak" | "galileo";
+	variant: "pageBreak" | "shield";
 	className?: string;
 	speed?: number; // Duration in seconds for one complete scroll cycle
 }
@@ -19,7 +19,7 @@ export default function LineArrangement({
 			? "/images/line_arrangement_page_break.svg"
 			: "/images/line_arrangement_galileo.svg";
 
-	const altText = variant === "pageBreak" ? "Vertical Lines" : "Galileo";
+	const altText = variant === "pageBreak" ? "Vertical Lines" : "Shield";
 
 	// Add alpha animation for smooth fade-in - match LogoCanvas timing
 	const { ref } = useAnimateAlpha({

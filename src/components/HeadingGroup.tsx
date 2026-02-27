@@ -22,36 +22,29 @@ export default function HeadingGroup({
 }) {
 	const { ref } = useAnimateColorText();
 	const { ref: alphaRef } = useAnimateAlpha();
-	const { ref: buttonRef } = useAnimateAlpha();
 
 	return (
 		<div className={cx("mx-auto text-center", className)}>
 			{children && (
 				<h2
 					ref={ref as React.RefObject<HTMLHeadingElement>}
-					className="text-32 mx-auto lg:w-[70%] lg:text-64"
+					className="text-32 mx-auto lg:text-64 md:w-[672px] lg:w-[70%] text-balance"
 				>
 					{children}
 				</h2>
 			)}
 			{heading && (
-				<h2 className="text-32 lg:w-[70%] mx-auto lg:text-64">{heading}</h2>
+				<h2 className="text-32 lg:text-64 md:w-[672px] lg:w-[70%] mx-auto text-balance">{heading}</h2>
 			)}
 			{subheading && (
 				<p
-					className="text-16 opacity-65 mt-15"
+					className="text-16 opacity-65 mt-15 md:max-w-[672px] mx-auto text-balance"
 					ref={alphaRef as React.RefObject<HTMLParagraphElement>}
 				>
 					{subheading}
 				</p>
 			)}
-			{button && (
-				<Button
-					ref={buttonRef as React.RefObject<HTMLButtonElement>}
-					className="mt-22"
-					{...button}
-				/>
-			)}
+			{button && <Button className="mt-22" {...button} />}
 		</div>
 	);
 }

@@ -17,13 +17,19 @@ export default function MenuButton({
 		<button
 			type="button"
 			className={
-				"outline md:hidden outline-solid outline-white/30 bg-white/8 py-8 px-17 rounded-full flex flex-col inset-shadow-white/20 w-48 flex-center inset-shadow-sm backdrop-blur-sm relative"
+				"outline lg:hidden outline-solid outline-white/30 bg-white/8 py-8 px-17 rounded-full flex flex-col inset-shadow-white/20 w-48 flex-center inset-shadow-sm backdrop-blur-sm relative"
 			}
 			onClick={handleClick}
 		>
-			<div className={cx("flex flex-col gap-2", menuOpen ? "opacity-0" : "")}>
+			<div
+				className={cx(
+					"flex flex-col gap-2 transition-opacity duration-150 ease-quint-out",
+					menuOpen ? "opacity-0" : "",
+				)}
+			>
 				{Array.from({ length: 3 }).map((_, index) => (
 					<div
+						// biome-ignore lint/suspicious/noArrayIndexKey: static decorative bars
 						key={index}
 						className={cx(
 							"w-14 h-[.15rem] ",
@@ -35,7 +41,7 @@ export default function MenuButton({
 
 			<Cross
 				className={cx(
-					"w-16 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-auto",
+					"w-16 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-auto transition-opacity duration-150 ease-quint-out",
 					menuOpen ? "opacity-100" : "opacity-0",
 				)}
 			/>

@@ -12,18 +12,20 @@ import { useAnimateAlpha } from "@/lib/animation/animateAlpha";
 
 interface LogoRowProps {
 	subhead: string;
-	logos: { src: ContentfulImage; name: string }[];
+	logos: { src: ContentfulImage; name: string; height?: number }[];
 }
 
 const Logo = ({
 	src,
 	name,
+	height,
 	isLast,
 	isInUnfinishedRow,
 	index,
 }: {
 	src: string;
 	name: string;
+	height?: number;
 	isLast: boolean;
 	isInUnfinishedRow: boolean;
 	index: number;
@@ -36,7 +38,7 @@ const Logo = ({
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: {
 			enabled: true,
@@ -47,7 +49,7 @@ const Logo = ({
 
 	return (
 		<li
-			ref={ref as any}
+			ref={ref as React.RefObject<HTMLLIElement>}
 			data-logo
 			data-last={isLast}
 			data-unfinished-row={isInUnfinishedRow}
@@ -56,19 +58,20 @@ const Logo = ({
 			<img
 				src={`/images/about/logos/${src}`}
 				alt={`${name} logo`}
-				className="w-auto object-contain max-w-[60%] h-26 mx-auto"
+				className="w-auto object-contain max-w-[70%] mx-auto"
+				style={{ height: height || 30 }}
 			/>
 			<LineRow
-				count={15}
+				theme="dark"
 				className={cx(
-					"!absolute [&_div]:bg-black/20 bottom-0 px-20 left-0 right-0",
+					"!absolute !opacity-20 bottom-0 px-20 left-0 right-0",
 					isInUnfinishedRow ? "lg:bottom-0" : "",
 				)}
 			/>
 			<LineRow
-				count={15}
+				theme="dark"
 				className={cx(
-					"!absolute [&_div]:bg-black/20 top-0 px-20 left-0 right-0 ",
+					"!absolute !opacity-20 top-0 px-20 left-0 right-0",
 					index < 2 ? "block lg:hidden" : "hidden",
 				)}
 			/>

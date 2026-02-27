@@ -1,6 +1,6 @@
 .accordion {
-	--duration: 0.795s;
-	--ease: var(--ease-quint-out);
+	--duration: 0.35s;
+	--ease: cubic-bezier(0.19, 1, 0.22, 1);
 
 	& summary::marker {
 		color: transparent;
@@ -24,10 +24,6 @@
 				content-visibility var(--duration) var(--ease);
 		}
 
-		& button {
-			background: var(--color-white);
-		}
-
 		& [data-accordion="icon"] {
 			transform: rotate(180deg);
 			color: var(--color-black);
@@ -42,10 +38,6 @@
 	}
 
 	& [data-accordion="icon"] {
-		/* position: absolute;
-		right: 1rem;
-		top: 1.5rem;
-		color: var(--color-white); */
 		transition:
 			colors var(--duration) var(--ease),
 			transform calc(var(--duration) / 2) var(--ease);

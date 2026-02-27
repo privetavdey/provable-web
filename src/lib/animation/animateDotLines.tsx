@@ -44,6 +44,8 @@ export function useAnimateDotLines(options: AnimateDotLinesOptions = {}) {
 		{ intersection: intersectionOptions, stagger: staggerOptions },
 		{
 			onEnter: (element, staggerDelay = 0) => {
+				// Kill any existing tween to prevent double-firing restart
+				gsap.killTweensOf(element);
 				// Animate the element itself from left to right, repeating infinitely
 				const parentWidth = element.parentElement?.clientWidth || 0;
 				gsap.fromTo(

@@ -5,6 +5,7 @@ import gsap from "@lib/gsap";
 import { useBaseAnimation } from "./useBaseAnimation";
 
 interface AnimateAlphaOptions {
+	disabled?: boolean;
 	animation?: {
 		duration?: number;
 		ease?: string;
@@ -23,8 +24,11 @@ interface AnimateAlphaOptions {
 	};
 }
 
+const noop = () => {};
+
 export function useAnimateAlpha(options: AnimateAlphaOptions = {}) {
 	const {
+		disabled = false,
 		animation: animationOptions = {
 			duration: 1.6,
 			ease: "expo.out",
@@ -34,7 +38,7 @@ export function useAnimateAlpha(options: AnimateAlphaOptions = {}) {
 		intersection: intersectionOptions = {
 			threshold: 0.01,
 			rootMargin: "0px",
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: staggerOptions = {
 			enabled: false,
@@ -48,36 +52,37 @@ export function useAnimateAlpha(options: AnimateAlphaOptions = {}) {
 
 	const { ref } = useBaseAnimation(
 		{ intersection: intersectionOptions, stagger: staggerOptions },
-		{
-			onEnter: (element, staggerDelay = 0) => {
-				gsap.to(element, {
-					autoAlpha: originalOpacityRef.current,
+		disabled
+			? { onEnter: noop, onExit: noop }
+			: {
+					onEnter: (element, staggerDelay = 0) => {
+						gsap.to(element, {
+							autoAlpha: originalOpacityRef.current,
+							duration: animationOptions.duration,
+							ease: animationOptions.ease,
+							delay: (animationOptions.delay || 0) + staggerDelay,
+						});
+					},
+					onExit: (element) => {
+						gsap.killTweensOf(element);
+						gsap.set(element, {
+							autoAlpha: 0,
+						});
+					},
+					onInitialSetup: (element) => {
+						// Capture the original opacity before any GSAP modifications
+						const computedStyle = window.getComputedStyle(element);
+						originalOpacityRef.current = parseFloat(computedStyle.opacity) || 1;
 
-					duration: animationOptions.duration,
-					ease: animationOptions.ease,
-					delay: (animationOptions.delay || 0) + staggerDelay,
-				});
-			},
-			onExit: (element) => {
-				gsap.killTweensOf(element);
-				gsap.set(element, {
-					autoAlpha: 0,
-				});
-			},
-			onInitialSetup: (element) => {
-				// Capture the original opacity before any GSAP modifications
-				const computedStyle = window.getComputedStyle(element);
-				originalOpacityRef.current = parseFloat(computedStyle.opacity) || 1;
-
-				// Set initial state
-				gsap.set(element, {
-					autoAlpha: 0,
-				});
-			},
-			onCleanup: (element) => {
-				gsap.killTweensOf(element);
-			},
-		},
+						// Set initial state
+						gsap.set(element, {
+							autoAlpha: 0,
+						});
+					},
+					onCleanup: (element) => {
+						gsap.killTweensOf(element);
+					},
+				},
 	);
 
 	return { ref };

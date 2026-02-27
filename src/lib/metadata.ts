@@ -46,8 +46,18 @@ export const baseMetadata = {
 		creator: "@provable",
 	},
 	icons: {
-		icon: "/favicon.ico",
-		shortcut: "/favicon-16x16.png",
+		icon: [
+			{
+				url: "/favicon-black.svg",
+				type: "image/svg+xml",
+				media: "(prefers-color-scheme: light)",
+			},
+			{
+				url: "/favicon-white.svg",
+				type: "image/svg+xml",
+				media: "(prefers-color-scheme: dark)",
+			},
+		],
 		apple: "/apple-touch-icon.png",
 	},
 	manifest: "/site.webmanifest",

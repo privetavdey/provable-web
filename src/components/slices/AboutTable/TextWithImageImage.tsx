@@ -1,6 +1,7 @@
 export default function TextWithImageImage() {
 	return (
 		<svg
+			aria-hidden="true"
 			xmlns="http://www.w3.org/2000/svg"
 			width="935"
 			height="516"

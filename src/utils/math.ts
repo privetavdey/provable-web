@@ -43,13 +43,16 @@ export function isPowerOfTwo(n: number) {
 	return !!n && (n & (n - 1)) === 0;
 }
 
-export const debounce = (callback: (...args: any[]) => void, timeout = 250) => {
+export const debounce = (
+	callback: (...args: unknown[]) => void,
+	timeout = 250,
+) => {
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
-	return (...args) => {
+	return (...args: unknown[]) => {
 		clearTimeout(timer);
 		timer = setTimeout(() => {
-			callback.apply(this, args);
+			callback(...args);
 		}, timeout);
 	};
 };

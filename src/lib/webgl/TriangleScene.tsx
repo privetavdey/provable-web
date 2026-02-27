@@ -10,8 +10,6 @@ import {
 } from "ogl";
 import Tempus from "tempus";
 import { triangleVertex, triangleFragment } from "./shaders";
-import gsap, { useGSAP } from "@/lib/gsap";
-import { useAnimationStore } from "@/stores/animationStore";
 
 interface TriangleSceneProps {
 	renderer: Renderer | null;
@@ -32,62 +30,9 @@ export default function TriangleScene({
 }: TriangleSceneProps) {
 	const meshRef = useRef<Mesh | null>(null);
 	const programRef = useRef<Program | null>(null);
-	const scaleRef = useRef({ value: 1.0 });
+	const scaleRef = useRef({ value: 4.5 });
 	const offsetYRef = useRef({ value: 0.0 });
-	const fadeRef = useRef({ value: 1.0 });
-	const setIntroAnimationComplete = useAnimationStore(
-		(state) => state.setIntroAnimationComplete,
-	);
-
-	// Animate mask with GSAP - three-part animation
-	useGSAP(() => {
-		if (!isTextureLoaded) return;
-
-		// Create timeline for three-part animation
-		const tl = gsap.timeline();
-
-		// Part 1: Move from bottom to center (keeping scale at 1)
-		tl.fromTo(
-			offsetYRef.current,
-			{ value: -0.6 }, // Start from bottom
-			{
-				value: 0, // Move to center
-				duration: 1.4,
-				ease: "expo.out",
-			},
-		);
-
-		// Part 2: Scale up way bigger
-		tl.to(
-			scaleRef.current,
-			{
-				value: 4.5, // Scale up much bigger (4.5x)
-				duration: 1.8,
-				ease: "expo.out",
-			},
-			"-=0.8", // Start much earlier while movement is still happening
-		);
-
-		// Part 3: Fade out the mask to reveal full gradient
-		tl.to(
-			fadeRef.current,
-			{
-				value: 0, // Fade out completely
-				duration: 0.8,
-				ease: "power2.out",
-			},
-			"-=1.6", // Start very early while scale is still growing
-		);
-
-		// Mark animation as complete when fade starts (allows other animations to start immediately)
-		tl.call(
-			() => {
-				setIntroAnimationComplete(true);
-			},
-			undefined,
-			"-=1.6",
-		); // Trigger right when fade starts
-	}, [isTextureLoaded, setIntroAnimationComplete]);
+	const fadeRef = useRef({ value: 0.0 });
 
 	useEffect(() => {
 		if (!renderer || !gl) return;
@@ -120,9 +65,9 @@ export default function TriangleScene({
 				uMaskTexture: { value: maskTexture || fallbackTexture },
 				uTextureLoaded: { value: isTextureLoaded ? 1.0 : 0.0 },
 				uResolution: { value: [renderer.width, renderer.height] },
-				uMaskScale: { value: 1.0 },
+				uMaskScale: { value: 4.5 },
 				uMaskOffsetY: { value: 0.0 },
-				uMaskFade: { value: 1.0 },
+				uMaskFade: { value: 0.0 },
 			},
 		});
 

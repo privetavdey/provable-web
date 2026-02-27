@@ -4,11 +4,10 @@ import { Resizer } from "@/lib/resize";
 const useResize = (callback: () => void) => {
 	useEffect(() => {
 		callback();
-		Resizer.add(callback);
+		const unsubscribe = Resizer.add(callback);
 
 		return () => {
-			Resizer.remove(callback);
-			Resizer.dispose();
+			unsubscribe();
 		};
 	});
 };

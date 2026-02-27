@@ -14,18 +14,24 @@ export default function LargeImageCard({
 	background,
 }: LargeImageCardProps) {
 	return (
-		<div className="rounded-md overflow-hidden text-white relative min-h-300 max-h-400 flex flex-col justify-between p-24 md:w-490">
+		<div className="rounded-md overflow-hidden text-white relative min-h-300 flex flex-col justify-between p-24">
 			<p className=" relative z-2 text-12-mono font-mono uppercase">
 				{subhead}
 			</p>
 			<div className="relative z-2">
 				{heading && (
-					<h3 className="font-bold text-24 md:text-28 lg:w-[18ch]">
+					<h3 className="font-bold text-24 lg:text-28 lg:w-[18ch]">
 						{heading}
 					</h3>
 				)}
 				{cta?.label && (
-					<Button className="mt-16" label={cta.label} variant="glass" />
+					<Button
+						className="mt-16"
+						label={cta.label}
+						href={cta.href}
+						variant="glass"
+						disableAnimation
+					/>
 				)}
 			</div>
 			<img

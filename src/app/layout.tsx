@@ -1,5 +1,4 @@
 import "@app/globals.css";
-import "lenis/dist/lenis.css";
 
 import { fontVariables } from "@/lib/fonts";
 import { baseMetadata } from "@/lib/metadata";
@@ -7,21 +6,24 @@ import Scroll from "@components/Scroll";
 import Navbar from "@/components/Nav/Navbar";
 import Footer from "@/components/Footer/Footer";
 import { StaggerProvider } from "@/lib/animation";
+import { getLatestPost } from "@/lib/blog";
 
 export const metadata = baseMetadata;
 
-export default function RootLayout({
+export default async function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	const featuredArticle = await getLatestPost();
+
 	return (
 		<html lang="en">
 			<body
 				className={`antialiased ${fontVariables} font-sans text-offblack bg-[#F4F4F4] text-16`}
 			>
 				<StaggerProvider>
-					<Navbar />
+					<Navbar featuredArticle={featuredArticle} />
 					<Scroll>{children}</Scroll>
 					<Footer />
 				</StaggerProvider>

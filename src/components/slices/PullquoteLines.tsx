@@ -17,7 +17,8 @@ export default function PullquoteLines({ className }: { className?: string }) {
 
 	return (
 		<svg
-			ref={ref as any}
+			aria-hidden="true"
+			ref={ref as React.RefObject<SVGSVGElement>}
 			className={className}
 			xmlns="http://www.w3.org/2000/svg"
 			width="100%"

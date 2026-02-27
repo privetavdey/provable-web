@@ -35,9 +35,7 @@ export default function TextWithImage({
 					alt={heading}
 					className="w-180 shrink-0 mb-32 lg:w-150 h-auto"
 				/>
-				<h3 className="text-24 font-bold mb-16 lg:text-28 lg:cols-w-4">
-					{heading}
-				</h3>
+				<h3 className="text-24 font-bold mb-16 lg:text-28">{heading}</h3>
 				<p className="text-14 opacity-64 mb-16">{blurb}</p>
 				{cta?.label && <Button label={cta.label} variant="outline" />}
 			</div>

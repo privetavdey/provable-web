@@ -34,7 +34,7 @@ export default {
 					},
 					{
 						label: "SDK",
-						href: "",
+						href: "https://www.provable.tools/",
 					},
 					{
 						label: "Wallet Adapter",
@@ -58,7 +58,7 @@ export default {
 						href: "",
 					},
 					{
-						label: "Galileo Wallet",
+						label: "Shield",
 						href: "",
 					},
 					{
@@ -128,15 +128,52 @@ export default {
 	navbar: {
 		cta: {
 			label: "We're hiring",
-			href: "",
+			href: "/careers",
 		},
 		panels: [
 			{
-				label: "Developers",
+				label: "Products",
+				gridClassName: "md:grid-cols-2",
 				sections: [
 					{
 						_type: "linkGrid",
-
+						heading: "Overview",
+						blurb: "Discover how Provable brings privacy to the world",
+						colSpan: 2,
+						links: [],
+					},
+					{
+						_type: "productCard",
+						heading: "Shield",
+						title: "Privacy first-hand",
+						blurb:
+							"Secure wallet for managing assets and interacting with Aleo",
+						href: "",
+						background: "navigation/explorer-bg.webp",
+						image: "galileo/shield_navigation.png",
+						imageClassName: "right-27 top-32 w-[35%]",
+						iconClassName: "h-28 w-auto",
+						productIcon: "shield-logo-white",
+					},
+					{
+						_type: "productCard",
+						heading: "Explorer",
+						title: "Navigate the blockchain",
+						blurb: "Let people stay in control of their data.",
+						href: "https://explorer.provable.com/",
+						background: "navigation/wallet-bg.webp",
+						image: "developer/developer_explorer_media.png",
+						imageClassName: "right-0 top-0 w-[80%] translate-x-[45%]",
+						productIcon: "explorer_white",
+					},
+				],
+			},
+			{
+				label: "Developers",
+				gridClassName: "md:grid-cols-3 pb-24",
+				sections: [
+					{
+						_type: "linkGrid",
 						heading: "Leo",
 						size: "small",
 						blurb: "A purpose-built language for ZK applications",
@@ -145,59 +182,70 @@ export default {
 								label: "Playground",
 								description:
 									"Interactive environment to write and test Leo code",
+								href: "https://play.leo-lang.org/",
 								icon: "playground",
 							},
 							{
 								label: "Workshop",
 								description: "Hands-on learning resources for ZK programming",
+								href: "https://github.com/ProvableHQ/leo",
 								icon: "workshop",
 							},
 							{
 								label: "Documentation",
 								description: "Comprehensive guides for Leo developers",
+								href: "https://docs.leo-lang.org/",
 								icon: "documentation",
 							},
 						],
 					},
 					{
 						_type: "linkGrid",
-						heading: "Ecosystem overview",
+						heading: "Developer Ecosystem",
 						size: "large",
-						blurb: "Learn more about Provable’s tools for developers",
+						colSpan: 2,
+						borderLeft: true,
+						blurb: "Learn more about Provable's tools for developers",
 						links: [
 							{
 								label: "snarkOS",
 								description:
 									"The operating system powering Aleo's private blockchain",
+								href: "https://github.com/ProvableHQ/snarkOS",
 								icon: "snark_os",
 							},
 							{
 								label: "snarkVM",
 								description:
 									"Execute zero-knowledge proofs with efficiency and security",
+								href: "https://github.com/ProvableHQ/snarkVM",
 								icon: "snark_vm",
 							},
 							{
 								label: "SDK",
 								description:
 									"Complete toolkit for building ZK first apps on Aleo",
+								href: "https://www.provable.tools/",
 								icon: "sdk",
 							},
 							{
 								label: "Wallet Adapter",
 								description: "Connect applications to Aleo wallets seamlessly",
+								href: "https://www.provable.tools/",
 								icon: "wallet_adapter",
 							},
 							{
 								label: "ARCs",
 								description:
 									"Standards ensuring consistent, interoperable applications",
+								href: "https://github.com/ProvableHQ/ARCs",
 								icon: "arcs",
 							},
 							{
 								label: "Explorer",
 								description:
 									"Navigate and analyze activity on the Aleo blockchain",
+								href: "https://explorer.provable.com/",
 								icon: "explorer",
 							},
 						],
@@ -205,61 +253,21 @@ export default {
 				],
 			},
 			{
-				label: "Solutions",
-				sections: [
-					{
-						_type: "linkGrid",
-						heading: "Solutions overview",
-						blurb: "Discover how Provable brings privacy to the world",
-						links: [
-							{
-								label: "Identity",
-								description: "Let people stay in control of their data",
-							},
-							{
-								label: "Payments",
-								description: "Secure, private and compliant crypto payments",
-							},
-						],
-					},
-					{
-						_type: "productCard",
-						heading: "Privacy first-hand",
-						blurb:
-							"Secure wallet for managing assets and interacting with Aleo",
-						href: "/products/leo",
-						background: "galileo/galileo_backer.jpg",
-						image: "galileo_screenshot.png",
-						productIcon: "galileo_logomark",
-					},
-				],
-			},
-			{
 				label: "Updates",
+				gridClassName: "md:grid-cols-2 md:max-w-[1006px]",
 				sections: [
 					{
 						_type: "linkGrid",
+						heading: "Blog",
+						href: "/blog",
+						blurb: "Stay up to date with ecosystem news",
 						featured: {
-							href: "/blog/galileo-wallet-announcement",
+							href: "/blog/shield-wallet-announcement",
 							category: "Releases",
 							thumbnail: "/images/nav_placeholder.jpg",
 							title: "Announcing snarkOS v3.6.x",
 						},
-						links: [
-							{
-								label: "Blog",
-								description: "Stay up to date with ecosystem news",
-							},
-							{
-								label: "Articles",
-							},
-							{
-								label: "Announcements",
-							},
-							{
-								label: "Releases",
-							},
-						],
+						links: [],
 					},
 					{
 						_type: "communityCards",
@@ -269,14 +277,15 @@ export default {
 								logo: "x.svg",
 								handle: "@ProvableHQ",
 								heading: "Follow us on X",
-								background: "",
+								background: "/images/navigation/Vector.svg",
 							},
 							{
 								type: "discord",
 								href: "https://discord.gg/aleo",
 								logo: "discord.svg",
 								heading: "Join our Discord",
-								background: "",
+								handle: "450K+ members",
+								background: "/images/navigation/Vector.svg",
 							},
 						],
 					},
@@ -284,21 +293,24 @@ export default {
 			},
 			{
 				label: "Company",
+				gridClassName: "md:grid-cols-2",
 				sections: [
 					{
 						_type: "linkGrid",
-						heading: "About us",
-						blurb: "Get to know the team, our mission and vision",
-						href: "/this/thing",
+						heading: "Company",
+						blurb: "Building the future of private technology",
 						links: [
 							{
-								label: "Press kit",
+								label: "Careers",
+								href: "/careers",
 							},
 							{
-								label: "Brand guidelines",
+								label: "Terms",
+								href: "/termsofuse",
 							},
 							{
-								label: "Get in touch",
+								label: "Privacy",
+								href: "/privacy",
 							},
 						],
 					},
@@ -306,10 +318,10 @@ export default {
 						_type: "largeImageCard",
 						subhead: "Privacy is the next frontier",
 						heading: "Help us build the future of private technology",
-						background: "/images/large_nav_card_bg.jpg",
+						background: "/images/navigation/hiring-bg.webp",
 						cta: {
 							label: "Join our team",
-							href: "",
+							href: "/careers",
 						},
 					},
 				],
@@ -328,11 +340,112 @@ export default {
 				href: "",
 			},
 			callout: {
-				heading: "Galileo Wallet",
-				blurb: "Secure wallet for managing assets and interacting with Aleo",
+				heading: "Shield",
+				blurb:
+					"The most private way to move stablecoins\u2014whether $100 or $100M",
 				href: "",
 				icon: "/icons/echelon.svg",
 			},
+		},
+		{
+			_type: "shield",
+			heading: "Shield",
+			subheading:
+				"The most private way to move stablecoins\u2014whether $100 or $100M",
+			button: {
+				label: "Download Shield",
+				href: "https://shield.app/",
+			},
+		},
+		{
+			_type: "aleo",
+			subheading:
+				"Gain insights with Provable's Explorer, a tool to seamlessly navigate and analyze activity on the Aleo blockchain.",
+			button: {
+				label: "Start exploring",
+			},
+			tags: [
+				{ label: "Everything about aleo", icon: "aleo_lettermark" },
+				{ label: "Quick and efficient", icon: "lightning" },
+			],
+		},
+		{
+			_type: "leo",
+			subheading: "A purpose-built language for zero-knowledge applications",
+			button: {
+				label: "Try out the tools",
+				href: "",
+			},
+			tags: [
+				{ label: "Plugins for IDE of your choice", icon: "block" },
+				{ label: "Open-source", icon: "target" },
+				{ label: "Seamless aleo integration", icon: "puzzle-rewards" },
+				{ label: "Intuitive syntax", icon: "programs" },
+			],
+			lists: [
+				{
+					heading: "Build confidently",
+					items: [
+						{
+							label: "Playground",
+							description:
+								"Experiment with Leo in a hands-on Playground, exploring its capabilities for building private, zero-knowledge apps.",
+							icon: "playground",
+						},
+						{
+							label: "Workshop",
+							description: "Hands-on learning resources for ZK programming",
+							icon: "workshop",
+						},
+						{
+							label: "Developer Docs",
+							description:
+								"Access detailed guides and resources to master Aleo's tools, from getting started with Leo to deploying ZK dApps.",
+							icon: "documentation",
+						},
+					],
+				},
+				{
+					heading: "Ship seamlessly",
+					items: [
+						{
+							label: "SDK",
+							description:
+								"Our SDK simplifies building on Aleo, providing developers with the tools needed to create privacy-focused blockchain apps.",
+							href: "https://www.provable.tools/",
+							icon: "sdk",
+						},
+						{
+							label: "Wallet Adapter",
+							description: "Connect applications to Aleo wallets seamlessly",
+							icon: "wallet_adapter",
+						},
+						{
+							label: "ARCs",
+							description:
+								"Access ARCs\u2014standards and guidelines for creating consistent, interoperable zero-knowledge applications across Aleo.",
+							icon: "arcs",
+						},
+					],
+				},
+				{
+					heading: "Run it all",
+					items: [
+						{
+							label: "snarkOS",
+							description:
+								"snarkOS powers Aleo's private blockchain, offering the infrastructure to run scalable, ZK applications seamlessly.",
+							icon: "snark_os",
+						},
+						{
+							label: "snarkVM",
+							description:
+								"snarkVM executes zero-knowledge proofs, enabling private computation and efficient, secure dApp functionality on Aleo.",
+							icon: "snark_vm",
+						},
+					],
+				},
+			],
 		},
 		{
 			_type: "iconRow",
@@ -360,118 +473,23 @@ export default {
 		{
 			_type: "pullquote",
 			heading:
-				"We equip developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy",
+				"Unlock the potential of zero-knowledge technology. Provable equips developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy.",
 			upperEyebrow: "Complete Zk Toolkit",
 			lowerEyebrow: "Private by default",
-		},
-		{
-			_type: "galileo",
-			heading: "Galileo Wallet",
-			subheading: "Secure wallet for managing assets and interacting with Aleo",
-			button: {
-				label: "Join waitlist",
-				href: "",
-			},
-		},
-		{
-			_type: "aleo",
-			subheading: "Navigate and analyze activity on the Aleo blockchain",
-			button: {
-				label: "Start exploring",
-			},
-			tags: [
-				{ label: "Everything about aleo", icon: "aleo_lettermark" },
-				{ label: "Quick and efficient", icon: "lightning" },
-			],
-		},
-		{
-			_type: "leo",
-			subheading: "A purpose-built language for zero-knowledge applications",
-			button: {
-				label: "Try out the tools",
-				href: "",
-			},
-			chips: [
-				"Plugins for IDE of your choice",
-				"Open-source",
-				"Seamless aleo integration",
-				"Intuitive syntax",
-			],
-			lists: [
-				{
-					heading: "Build confidently",
-					items: [
-						{
-							label: "Playground",
-							description: "Interactive environment to write and test Leo code",
-							icon: "playground",
-						},
-						{
-							label: "Workshop",
-							description: "Hands-on learning resources for ZK programming",
-							icon: "workshop",
-						},
-						{
-							label: "Documentation",
-							description: "Comprehensive guides for Leo developers",
-							icon: "documentation",
-						},
-					],
-				},
-				{
-					heading: "Ship seamlessly",
-					items: [
-						{
-							label: "SDK",
-							description:
-								"Complete toolkit for building ZK first apps on Aleo",
-							icon: "sdk",
-						},
-						{
-							label: "Wallet Adapter",
-							description: "Connect applications to Aleo wallets seamlessly",
-							icon: "wallet_adapter",
-						},
-						{
-							label: "ARCs",
-							description:
-								"Standards ensuring consistent, interoperable applications",
-							icon: "arcs",
-						},
-					],
-				},
-				{
-					heading: "Run it all",
-					items: [
-						{
-							label: "snarkOS",
-							description:
-								"The operating system powering Aleo's private blockchain",
-							icon: "snark_os",
-						},
-						{
-							label: "snarkVM",
-							description:
-								"Execute zero-knowledge proofs with efficiency and security",
-							icon: "snark_vm",
-						},
-					],
-				},
-			],
 		},
 		{
 			_type: "aboutTable",
 			sections: [
 				{
 					_type: "textWithImage",
-					subhead: "About provable",
+					subhead: "About Us",
 					heading:
-						"We're creating the infrastructure for a private-by-default digital world",
+						"At Provable, our mission is to redefine trust and privacy in the digital world.",
 					blurb:
-						"Our tools and applications enable developers to build secure, compliant solutions that protect user data without compromising on performance or usability.",
+						"Simplifying zero-knowledge technology so developers can build applications that prioritize security, user control, and scalability.",
 					cta: {
-						label: "Our Story",
-						variant: "outline",
+						label: "Join Us",
+						variant: "dark",
 					},
 					image: "/images/about/about_illo.svg",
 				},
@@ -496,6 +514,7 @@ export default {
 						{
 							name: "Aleo",
 							src: "aleo.svg",
+							height: 44,
 						},
 						{
 							name: "coinbase",
@@ -504,6 +523,7 @@ export default {
 						{
 							name: "Forte",
 							src: "forte.svg",
+							height: 38,
 						},
 						{
 							name: "Google Cloud",
@@ -534,10 +554,12 @@ export default {
 						{
 							name: "Etheral Ventures",
 							src: "ethereal.svg",
+							height: 36,
 						},
 						{
 							name: "Galaxy",
 							src: "galaxy.svg",
+							height: 34,
 						},
 						{
 							name: "placeholder",
@@ -546,10 +568,12 @@ export default {
 						{
 							name: "Samsung Next",
 							src: "samsung-next.svg",
+							height: 42,
 						},
 						{
 							name: "Variant",
 							src: "variant.svg",
+							height: 34,
 						},
 						{
 							name: "Tiger Global",
@@ -589,13 +613,7 @@ export default {
 						label: "Read more",
 						href: "",
 					},
-					articles: Array.from({ length: 5 }, (_, _i) => ({
-						heading: "Announcing snarkOS v3.6.x",
-						category: "Releases",
-						// thumbnail: "",
-						byline:
-							"The Provable team is happy to announce a new version of the snarkOS Aleo implementation. Aleo is a cryptocurrency enabling developers to build cryptographically secure dApps.",
-					})),
+					articles: [],
 				},
 			],
 		},

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" fill="none">
+	<defs>
+		<pattern id="vlines" patternUnits="userSpaceOnUse" width="6.7" height="10">
+			<line x1="0.5" y1="0" x2="0.5" y2="10" stroke="#D4D4D4" stroke-width="1"/>
+		</pattern>
+	</defs>
+	<rect x="525" y="0" width="55" height="26" fill="url(#vlines)"/>
+	<rect x="438" y="26" width="89" height="73" fill="url(#vlines)"/>
+	<rect x="154" y="26" width="184" height="74" fill="url(#vlines)"/>
+	<rect x="335" y="99" width="104" height="33" fill="url(#vlines)"/>
+	<rect x="0" y="99" width="155" height="60" fill="url(#vlines)"/>
+	<rect x="438" y="132" width="81" height="27" fill="url(#vlines)"/>
+	<rect x="517" y="159" width="63" height="71" fill="url(#vlines)"/>
+	<rect x="470" y="230" width="48" height="70" fill="url(#vlines)"/>
+	<rect x="0" y="195" width="60" height="55" fill="url(#vlines)"/>
+	<rect x="72" y="230" width="90" height="70" fill="url(#vlines)"/>
+</svg>

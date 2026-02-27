@@ -1,11 +1,19 @@
-export class Subscribable {
-	static subscribers = [];
+type Subscriber = {
+	callback: (data: unknown) => void;
+	priority: number;
+	id: symbol;
+};
 
-	static subscribe(cb) {
+export class Subscribable {
+	static subscribers: ((instance: Subscribable) => void)[] = [];
+
+	static subscribe(cb: (instance: Subscribable) => void) {
 		Subscribable.subscribers.push(cb);
 	}
 
-	add(callback, priority = 0, id = Symbol()) {
+	subscribers: Subscriber[] = [];
+
+	add(callback: (data: unknown) => void, priority = 0, id = Symbol()) {
 		const index = this.subscribers.findIndex((sub) => sub.priority > priority);
 		if (index === -1) {
 			this.subscribers.push({ callback, priority, id });
@@ -16,11 +24,11 @@ export class Subscribable {
 		return () => this.remove(id);
 	}
 
-	remove(id) {
+	remove(id: symbol) {
 		this.subscribers = this.subscribers.filter((sub) => sub.id !== id);
 	}
 
-	notify(data) {
+	notify(data: unknown) {
 		this.subscribers.forEach((sub) => {
 			sub.callback(data);
 		});

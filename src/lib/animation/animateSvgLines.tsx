@@ -86,7 +86,7 @@ export function useAnimateSvgLines(options: AnimateSvgLinesOptions = {}) {
 
 					// Elements past the midpoint move in the opposite direction (negative)
 					const targetX = isPastMidpoint ? -moveDistance : moveDistance;
-					const halfDuration = animationOptions.duration / 2;
+					const halfDuration = (animationOptions.duration ?? 3) / 2;
 
 					// Animate to center with scale growing to 5x
 					timeline.to(

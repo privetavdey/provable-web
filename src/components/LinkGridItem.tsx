@@ -10,27 +10,31 @@ export default function LinkGridItem({
 	description,
 	icon,
 	variant = "horizontal",
+	disableStagger = false,
+	disableAnimation = false,
 }: {
 	label: string;
 	href: string;
 	description: string;
 	icon: string;
 	variant: "vertical" | "horizontal";
+	disableStagger?: boolean;
+	disableAnimation?: boolean;
 }) {
 	const iconSrc = `/icons/${icon}.svg`;
 
 	const { ref } = useAnimateAlpha({
+		disabled: disableAnimation,
 		animation: {
 			duration: 1.2,
 			ease: "power2.out",
-			delay: 0.1,
 		},
 		intersection: {
 			threshold: 0.1,
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: {
-			enabled: true,
+			enabled: !disableStagger,
 			groupThreshold: 500,
 			staggerAmount: 0.08,
 		},
@@ -38,11 +42,11 @@ export default function LinkGridItem({
 
 	return (
 		<li
-			ref={ref as any}
+			ref={ref as React.RefObject<HTMLLIElement>}
 			className={cx(
 				"group cursor-pointer  duration-200 ease-quad-out group-hover:!bg-white/100 bg-white/0 rounded-md",
 				variant === "vertical" && "p-0",
-				variant === "horizontal" && "pl-0 pr-16 py-16 md:p-16",
+				variant === "horizontal" && "pl-0 pr-16 py-12 lg:p-16",
 			)}
 		>
 			<a href={href || undefined} className="block w-full">
@@ -76,7 +80,12 @@ export default function LinkGridItem({
 				</div>
 
 				{description && (
-					<p className="opacity-65 duration-200 ease-quad-out group-hover:opacity-100 text-14 mt-8">
+					<p
+						className={cx(
+							"opacity-65 duration-200 ease-quad-out group-hover:opacity-100 text-14 mt-8",
+							variant === "horizontal" && "block",
+						)}
+					>
 						{description}
 					</p>
 				)}

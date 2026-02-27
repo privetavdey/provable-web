@@ -49,12 +49,14 @@ const LargeImageCta = ({
 	return (
 		<Slice className="py-60 lg:py-120">
 			<div
-				style={{
-					"--spacing": "2.4rem",
-					"--spacing-mobile": "1.6rem",
-					"--size": "4rem",
-					"--size-mobile": "2rem",
-				}}
+				style={
+					{
+						"--spacing": "2.4rem",
+						"--spacing-mobile": "1.6rem",
+						"--size": "4rem",
+						"--size-mobile": "2rem",
+					} as React.CSSProperties
+				}
 				className="lg:h-740 h-600 max-h-screen relative rounded-xl text-white overflow-hidden w-full flex-center"
 			>
 				<CornerImages />

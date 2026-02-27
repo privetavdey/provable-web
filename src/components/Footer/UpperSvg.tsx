@@ -18,6 +18,7 @@ export default function UpperSvg({ className }: { className: string }) {
 
 	return (
 		<svg
+			aria-hidden="true"
 			ref={ref as React.RefObject<SVGSVGElement>}
 			className={cx(className, "opacity-[12%]")}
 			xmlns="http://www.w3.org/2000/svg"

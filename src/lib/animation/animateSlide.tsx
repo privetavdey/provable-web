@@ -35,7 +35,7 @@ export function useAnimateSlide(options: AnimateSlideOptions = {}) {
 		intersection: intersectionOptions = {
 			threshold: 0.01,
 			rootMargin: "0px",
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: staggerOptions = {
 			enabled: false,
@@ -75,8 +75,8 @@ export function useAnimateSlide(options: AnimateSlideOptions = {}) {
 			onExit: (element) => {
 				gsap.killTweensOf(element);
 				const transformValues = getTransformValues(
-					animationOptions.direction!,
-					animationOptions.distance!,
+					animationOptions.direction ?? "up",
+					animationOptions.distance ?? 50,
 				);
 				gsap.set(element, {
 					autoAlpha: 0,
@@ -85,8 +85,8 @@ export function useAnimateSlide(options: AnimateSlideOptions = {}) {
 			},
 			onInitialSetup: (element) => {
 				const transformValues = getTransformValues(
-					animationOptions.direction!,
-					animationOptions.distance!,
+					animationOptions.direction ?? "up",
+					animationOptions.distance ?? 50,
 				);
 				gsap.set(element, {
 					autoAlpha: 0,

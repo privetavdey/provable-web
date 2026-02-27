@@ -2,8 +2,13 @@ import { Subscribable } from "./subscribable";
 import { screen, resizeScreen } from "./screen";
 
 export class _Resizer extends Subscribable {
-	subscribers = [];
+	subscribers: {
+		callback: (data: unknown) => void;
+		priority: number;
+		id: symbol;
+	}[] = [];
 	isMobile = typeof window !== "undefined" && screen.width < 768;
+	observer?: ResizeObserver;
 
 	constructor() {
 		super();
@@ -13,14 +18,14 @@ export class _Resizer extends Subscribable {
 		}
 	}
 
-	onResize(entry) {
+	onResize(entry: ResizeObserverEntry[]) {
 		this.isMobile = screen.width < 768;
 		this.notify(entry[0].contentRect);
 		resizeScreen();
 	}
 
 	dispose() {
-		this.observer.disconnect();
+		this.observer?.disconnect();
 	}
 }
 

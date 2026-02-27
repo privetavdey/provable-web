@@ -3,7 +3,12 @@ import ArticlesGrid from "./ArticlesGrid";
 import TwoUpGrid from "./TwoUpGrid";
 
 interface ContentGridProps {
-	sections: { _type: string; heading: string; cards: any[]; articles: any[] }[];
+	sections: {
+		_type: string;
+		heading: string;
+		cards: unknown[];
+		articles: unknown[];
+	}[];
 }
 
 export default function ContentGrid({ sections }: ContentGridProps) {
@@ -13,7 +18,7 @@ export default function ContentGrid({ sections }: ContentGridProps) {
 	};
 
 	return (
-		<section className="flex flex-col px-0 gap-64 lg:gap-112">
+		<section className="flex flex-col px-0 gap-64 lg:gap-112 max-w-[1536px] mx-auto w-full">
 			<ContentSections sections={sections} components={sectionComponents} />
 		</section>
 	);

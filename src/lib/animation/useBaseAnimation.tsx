@@ -34,7 +34,7 @@ export function useBaseAnimation(
 		intersection: intersectionOptions = {
 			threshold: 0.01,
 			rootMargin: "0px",
-			triggerOnce: false,
+			triggerOnce: true,
 		},
 		stagger: staggerOptions = {
 			enabled: false,
@@ -83,6 +83,7 @@ export function useBaseAnimation(
 	);
 
 	// Memoize intersection callback to prevent observer recreation
+	// biome-ignore lint/correctness/useExhaustiveDependencies: ref.current is a ref value, not a dependency
 	const intersectionCallback = useCallback(
 		(inView: boolean) => {
 			if (!ref.current || !introAnimationComplete) return;
@@ -104,6 +105,7 @@ export function useBaseAnimation(
 	);
 
 	// Handle the case where introAnimationComplete becomes true and element is already in view
+	// biome-ignore lint/correctness/useExhaustiveDependencies: ref.current is a ref value, not a dependency
 	useEffect(() => {
 		if (introAnimationComplete && inView && ref.current) {
 			const staggerDelay = staggerEnabled ? staggerRef.staggerDelay : 0;
@@ -116,9 +118,10 @@ export function useBaseAnimation(
 		(element: HTMLElement | null) => {
 			if (element) {
 				// Set both refs to the same element
-				(ref as any).current = element;
+				(ref as React.MutableRefObject<Element | null>).current = element;
 				if (staggerOptions.enabled) {
-					(staggerRef.ref as any).current = element;
+					(staggerRef.ref as React.MutableRefObject<Element | null>).current =
+						element;
 				}
 			}
 		},

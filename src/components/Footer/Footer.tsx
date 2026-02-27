@@ -10,7 +10,7 @@ export default function Footer() {
 	const year = new Date().getFullYear();
 
 	return (
-		<footer className="grid-contain mt-54 lg:mt-64 px-margin-1 lg:px-100">
+		<footer className="grid-contain mt-54 lg:mt-120 px-margin-1 max-w-[1536px] mx-auto">
 			<UpperSvg className="w-full h-auto mb-48" />
 			<section className="justify-between gap-y-24 flex-col md:flex-row border-b border-offblack/8 flex items-center pb-25 mb-48">
 				<div className="lg:w-auto w-full">

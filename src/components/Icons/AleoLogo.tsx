@@ -6,6 +6,7 @@ export default function AleoLogo({
 }) {
 	return (
 		<svg
+			aria-hidden="true"
 			width="59"
 			height="46"
 			viewBox="0 0 59 46"

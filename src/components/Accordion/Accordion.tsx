@@ -22,7 +22,7 @@ export default function Accordion({
 }: AccordionProps) {
 	return (
 		<details
-			className={`${styles.accordion} ${className} border-b-black/8 border-b `}
+			className={`${styles.accordion} ${className} border-b border-b-black/8`}
 			name={name}
 		>
 			<summary
@@ -42,7 +42,7 @@ export default function Accordion({
 			</summary>
 			<div
 				data-accordion="panel"
-				className={cx("border-b border-b-white/20", panelClassName)}
+				className={cx(panelClassName)}
 			>
 				<div data-accordion="content">{children}</div>
 			</div>
