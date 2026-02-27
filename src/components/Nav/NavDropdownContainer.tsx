@@ -286,7 +286,7 @@ export default function NavDropdownContainer({
 	}, [activePanel]);
 
 	return (
-		<div className="hidden md:contents">
+		<div className="hidden lg:contents">
 			<div
 				ref={backdropRef}
 				className="fixed inset-0 -z-1 backdrop-blur-[6px] bg-black/5 pointer-events-none"

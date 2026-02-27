@@ -20,7 +20,7 @@ export default function LargeImageCard({
 			</p>
 			<div className="relative z-2">
 				{heading && (
-					<h3 className="font-bold text-24 md:text-28 lg:w-[18ch]">
+					<h3 className="font-bold text-24 lg:text-28 lg:w-[18ch]">
 						{heading}
 					</h3>
 				)}

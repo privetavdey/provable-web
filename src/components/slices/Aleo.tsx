@@ -13,9 +13,9 @@ interface AleoProps {
 
 export default function Aleo({ subheading, button, tags }: AleoProps) {
 	return (
-		<Slice className="pb-80 lg:pb-150">
+		<Slice className="pb-80 md:pb-150">
 			<HeadingGroup
-				className="mb-48 lg:mb-52 [&_p]:mx-auto [&_p]:w-[20ch] lg:[&_p]:w-full"
+				className="mb-48 md:mb-52 [&_p]:mx-auto [&_p]:w-[20ch] md:[&_p]:w-full"
 				subheading={subheading}
 				button={button}
 			>

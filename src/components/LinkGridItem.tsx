@@ -46,7 +46,7 @@ export default function LinkGridItem({
 			className={cx(
 				"group cursor-pointer  duration-200 ease-quad-out group-hover:!bg-white/100 bg-white/0 rounded-md",
 				variant === "vertical" && "p-0",
-				variant === "horizontal" && "pl-0 pr-16 py-12 md:p-16",
+				variant === "horizontal" && "pl-0 pr-16 py-12 lg:p-16",
 			)}
 		>
 			<a href={href || undefined} className="block w-full">
@@ -83,7 +83,7 @@ export default function LinkGridItem({
 					<p
 						className={cx(
 							"opacity-65 duration-200 ease-quad-out group-hover:opacity-100 text-14 mt-8",
-							variant === "horizontal" && "hidden md:block",
+							variant === "horizontal" && "block",
 						)}
 					>
 						{description}

@@ -29,13 +29,13 @@ export default function Leo({ subheading, button, lists, chips }: LeoProps) {
 					</span>
 				</HeadingGroup>
 				<div className="relative">
-					<div className="relative z-2 mt-48 lg:mt-56">
+					<div className="relative z-2 mt-48 md:mt-56">
 						<img
 							src="/images/leo/leo_desktop.svg"
 							alt="Leo"
 							className="mx-auto"
 						/>
-						<GradientMask position="bottom" className="z-3 h-240 lg:h-460" />
+						<GradientMask position="bottom" className="z-3 h-240 md:h-460" />
 					</div>
 					<HorizontalScroll
 						src="/images/leo/leo_backer_lower.svg"
@@ -61,13 +61,13 @@ export default function Leo({ subheading, button, lists, chips }: LeoProps) {
 					/>
 				</div>
 
-				<ul className="flex-center md:hidden flex-wrap gap-8">
+				<ul className="flex-center sm:hidden flex-wrap gap-8">
 					{chips.map((chip) => (
 						<Chip key={chip} label={chip} />
 					))}
 				</ul>
 
-				<ul className="grid grid-cols-1 mt-40 md:mt-72 lg:mt-40 md:grid-cols-2 lg:grid-cols-3 gap-x-24 gap-y-48">
+				<ul className="grid grid-cols-1 mt-40 md:grid-cols-2 lg:grid-cols-3 gap-x-24 gap-y-48">
 					{lists.map((list) => (
 						<li key={list.heading} className="list-none w-full">
 							<h3 className="text-12-mono mb-32 opacity-50 font-mono uppercase">
@@ -89,7 +89,7 @@ export default function Leo({ subheading, button, lists, chips }: LeoProps) {
 			</Slice>
 			<LineArrangement
 				variant="pageBreak"
-				className="my-48 md:my-64 lg:my-90"
+				className="my-48 md:my-90"
 			/>
 		</div>
 	);

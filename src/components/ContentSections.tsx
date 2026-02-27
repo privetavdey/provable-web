@@ -9,8 +9,8 @@ interface ContentSectionsProps {
 }
 
 const colSpanMap: Record<number, string> = {
-	2: "md:col-span-2",
-	3: "md:col-span-3",
+	2: "lg:col-span-2",
+	3: "lg:col-span-3",
 };
 
 export default function ContentSections({

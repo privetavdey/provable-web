@@ -18,7 +18,7 @@ const Card = ({ href, logo, handle, heading, background }: CardProps) => {
 		<li>
 			<a
 				href={href}
-				className="block h-150 w-full md:h-auto md:aspect-[2.5/1] rounded-md relative overflow-hidden bg-black/5"
+				className="block h-150 w-full lg:h-auto lg:aspect-[2.5/1] rounded-md relative overflow-hidden bg-black/5"
 			>
 				{background && (
 					<img
@@ -51,7 +51,7 @@ const Card = ({ href, logo, handle, heading, background }: CardProps) => {
 
 export default function CommunityCards({ cards }: CommunityCardsProps) {
 	return (
-		<ul className="md:ml-[10%] flex flex-col gap-4">
+		<ul className="lg:ml-[10%] flex flex-col gap-4">
 			{cards.map((card) => (
 				<Card key={card.href} {...card} />
 			))}

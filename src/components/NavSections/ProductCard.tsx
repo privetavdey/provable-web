@@ -28,7 +28,7 @@ export default function ProductCard({
 	return (
 		<Wrapper
 			href={href || undefined}
-			className="rounded-md overflow-hidden text-white relative h-280 md:h-auto md:min-h-300 md:max-h-400 block"
+			className="rounded-md overflow-hidden text-white relative h-280 lg:h-auto lg:min-h-300 lg:max-h-400 block"
 		>
 			<div className="absolute inset-0 z-2 p-24 flex flex-col justify-between">
 				<div className="flex items-center gap-12">
@@ -40,14 +40,14 @@ export default function ProductCard({
 						/>
 					)}
 					{heading && (
-						<span className="font-bold text-[20px] md:text-[32px] leading-none tracking-[-0.6px] md:tracking-[-0.96px]">
+						<span className="font-bold text-[20px] lg:text-[32px] leading-none tracking-[-0.6px] lg:tracking-[-0.96px]">
 							{heading}
 						</span>
 					)}
 				</div>
 				<div className="max-w-[55%]">
 					{title && (
-						<h3 className="font-bold text-[20px] md:text-[32px] leading-[1.15] tracking-[-0.6px] md:tracking-[-0.96px]">
+						<h3 className="font-bold text-[20px] lg:text-[32px] leading-[1.15] tracking-[-0.6px] lg:tracking-[-0.96px]">
 							{title}
 						</h3>
 					)}

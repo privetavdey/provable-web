@@ -17,7 +17,7 @@ export default function Shield({
 	button,
 }: ShieldProps) {
 	return (
-		<Slice className="pt-80 lg:pt-150 pb-80 lg:pb-150">
+		<Slice className="pt-80 md:pt-150 pb-80 md:pb-150">
 			<HeadingGroup subheading={subheading} button={button}>
 				Experience privacy with
 				<span className="inline-flex ml-16 items-baseline gap-[16px]">
@@ -29,11 +29,11 @@ export default function Shield({
 					Shield
 				</span>
 			</HeadingGroup>
-			<div className="mt-48 lg:mt-56 relative">
+			<div className="mt-48 md:mt-56 relative">
 				<div className="relative">
-					<GradientMask position="bottom" className="z-3 h-240 lg:h-460" />
+					<GradientMask position="bottom" className="z-3 h-240 md:h-460" />
 
-					<div className="relative z-2 lg:w-[60%] mx-auto">
+					<div className="relative z-2 md:w-[60%] mx-auto">
 						<ResponsiveImage
 							src={{
 								desktop: "/images/galileo/shield_desktop.png",
@@ -45,7 +45,7 @@ export default function Shield({
 					</div>
 				</div>
 				<LineArrangement
-					className="absolute z-1 left-0 top-[60%] -translate-y-1/2 right-0 lg:block hidden"
+					className="absolute z-1 left-0 top-[60%] -translate-y-1/2 right-0 md:block hidden"
 					variant="shield"
 				/>
 			</div>

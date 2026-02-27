@@ -17,7 +17,7 @@ export default function MenuButton({
 		<button
 			type="button"
 			className={
-				"outline md:hidden outline-solid outline-white/30 bg-white/8 py-8 px-17 rounded-full flex flex-col inset-shadow-white/20 w-48 flex-center inset-shadow-sm backdrop-blur-sm relative"
+				"outline lg:hidden outline-solid outline-white/30 bg-white/8 py-8 px-17 rounded-full flex flex-col inset-shadow-white/20 w-48 flex-center inset-shadow-sm backdrop-blur-sm relative"
 			}
 			onClick={handleClick}
 		>
