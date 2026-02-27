@@ -4,6 +4,7 @@ import HeadingGroup from "../HeadingGroup";
 import LineArrangement from "../LineArrangement";
 import ResponsiveImage from "../ResponsiveImage";
 import Slice from "../Slice";
+import Tag from "../Tag";
 
 interface ShieldProps {
 	heading: string;
@@ -42,6 +43,16 @@ export default function Shield({
 							}}
 							alt="Shield"
 						/>
+					</div>
+					<div className="flex justify-center gap-8 mt-24 md:hidden relative z-4">
+						<Tag icon="chrome" label="Chrome Extension" className="!w-[48%]" />
+						<Tag icon={["apple", "google-play"]} label="iOS & Android" className="!w-[48%]" />
+					</div>
+					<div className="hidden md:block absolute z-4 right-[2%] top-[12%]">
+						<Tag icon={["apple", "google-play"]} label="iOS & Android" />
+					</div>
+					<div className="hidden md:block absolute z-4 left-[2%] bottom-[30%]">
+						<Tag icon="chrome" label="Chrome Extension" />
 					</div>
 				</div>
 				<LineArrangement

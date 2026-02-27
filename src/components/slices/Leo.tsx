@@ -1,16 +1,16 @@
 import type { Link } from "@/types/data";
-import Chip from "../Chip";
 import GradientMask from "../GradientMask";
 import HeadingGroup from "../HeadingGroup";
 import HorizontalScroll from "../HorizontalScroll";
 import LineArrangement from "../LineArrangement";
 import LinkGridItem from "../LinkGridItem";
 import Slice from "../Slice";
+import Tag from "../Tag";
 import LeoLogo from "../Icons/LeoLogo";
 
 interface LeoProps {
 	subheading: string;
-	chips: string[];
+	tags: { label: string; icon: string }[];
 	button: Link;
 	lists: {
 		heading: string;
@@ -18,7 +18,7 @@ interface LeoProps {
 	}[];
 }
 
-export default function Leo({ subheading, button, lists, chips }: LeoProps) {
+export default function Leo({ subheading, button, lists, tags }: LeoProps) {
 	return (
 		<div>
 			<Slice className="relative">
@@ -28,8 +28,8 @@ export default function Leo({ subheading, button, lists, chips }: LeoProps) {
 						<LeoLogo className="h-[.8em] pt-3 w-auto" />
 					</span>
 				</HeadingGroup>
-				<div className="relative">
-					<div className="relative z-2 mt-48 md:mt-56">
+				<div className="relative mt-48 md:mt-56">
+					<div className="relative z-2">
 						<img
 							src="/images/leo/leo_desktop.svg"
 							alt="Leo"
@@ -59,13 +59,26 @@ export default function Leo({ subheading, button, lists, chips }: LeoProps) {
 						speed={25}
 						direction="left"
 					/>
+					{/* Floating tags - mobile: row below image */}
+					<div className="flex flex-wrap justify-center gap-8 mt-24 md:hidden relative z-4">
+						{tags.map((tag) => (
+							<Tag key={tag.label} icon={tag.icon} label={tag.label} />
+						))}
+					</div>
+					{/* Floating tags - tablet+: positioned around code imagery */}
+					<div className="hidden md:block absolute z-4 top-[2%] left-[calc(50%-215px)]">
+						<Tag icon="block" label="Plugins for IDE of your choice" />
+					</div>
+					<div className="hidden md:block absolute z-4 top-[30%] right-[0%]">
+						<Tag icon="programs" label="Intuitive syntax" />
+					</div>
+					<div className="hidden md:block absolute z-4 bottom-[15%] left-[24px]">
+						<Tag icon="puzzle-rewards" label="Seamless aleo integration" />
+					</div>
+					<div className="hidden md:block absolute z-4 bottom-[15%] right-[24px]">
+						<Tag icon="target" label="Open-source" />
+					</div>
 				</div>
-
-				<ul className="flex-center sm:hidden flex-wrap gap-8">
-					{chips.map((chip) => (
-						<Chip key={chip} label={chip} />
-					))}
-				</ul>
 
 				<ul className="grid grid-cols-1 mt-40 md:grid-cols-2 lg:grid-cols-3 gap-x-24 gap-y-48">
 					{lists.map((list) => (

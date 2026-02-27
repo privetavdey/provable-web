@@ -376,11 +376,11 @@ export default {
 				label: "Try out the tools",
 				href: "",
 			},
-			chips: [
-				"Plugins for IDE of your choice",
-				"Open-source",
-				"Seamless aleo integration",
-				"Intuitive syntax",
+			tags: [
+				{ label: "Plugins for IDE of your choice", icon: "block" },
+				{ label: "Open-source", icon: "target" },
+				{ label: "Seamless aleo integration", icon: "puzzle-rewards" },
+				{ label: "Intuitive syntax", icon: "programs" },
 			],
 			lists: [
 				{
