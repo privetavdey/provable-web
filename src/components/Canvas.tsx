@@ -15,7 +15,7 @@ export default function Canvas() {
 	return (
 		<div
 			ref={intersectionRef as React.RefObject<HTMLDivElement>}
-			className="w-[100vw] h-[100vh] left-0 top-0 absolute outline-1"
+			className="w-[100vw] h-[110vh] left-0 top-0 absolute outline-1 z-1"
 			style={{
 				pointerEvents: "none",
 			}}

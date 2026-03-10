@@ -1,5 +1,5 @@
 import { useMenuStore } from "@/stores/menuStore";
-import ArrowRight from "../ArrowRight";
+import ChevronDown from "../ChevronDown";
 import cx from "classix";
 
 export default function NavDropdownItem({
@@ -27,10 +27,10 @@ export default function NavDropdownItem({
 				type="button"
 			>
 				<div className="z-2 translate-y-1 relative">{label}</div>
-				<ArrowRight
+				<ChevronDown
 					className={cx(
-						"size-16 translate-y-1 z-2 relative duration-150 ease-quint-out -translate-y-1 rotate-90",
-						activePanel === index && "!-scale-x-100",
+						"size-16 z-2 relative duration-150 ease-quint-out",
+						activePanel === index && "rotate-180",
 					)}
 				/>
 				<div

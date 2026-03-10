@@ -40,12 +40,12 @@ export default function LogoCanvas({
 	const animationFrameRef = useRef<number | undefined>(undefined);
 	const lastRenderTime = useRef(0);
 
-	// Add alpha animation with slower, more gradual fade-in
+	// Fade in synced with intro mask animation
 	const { ref: alphaRef } = useAnimateAlpha({
 		animation: {
-			duration: 2.5,
+			duration: 1.0,
 			ease: "power2.out",
-			delay: 0.3,
+			delay: 0,
 		},
 		intersection: {
 			threshold: 0.01,

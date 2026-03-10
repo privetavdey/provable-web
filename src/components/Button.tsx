@@ -33,7 +33,7 @@ export default function Button({
 		dark: "bg-offblack/70 hover:bg-offblack/65 active:bg-offblack/48 text-white rounded-full shadow-dark-inner",
 		minimal: "bg-transparent text-white rounded-full",
 		outline:
-			"bg-linear-to-b border bg-black/4 backdrop-blur-sm rounded-full text-black/80 border-black/4 hover:border-black/8 hover:bg-black/6 active:bg-black/12 active:border-black/12 shadow-glass-bright",
+			"border bg-black/10 backdrop-blur-sm rounded-full text-black/80 border-black/8 hover:border-black/12 hover:bg-black/14 active:bg-black/18 active:border-black/16 shadow-glass-bright",
 		glass:
 			"bg-white/8 border-white/16 hover:bg-white/16 active:bg-white/32 border rounded-full shadow-glass-dim backdrop-blur-sm text-white",
 	};
@@ -46,7 +46,7 @@ export default function Button({
 	};
 
 	const baseClasses =
-		"px-24 py-17 text-12-mono transition-colors duration-250 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center";
+		"px-18 py-12 text-12-mono transition-colors duration-250 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center";
 
 	return (
 		<Component

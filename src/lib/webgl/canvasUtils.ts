@@ -42,7 +42,7 @@ export const getCanvasDimensions = (
 		}
 	} else if (fallbackToWindow && typeof window !== "undefined") {
 		width = window.innerWidth;
-		height = window.innerHeight;
+		height = window.innerHeight * 1.1;
 	} else {
 		width = 0;
 		height = 0;

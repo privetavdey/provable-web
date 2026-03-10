@@ -23,6 +23,7 @@ export const triangleFragment = /* glsl */ `
   uniform float uMaskScale;
   uniform float uMaskOffsetY;
   uniform float uMaskFade;
+  uniform float uMaskBlur;
 
   varying vec2 vUv;
 
@@ -79,22 +80,38 @@ export const triangleFragment = /* glsl */ `
       if (abs(pos.x) < squareSize && abs(pos.y) < squareSize) {
         // Map position to texture coordinates (0-1)
         vec2 texCoord = (pos / squareSize) * 0.5 + 0.5;
-        vec4 maskColor = texture2D(uMaskTexture, texCoord);
-        
-        // Use grayscale value as alpha
-        // White (1.0) = transparent, Black (0.0) = opaque
-        float maskValue = (maskColor.r + maskColor.g + maskColor.b) / 3.0;
-        float maskedAlpha = 1.0 - maskValue; // Direct mapping to preserve gradient
-        
-        // Feather the edges of the square region to remove 1px line
-        float edgeFeather = 0.01; // Soft feather distance
+
+        // Multi-sample blur on mask texture for soft edges
+        float b = uMaskBlur * 0.06;
+        float totalMask = 0.0;
+        // Center sample (weight 4)
+        vec4 c0 = texture2D(uMaskTexture, texCoord);
+        totalMask += 4.0 * (c0.r + c0.g + c0.b) / 3.0;
+        // Cardinal samples (weight 2 each)
+        vec4 c1 = texture2D(uMaskTexture, texCoord + vec2(b, 0.0));
+        vec4 c2 = texture2D(uMaskTexture, texCoord + vec2(-b, 0.0));
+        vec4 c3 = texture2D(uMaskTexture, texCoord + vec2(0.0, b));
+        vec4 c4 = texture2D(uMaskTexture, texCoord + vec2(0.0, -b));
+        totalMask += 2.0 * ((c1.r + c1.g + c1.b) + (c2.r + c2.g + c2.b) + (c3.r + c3.g + c3.b) + (c4.r + c4.g + c4.b)) / 3.0;
+        // Diagonal samples (weight 1 each)
+        vec4 c5 = texture2D(uMaskTexture, texCoord + vec2(b, b));
+        vec4 c6 = texture2D(uMaskTexture, texCoord + vec2(-b, b));
+        vec4 c7 = texture2D(uMaskTexture, texCoord + vec2(b, -b));
+        vec4 c8 = texture2D(uMaskTexture, texCoord + vec2(-b, -b));
+        totalMask += ((c5.r + c5.g + c5.b) + (c6.r + c6.g + c6.b) + (c7.r + c7.g + c7.b) + (c8.r + c8.g + c8.b)) / 3.0;
+        float maskValue = totalMask / 16.0;
+
+        float maskedAlpha = 1.0 - maskValue;
+
+        // Feather the edges — wider feather when blurred
+        float edgeFeather = 0.01 + uMaskBlur * 0.15;
         float distX = abs(pos.x);
         float distY = abs(pos.y);
         float edgeFadeX = smoothstep(squareSize - edgeFeather, squareSize, distX);
         float edgeFadeY = smoothstep(squareSize - edgeFeather, squareSize, distY);
         float edgeFade = max(edgeFadeX, edgeFadeY);
         maskedAlpha *= (1.0 - edgeFade);
-        
+
         // Blend between masked alpha and full opacity based on fade
         alpha = mix(1.0, maskedAlpha, uMaskFade);
       } else {
