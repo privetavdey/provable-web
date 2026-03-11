@@ -34,11 +34,13 @@ export default function HeadingGroup({
 				</h2>
 			)}
 			{heading && (
-				<h2 className="text-32 lg:text-64 md:w-[672px] lg:w-[70%] mx-auto text-balance">{heading}</h2>
+				<h2 className="text-32 lg:text-64 md:w-[672px] lg:w-[70%] mx-auto text-balance">
+					{heading}
+				</h2>
 			)}
 			{subheading && (
 				<p
-					className="text-16 opacity-65 mt-15 md:max-w-[672px] mx-auto text-balance"
+					className="text-16 text-[1.8rem] opacity-65 mt-15 md:max-w-[672px] mx-auto text-balance"
 					ref={alphaRef as React.RefObject<HTMLParagraphElement>}
 				>
 					{subheading}

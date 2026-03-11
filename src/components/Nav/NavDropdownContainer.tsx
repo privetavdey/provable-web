@@ -14,15 +14,16 @@ const CSS_EASE = "cubic-bezier(0.19, 1, 0.22, 1)";
 export default function NavDropdownContainer({
 	panels,
 	panelGridClassNames,
+	backdropRef,
 }: {
 	panels: React.ReactNode[];
 	panelGridClassNames?: (string | undefined)[];
+	backdropRef: React.RefObject<HTMLDivElement | null>;
 }) {
 	const { activePanel } = useMenuStore();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const innerRef = useRef<HTMLDivElement>(null);
 	const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
-	const backdropRef = useRef<HTMLDivElement>(null);
 	const prevPanelRef = useRef<number | null>(null);
 	const isOpenRef = useRef(false);
 	const dimsCache = useRef<{ width: number; height: number }[]>([]);
@@ -287,15 +288,10 @@ export default function NavDropdownContainer({
 
 	return (
 		<div className="hidden lg:contents">
-			<div
-				ref={backdropRef}
-				className="fixed inset-0 -z-1 backdrop-blur-[6px] bg-black/5 pointer-events-none"
-				style={{ display: "none", opacity: 0 }}
-			/>
 			<div className="absolute top-[var(--nav-height)] left-0 right-0 z-10 max-w-[1536px] mx-auto px-margin-1 pointer-events-none">
 				<div
 					ref={containerRef}
-					className="pt-[1.6rem] w-fit pointer-events-auto"
+					className="pt-[0.6rem] w-fit pointer-events-auto"
 					style={{ display: "none" }}
 				>
 					<div

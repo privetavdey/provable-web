@@ -170,7 +170,7 @@ export default {
 			},
 			{
 				label: "Developers",
-				gridClassName: "md:grid-cols-3 pb-24",
+				gridClassName: "md:grid-cols-3 pb-24 lg:w-[min(1440px,calc(100vw-40px))]",
 				sections: [
 					{
 						_type: "linkGrid",

@@ -1,4 +1,5 @@
 import type { ContentfulImage } from "@/types/data";
+import ArrowRight from "../ArrowRight";
 
 interface ProductCardProps {
 	heading: string;
@@ -28,7 +29,7 @@ export default function ProductCard({
 	return (
 		<Wrapper
 			href={href || undefined}
-			className="rounded-md overflow-hidden text-white relative h-280 lg:h-auto lg:min-h-300 lg:max-h-400 block"
+			className="group rounded-md overflow-hidden text-white relative h-280 lg:h-auto lg:min-h-300 lg:max-h-400 block"
 		>
 			<div className="absolute inset-0 z-2 p-24 flex flex-col justify-between">
 				<div className="flex items-center gap-12">
@@ -49,6 +50,7 @@ export default function ProductCard({
 					{title && (
 						<h3 className="font-bold text-[20px] lg:text-[32px] leading-[1.15] tracking-[-0.6px] lg:tracking-[-0.96px]">
 							{title}
+							<ArrowRight className="inline-block size-24 lg:size-32 align-middle ml-2 opacity-70 duration-200 ease-quad-out group-hover:opacity-100 group-hover:translate-x-2" />
 						</h3>
 					)}
 					{blurb && (
@@ -59,13 +61,13 @@ export default function ProductCard({
 				</div>
 			</div>
 			<img
-				className="absolute inset-0 z-1 size-full object-cover"
+				className="absolute inset-0 z-1 size-full object-cover duration-300 ease-quad-out group-hover:scale-[1.03]"
 				src={`/images/${background}`}
 				alt=""
 			/>
 			{image && (
 				<img
-					className={`absolute z-2 h-auto object-contain ${imageClassName || "right-24 top-24 w-[40%]"}`}
+					className={`absolute z-2 h-auto object-contain duration-300 ease-quad-out group-hover:scale-[1.03] ${imageClassName || "right-24 top-24 w-[40%]"}`}
 					src={`/images/${image}`}
 					alt=""
 				/>

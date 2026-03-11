@@ -21,14 +21,11 @@ export default function Shield({
 		<Slice className="pt-80 md:pt-150 pb-80 md:pb-150">
 			<HeadingGroup subheading={subheading} button={button}>
 				Experience privacy with
-				<span className="inline-flex ml-16 items-baseline gap-[16px]">
-					<img
-						src="/icons/shield-logo.svg"
-						alt="Shield"
-						className="h-[.875em] w-auto pt-3"
-					/>
-					Shield
-				</span>
+				<img
+					src="/icons/shield-logo.svg"
+					alt="Shield"
+					className="h-[.875em] w-auto inline-block ml-16 mr-[16px] align-middle relative" style={{ top: "-2px" }}
+				/>Shield
 			</HeadingGroup>
 			<div className="mt-48 md:mt-56 relative">
 				<div className="relative">
@@ -45,14 +42,19 @@ export default function Shield({
 						/>
 					</div>
 					<div className="flex justify-center gap-8 mt-24 md:hidden relative z-4">
-						<Tag icon="chrome" label="Chrome Extension" className="!w-[48%]" />
-						<Tag icon={["apple", "google-play"]} label="iOS & Android" className="!w-[48%]" />
+						<Tag icon="chrome" label="Chrome Extension" className="!w-[48%]" delay={0} />
+						<Tag
+							icon={["apple", "google-play"]}
+							label="iOS & Android"
+							className="!w-[48%]"
+							delay={0.1}
+						/>
 					</div>
 					<div className="hidden md:block absolute z-4 right-[2%] top-[12%]">
-						<Tag icon={["apple", "google-play"]} label="iOS & Android" />
+						<Tag icon={["apple", "google-play"]} label="iOS & Android" delay={0.15} />
 					</div>
 					<div className="hidden md:block absolute z-4 left-[2%] bottom-[30%]">
-						<Tag icon="chrome" label="Chrome Extension" />
+						<Tag icon="chrome" label="Chrome Extension" delay={0.3} />
 					</div>
 				</div>
 				<LineArrangement

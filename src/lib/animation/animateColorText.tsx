@@ -140,8 +140,10 @@ export function useAnimateColorText(options: AnimateColorTextOptions = {}) {
 					});
 				}
 
-				// Find all SVG elements within the container
-				svgs.current = Array.from(element.querySelectorAll("svg"));
+				// Find all SVG and inline IMG elements within the container
+				svgs.current = Array.from(
+					element.querySelectorAll("svg, img"),
+				) as SVGElement[];
 
 				if (svgs.current.length > 0) {
 					gsap.set(svgs.current, {

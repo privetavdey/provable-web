@@ -40,10 +40,7 @@ export default function Accordion({
 					className="!text-black size-20 rotate-90 -translate-y-1"
 				/>
 			</summary>
-			<div
-				data-accordion="panel"
-				className={cx(panelClassName)}
-			>
+			<div data-accordion="panel" className={cx(panelClassName)}>
 				<div data-accordion="content">{children}</div>
 			</div>
 		</details>

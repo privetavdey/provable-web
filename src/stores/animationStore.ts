@@ -6,7 +6,7 @@ interface AnimationStore {
 }
 
 export const useAnimationStore = create<AnimationStore>((set) => ({
-	introAnimationComplete: true,
+	introAnimationComplete: false,
 
 	setIntroAnimationComplete: (complete: boolean) => {
 		set({ introAnimationComplete: complete });

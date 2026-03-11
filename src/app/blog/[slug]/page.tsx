@@ -48,9 +48,20 @@ export default async function BlogPostPage({
 		<main>
 			{/* Header */}
 			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[16rem] pb-48 relative overflow-hidden">
-				<div className="absolute top-0 left-0 right-0 hidden md:flex justify-between pointer-events-none overflow-hidden" aria-hidden="true">
-					<img src="/images/blog/graph-left.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
-					<img src="/images/blog/graph-right.svg" alt="" className="w-[40%] max-w-[580px] h-auto opacity-60" />
+				<div
+					className="absolute top-0 left-0 right-0 hidden md:flex justify-between pointer-events-none overflow-hidden"
+					aria-hidden="true"
+				>
+					<img
+						src="/images/blog/graph-left.svg"
+						alt=""
+						className="w-[40%] max-w-[580px] h-auto opacity-60"
+					/>
+					<img
+						src="/images/blog/graph-right.svg"
+						alt=""
+						className="w-[40%] max-w-[580px] h-auto opacity-60"
+					/>
 				</div>
 				<div className="flex flex-col items-center gap-24 max-w-[924px] mx-auto relative">
 					<div className="flex flex-col items-center gap-16">
@@ -104,38 +115,38 @@ export default async function BlogPostPage({
 			{relatedPosts.length > 0 && (
 				<section className="w-full max-w-[1536px] mx-auto px-margin-1 mb-[12rem]">
 					<div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-32 lg:gap-48">
-							<h2 className="text-32 font-bold shrink-0">Read more</h2>
-							<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-24 flex-1">
-								{relatedPosts.map((article) => (
-									<a
-										key={article.href}
-										href={article.href}
-										className="flex flex-col gap-16"
-									>
-										<div className="overflow-hidden rounded-[1.2rem] aspect-[332/186] bg-black/4">
-											<BlurImage
-												src={article.thumbnail}
-												alt={article.heading}
-												blurDataURL={article.blurDataURL}
-											/>
-										</div>
+						<h2 className="text-32 font-bold shrink-0">Read more</h2>
+						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-24 flex-1">
+							{relatedPosts.map((article) => (
+								<a
+									key={article.href}
+									href={article.href}
+									className="flex flex-col gap-16"
+								>
+									<div className="overflow-hidden rounded-[1.2rem] aspect-[332/186] bg-black/4">
+										<BlurImage
+											src={article.thumbnail}
+											alt={article.heading}
+											blurDataURL={article.blurDataURL}
+										/>
+									</div>
+									<div className="flex flex-col gap-12">
+										<span className="text-12-mono font-mono uppercase opacity-65">
+											{article.category}
+										</span>
 										<div className="flex flex-col gap-12">
-											<span className="text-12-mono font-mono uppercase opacity-65">
-												{article.category}
-											</span>
-											<div className="flex flex-col gap-12">
-												<h3 className="text-24 font-bold">{article.heading}</h3>
-												{article.byline && (
-													<p className="text-14 font-medium opacity-65 leading-[1.3]">
-														{article.byline}
-													</p>
-												)}
-											</div>
+											<h3 className="text-24 font-bold">{article.heading}</h3>
+											{article.byline && (
+												<p className="text-14 font-medium opacity-65 leading-[1.3]">
+													{article.byline}
+												</p>
+											)}
 										</div>
-									</a>
-								))}
-							</div>
+									</div>
+								</a>
+							))}
 						</div>
+					</div>
 				</section>
 			)}
 		</main>

@@ -10,6 +10,8 @@ import {
 } from "ogl";
 import Tempus from "tempus";
 import { triangleVertex, triangleFragment } from "./shaders";
+import gsap, { useGSAP } from "@/lib/gsap";
+import { useAnimationStore } from "@/stores/animationStore";
 
 interface TriangleSceneProps {
 	renderer: Renderer | null;
@@ -30,22 +32,64 @@ export default function TriangleScene({
 }: TriangleSceneProps) {
 	const meshRef = useRef<Mesh | null>(null);
 	const programRef = useRef<Program | null>(null);
-	const scaleRef = useRef({ value: 4.5 });
+	const scaleRef = useRef({ value: 1.0 });
 	const offsetYRef = useRef({ value: 0.0 });
-	const fadeRef = useRef({ value: 0.0 });
+	const fadeRef = useRef({ value: 1.0 });
+	const blurRef = useRef({ value: 1.0 });
+	const setIntroAnimationComplete = useAnimationStore(
+		(state) => state.setIntroAnimationComplete,
+	);
+
+	// Animate mask with GSAP — blurred logo mask expands from center
+	useGSAP(() => {
+		if (!isTextureLoaded) return;
+
+		const tl = gsap.timeline();
+
+		// Scale up the logo mask from center
+		tl.to(scaleRef.current, {
+			value: 4.5,
+			duration: 1.2,
+			ease: "power3.out",
+		});
+
+		// Fade out the mask to reveal full gradient
+		tl.to(
+			fadeRef.current,
+			{
+				value: 0,
+				duration: 0.8,
+				ease: "power2.out",
+			},
+			"-=0.9",
+		);
+
+		// Reduce blur as mask expands (edges sharpen)
+		tl.to(
+			blurRef.current,
+			{
+				value: 0,
+				duration: 0.8,
+				ease: "power2.out",
+			},
+			0,
+		);
+
+		// Mark animation complete early to unblock logo fade + scroll animations
+		tl.call(
+			() => {
+				setIntroAnimationComplete(true);
+			},
+			undefined,
+			0.3,
+		);
+	}, [isTextureLoaded, setIntroAnimationComplete]);
 
 	useEffect(() => {
 		if (!renderer || !gl) return;
 
 		// Set clear color to the darkest purple for seamless gradient (lighter)
 		gl.clearColor(0.35, 0.2, 1.0, 1.0);
-
-		//         position                uv
-		//      (-1, 3)                  (0, 2)
-		//         |\                      |\
-		//         |__\(1, 1)              |__\(1, 1)
-		//         |__|_\                  |__|_\
-		//   (-1, -1)   (3, -1)        (0, 0)   (2, 0)
 
 		const geometry = new Triangle(gl);
 
@@ -65,9 +109,10 @@ export default function TriangleScene({
 				uMaskTexture: { value: maskTexture || fallbackTexture },
 				uTextureLoaded: { value: isTextureLoaded ? 1.0 : 0.0 },
 				uResolution: { value: [renderer.width, renderer.height] },
-				uMaskScale: { value: 4.5 },
+				uMaskScale: { value: 1.0 },
 				uMaskOffsetY: { value: 0.0 },
-				uMaskFade: { value: 0.0 },
+				uMaskFade: { value: 1.0 },
+				uMaskBlur: { value: 1.0 },
 			},
 		});
 
@@ -93,6 +138,7 @@ export default function TriangleScene({
 				programRef.current.uniforms.uMaskOffsetY.value =
 					offsetYRef.current.value;
 				programRef.current.uniforms.uMaskFade.value = fadeRef.current.value;
+				programRef.current.uniforms.uMaskBlur.value = blurRef.current.value;
 
 				// Update texture when it loads
 				if (maskTexture) {
