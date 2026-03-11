@@ -71,7 +71,7 @@ export default function LinkGridItem({
 						</h3>
 						<ArrowRight
 							className={cx(
-								"opacity-50 size-20",
+								"opacity-50",
 								variant === "vertical" && "size-20",
 								variant === "horizontal" && "size-20",
 							)}

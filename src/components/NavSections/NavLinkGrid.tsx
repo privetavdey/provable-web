@@ -40,9 +40,9 @@ export default function NavLinkGrid({
 	return (
 		<div
 			className={cx(
-				"lg:p-8 flex flex-col pb-16 lg:pb-0",
-				featured && "justify-between",
-				borderLeft && "lg:pl-16 lg:relative lg:before:absolute lg:before:left-0 lg:before:top-[16px] lg:before:bottom-0 lg:before:w-px lg:before:bg-black/10",
+				"lg:p-8 flex flex-col pb-16 lg:pb-0 justify-between h-full",
+				borderLeft &&
+					"lg:pl-16 lg:relative lg:before:absolute lg:before:left-0 lg:before:top-[16px] lg:before:bottom-0 lg:before:w-px lg:before:bg-black/10",
 			)}
 		>
 			{(heading || blurb) && (
@@ -58,14 +58,8 @@ export default function NavLinkGrid({
 							)}
 						</HeadingWrapper>
 					)}
-					{blurb && (
-						<p className="opacity-65 text-14 mt-8">{blurb}</p>
-					)}
-					<LineRow
-						count={40}
-						className="mt-24 !opacity-15"
-						theme="dark"
-					/>
+					{blurb && <p className="opacity-65 text-14 mt-8">{blurb}</p>}
+					<LineRow count={40} className="mt-24 !opacity-15" theme="dark" />
 				</div>
 			)}
 			<ul
