@@ -120,7 +120,7 @@ export default function Navbar({
 				<nav
 					ref={el}
 					className={cx(
-						"text-12-mono duration-500 ease-quint-out uppercase font-mono font-bold tracking-[0.36px] py-18 px-margin-1 grid-contain max-w-[1536px] mx-auto",
+						"text-12-mono duration-500 ease-quint-out uppercase font-mono font-bold tracking-[0.36px] py-16 px-margin-1 grid-contain max-w-[1536px] mx-auto",
 						isScrolledDown ? "text-black" : "text-white",
 					)}
 				>
@@ -131,7 +131,7 @@ export default function Navbar({
 									<LogoMark className="w-20 h-auto" />
 								</a>
 							)}
-							<ul className="hidden lg:flex gap-16 uppercase">
+							<ul className="hidden lg:flex gap-24 uppercase">
 								{panels.map((panel, index) => (
 									<NavDropdownItem
 										key={panel.label}
