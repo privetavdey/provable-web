@@ -587,6 +587,15 @@ export default {
 			_type: "contentGrid",
 			sections: [
 				{
+					_type: "articlesGrid",
+					heading: "Read the latest from Provable",
+					cta: {
+						label: "Read more",
+						href: "",
+					},
+					articles: [],
+				},
+				{
 					_type: "twoUp",
 					heading: "Join the community",
 					cards: [
@@ -605,15 +614,6 @@ export default {
 							subtext: "450K+ members",
 						},
 					],
-				},
-				{
-					_type: "articlesGrid",
-					heading: "Read the latest from Provable",
-					cta: {
-						label: "Read more",
-						href: "",
-					},
-					articles: [],
 				},
 			],
 		},

@@ -24,7 +24,7 @@ interface AnimateDotLinesOptions {
 export function useAnimateDotLines(options: AnimateDotLinesOptions = {}) {
 	const {
 		animation: animationOptions = {
-			duration: 2.2,
+			duration: 5,
 			ease: "linear",
 			delay: 0,
 		},

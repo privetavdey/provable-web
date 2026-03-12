@@ -79,9 +79,6 @@ const ArticleCard = ({
 					>
 						{heading}
 					</h3>
-					<p className="opacity-65 leading-[1.5] text-14 font-medium">
-						{byline}
-					</p>
 				</div>
 			</a>
 		</li>

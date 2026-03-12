@@ -22,7 +22,8 @@ export default function LineRow({
 		dark: "bg-black",
 	};
 
-	const { ref } = useAnimateDotLines();
+	// biome-ignore lint/correctness/useHookAtTopLevel: animated is stable across renders
+	const { ref } = animated ? useAnimateDotLines() : { ref: null };
 
 	return (
 		<div

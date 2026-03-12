@@ -110,6 +110,28 @@ function resolveAuthorName(
 	return entry?.fields?.internalName as string | undefined;
 }
 
+function extractPlainText(content: RichTextDocument, maxLength = 160): string {
+	if (!content) return "";
+	let text = "";
+	// biome-ignore lint/suspicious/noExplicitAny: recursive rich text walker
+	function walk(node: any) {
+		if (text.length >= maxLength) return;
+		if (node.value && typeof node.value === "string") {
+			text += node.value;
+		}
+		if (Array.isArray(node.content)) {
+			for (const child of node.content) {
+				walk(child);
+			}
+		}
+	}
+	walk(content);
+	if (text.length > maxLength) {
+		text = `${text.slice(0, maxLength).trimEnd()}...`;
+	}
+	return text;
+}
+
 function estimateReadingTime(content: RichTextDocument): number {
 	if (!content) return 1;
 	let wordCount = 0;
@@ -165,7 +187,7 @@ export async function getLatestPosts(limit = 5): Promise<ArticleData[]> {
 		limit: String(limit),
 		include: "1",
 		select:
-			"fields.title,fields.slug,fields.publishedDate,fields.featuredImage,fields.shortDescription,fields.tag",
+			"fields.title,fields.slug,fields.publishedDate,fields.featuredImage,fields.shortDescription,fields.tag,fields.content",
 	});
 
 	const assets = data.includes?.Asset ?? [];
@@ -184,7 +206,9 @@ export async function getLatestPosts(limit = 5): Promise<ArticleData[]> {
 		blurDataURL: item.fields.featuredImage
 			? blurMap.get(item.fields.featuredImage.sys.id)
 			: undefined,
-		byline: item.fields.shortDescription ?? "",
+		byline:
+			item.fields.shortDescription ||
+			extractPlainText(item.fields.content),
 		href: `/blog/${item.fields.slug}`,
 	}));
 }
@@ -209,7 +233,7 @@ export async function getAllPosts(): Promise<ArticleData[]> {
 		limit: "100",
 		include: "1",
 		select:
-			"fields.title,fields.slug,fields.publishedDate,fields.featuredImage,fields.shortDescription,fields.tag",
+			"fields.title,fields.slug,fields.publishedDate,fields.featuredImage,fields.shortDescription,fields.tag,fields.content",
 	});
 
 	const assets = data.includes?.Asset ?? [];
@@ -228,7 +252,9 @@ export async function getAllPosts(): Promise<ArticleData[]> {
 		blurDataURL: item.fields.featuredImage
 			? blurMap.get(item.fields.featuredImage.sys.id)
 			: undefined,
-		byline: item.fields.shortDescription ?? "",
+		byline:
+			item.fields.shortDescription ||
+			extractPlainText(item.fields.content),
 		href: `/blog/${item.fields.slug}`,
 	}));
 }
