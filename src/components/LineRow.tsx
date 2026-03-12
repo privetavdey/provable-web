@@ -4,22 +4,22 @@ import cx from "classix";
 import { useAnimateDotLines } from "@lib/animation/animateDotLines";
 
 interface LineRowProps {
+	count?: number;
 	className?: string;
 	theme?: "light" | "dark";
 	animated?: boolean;
-	count?: number;
 }
 
 export default function LineRow({
+	count = 70,
 	className = "",
 	theme = "light",
 	animated = false,
 	...rest
 }: LineRowProps) {
-	const gradients = {
-		light:
-			"repeating-linear-gradient(to right, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, transparent 1px, transparent 6.7px)",
-		dark: "repeating-linear-gradient(to right, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 1px, transparent 1px, transparent 6.7px)",
+	const themeVariants = {
+		light: "bg-white",
+		dark: "bg-black",
 	};
 
 	const { ref } = useAnimateDotLines();
@@ -28,13 +28,20 @@ export default function LineRow({
 		<div
 			data-line-row
 			{...rest}
-			className={cx("w-full h-[10px] relative overflow-hidden", className)}
-			style={{ backgroundImage: gradients[theme] }}
+			className={cx(
+				"flex opacity-50 lg:[&_div]:block [&_div]:nth-[2]:!hidden justify-between w-full relative overflow-hidden",
+				className,
+			)}
 		>
+			{Array.from({ length: count }).map((_, index) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: static decorative lines
+				<div className={cx("h-10 w-1", themeVariants[theme])} key={index} />
+			))}
+
 			{animated && (
 				<div
 					ref={ref as React.RefObject<HTMLDivElement>}
-					className="h-[10px] w-[10px] bg-white absolute left-0 top-0"
+					className="h-10 w-10 bg-white absolute left-0 top-0"
 				/>
 			)}
 		</div>
