@@ -33,7 +33,7 @@ const DeveloperHero = ({
 		<header className="h-screen w-full relative flex-col flex-center">
 			<div className="flex-center px-margin-1 text-white flex-col relative z-2 text-center mx-auto lg:cols-w-8">
 				<h1 className="text-32 md:text-48 lg:text-64 font-bold">{heading}</h1>
-				<p className="text-16 mt-15 lg:text-14 font-medium opacity-80 lg:cols-w-4">
+				<p className="text-16 mt-8 lg:text-14 font-medium opacity-80 lg:cols-w-4">
 					{blurb}
 				</p>
 			</div>

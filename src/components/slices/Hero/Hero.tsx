@@ -60,7 +60,7 @@ export default function Hero({
 					<div className="lg:w-[30%]">
 						<HeroSubhead subhead={subhead} />
 						<Button
-							className="mt-24 justify-between lg:w-auto w-full"
+							className="mt-12 justify-between lg:w-auto w-full"
 							variant="glass"
 							label={cta.label}
 							iconClassName="rotate-90"

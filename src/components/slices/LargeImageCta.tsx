@@ -63,7 +63,7 @@ const LargeImageCta = ({
 				<div className="absolute whitespace-nowrap text-14-mono top-26 md:top-32 z-2 left-1/2 -translate-x-1/2">
 					{topEyebrow && <h2>{topEyebrow}</h2>}
 				</div>
-				<div className="relative flex-center flex-col gap-24 z-2 lg:px-0 px-margin-1 ">
+				<div className="relative flex-center flex-col gap-12 z-2 lg:px-0 px-margin-1 ">
 					<h2 className="lg:text-64 md:text-48 text-center text-32 font-bold">
 						{heading}
 					</h2>
