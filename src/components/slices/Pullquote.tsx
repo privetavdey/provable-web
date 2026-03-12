@@ -23,7 +23,7 @@ export default function Pullquote({
 		<Slice className="flex relative text-center flex-col py-70 gap-y-97 md:gap-y-265">
 			<div
 				ref={alphaRef as React.RefObject<HTMLDivElement>}
-				className="text-14-mono relative z-3 opacity-50 font-mono uppercase"
+				className="text-12-mono relative z-3 opacity-50 font-mono uppercase"
 			>
 				{upperEyebrow}
 			</div>
@@ -35,7 +35,7 @@ export default function Pullquote({
 				{heading}
 			</h2>
 
-			<div className="text-14-mono relative z-3 opacity-50 font-mono uppercase">
+			<div className="text-12-mono relative z-3 opacity-50 font-mono uppercase">
 				{lowerEyebrow}
 			</div>
 			<GradientMask position="top" className="z-2 h-190 md:h-350" />

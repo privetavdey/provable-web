@@ -1,8 +1,8 @@
 "use client";
 
 import cx from "classix";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import gsap, { ScrollTrigger } from "@/lib/gsap";
+import { useEffect, useRef } from "react";
 
 export default function Tag({
 	icon,
@@ -17,19 +17,42 @@ export default function Tag({
 }) {
 	const icons = Array.isArray(icon) ? icon : [icon];
 	const ref = useRef<HTMLDivElement>(null);
-	const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+	useEffect(() => {
+		const el = ref.current;
+		if (!el) return;
+
+		gsap.set(el, { opacity: 0, y: 20, filter: "blur(8px)" });
+
+		const trigger = ScrollTrigger.create({
+			trigger: el,
+			start: "top bottom-=50",
+			once: true,
+			onEnter: () => {
+				gsap.to(el, {
+					opacity: 1,
+					y: 0,
+					filter: "blur(0px)",
+					duration: 0.6,
+					ease: "expo.out",
+					delay,
+				});
+			},
+		});
+
+		return () => {
+			trigger.kill();
+		};
+	}, [delay]);
 
 	return (
-		<motion.div
+		<div
 			ref={ref}
 			data-tag
 			className={cx(
 				"z-4 flex flex-col items-center justify-center w-[148px] h-[88px] px-16 py-24 gap-12 rounded-[24px] border border-white bg-gradient-to-b from-[rgba(7,5,4,0.02)] to-[rgba(7,5,4,0.01)] backdrop-blur-[20px] shadow-[0px_12px_24px_0px_white]",
 				className,
 			)}
-			initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-			animate={isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-			transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
 		>
 			<div className="flex items-center justify-center gap-2">
 				{icons.map((ic) => (
@@ -39,6 +62,6 @@ export default function Tag({
 			<span className="text-12-mono opacity-85 font-mono text-center uppercase">
 				{label}
 			</span>
-		</motion.div>
+		</div>
 	);
 }
