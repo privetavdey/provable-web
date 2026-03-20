@@ -82,7 +82,7 @@ export default function Hero({
 					<LogoCanvas lerpFactor={0.1} />
 					<div
 						ref={glowRowRef}
-						className="flex whitespace-nowrap items-center text-12-mono font-mono uppercase gap-20 w-full mt-32 tracking-[0.36px]"
+						className="flex whitespace-nowrap items-center text-12-mono font-mono uppercase gap-20 w-full mt-32"
 						style={{
 							maskImage: [
 								"radial-gradient(circle 400px at var(--glow-x, -1000px) var(--glow-y, 50%), rgba(255,255,255,0.32) 0%, transparent 60%)",
@@ -126,7 +126,7 @@ export default function Hero({
 									alt="Shield"
 									className="h-12 w-auto shrink-0 opacity-80"
 								/>
-								<h3 className="font-mono text-[13px] uppercase tracking-[0.39px] leading-none">
+								<h3 className="text-12-mono tracking-[0.03em] opacity-88">
 									{callout.heading} App
 								</h3>
 								<ArrowRight className="size-16" />
@@ -137,7 +137,7 @@ export default function Hero({
 								<div className="h-12 w-2 rounded-[2px] bg-white/32" />
 							</div>
 						</div>
-						<p className="mt-4 text-[14px] font-medium leading-[1.3] tracking-[-0.14px] opacity-64">
+						<p className="mt-4 text-[1.3rem] font-medium leading-[1.3] tracking-[-0.01em] opacity-64">
 							{callout.blurb}
 						</p>
 					</button>

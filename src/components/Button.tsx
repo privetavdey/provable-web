@@ -46,7 +46,7 @@ export default function Button({
 	};
 
 	const baseClasses =
-		"px-18 py-12 text-12-mono transition-colors duration-250 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center";
+		"px-18 py-12 text-12-mono !text-[1.3rem] transition-colors duration-250 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center";
 
 	return (
 		<Component

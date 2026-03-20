@@ -129,7 +129,7 @@ export default function Navbar({
 				<nav
 					ref={el}
 					className={cx(
-						"text-12-mono duration-500 ease-quint-out uppercase font-mono tracking-[0.36px] py-16 px-margin-1 grid-contain mx-auto",
+						"text-12-mono tracking-[0.01em] duration-500 ease-quint-out uppercase font-mono py-16 px-margin-1 grid-contain mx-auto",
 						isScrolledDown ? "text-black" : "text-white",
 					)}
 				>
@@ -153,7 +153,7 @@ export default function Navbar({
 						<div className="flex items-center gap-16">
 							<a
 								href={data.navbar.cta.href}
-								className="hidden sm:flex items-center font-mono uppercase text-12-mono tracking-[0.12px] gap-8"
+								className="hidden sm:flex items-center font-mono uppercase text-12-mono gap-8"
 							>
 								<div>{data.navbar.cta.label}</div>
 								<ArrowRight className="size-16 -translate-y-1" />
