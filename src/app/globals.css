@@ -55,12 +55,6 @@
 	--text-16--letter-spacing: -0.02em;
 	--text-16--font-weight: 500;
 
-	--text-12-mono: 1.4rem;
-	--text-12-mono--line-height: 1;
-	--text-12-mono--letter-spacing: -0.01em;
-	--text-12-mono--font-weight: normal;
-	--text-12-mono--font-family: var(--font-provable-mono);
-
 	--text-14: 1.4rem;
 	--text-14--line-height: 1.35;
 	--text-14--letter-spacing: -0.03em;
@@ -69,7 +63,7 @@
 	--text-12-mono: 1.2rem;
 	--text-12-mono--line-height: 1;
 	--text-12-mono--letter-spacing: -0.01em;
-	--text-12-mono--font-weight: semibold;
+	--text-12-mono--font-weight: normal;
 	--text-12-mono--font-family: var(--font-provable-mono);
 
 	--color-black: #0a0606;

@@ -102,14 +102,30 @@ export default function NavDropdownContainer({
 
 	useEffect(() => {
 		measureAllPanels();
-		const onResize = () => measureAllPanels();
+		document.fonts.ready.then(() => measureAllPanels());
+		const onResize = () => {
+			measureAllPanels();
+			if (
+				isOpenRef.current &&
+				innerRef.current &&
+				prevPanelRef.current !== null
+			) {
+				const dims = dimsCache.current[prevPanelRef.current];
+				if (dims) {
+					innerRef.current.style.width = `${dims.width}px`;
+					innerRef.current.style.height = `${dims.height}px`;
+				}
+			}
+		};
 		window.addEventListener("resize", onResize);
 		return () => window.removeEventListener("resize", onResize);
 	}, [measureAllPanels]);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: backdropRef is a stable ref, .current doesn't belong in deps
 	useEffect(() => {
 		const container = containerRef.current;
 		const inner = innerRef.current;
+		const backdrop = backdropRef.current;
 		if (!container || !inner) return;
 
 		if (activePanel !== null) {
@@ -156,10 +172,11 @@ export default function NavDropdownContainer({
 					pointerEvents: "auto",
 				});
 
-				if (backdropRef.current) {
-					backdropRef.current.style.display = "block";
+				if (backdrop) {
+					gsap.killTweensOf(backdrop);
+					backdrop.style.display = "block";
 					gsap.fromTo(
-						backdropRef.current,
+						backdrop,
 						{ opacity: 0 },
 						{ opacity: 1, duration: MORPH_S, ease: EASE_OPEN },
 					);
@@ -173,8 +190,29 @@ export default function NavDropdownContainer({
 					ease: EASE_OPEN,
 					delay: 0.04,
 					onComplete: () => {
-						inner.style.width = "";
-						inner.style.height = "";
+						const explicitW = parseFloat(inner.style.width) || 0;
+						const explicitH = parseFloat(inner.style.height) || 0;
+						measureAllPanels();
+						const freshDims = dimsCache.current[activePanel];
+						if (
+							freshDims &&
+							(Math.abs(freshDims.width - explicitW) > 2 ||
+								Math.abs(freshDims.height - explicitH) > 2)
+						) {
+							gsap.to(inner, {
+								width: freshDims.width,
+								height: freshDims.height,
+								duration: 0.2,
+								ease: "power2.out",
+								onComplete: () => {
+									inner.style.width = "";
+									inner.style.height = "";
+								},
+							});
+						} else {
+							inner.style.width = "";
+							inner.style.height = "";
+						}
 					},
 				});
 			} else {
@@ -222,8 +260,29 @@ export default function NavDropdownContainer({
 							activeRef.style.inset = "auto";
 							activeRef.style.width = "";
 						}
-						inner.style.width = "";
-						inner.style.height = "";
+						const explicitW = parseFloat(inner.style.width) || 0;
+						const explicitH = parseFloat(inner.style.height) || 0;
+						measureAllPanels();
+						const freshDims = dimsCache.current[activePanel];
+						if (
+							freshDims &&
+							(Math.abs(freshDims.width - explicitW) > 2 ||
+								Math.abs(freshDims.height - explicitH) > 2)
+						) {
+							gsap.to(inner, {
+								width: freshDims.width,
+								height: freshDims.height,
+								duration: 0.2,
+								ease: "power2.out",
+								onComplete: () => {
+									inner.style.width = "";
+									inner.style.height = "";
+								},
+							});
+						} else {
+							inner.style.width = "";
+							inner.style.height = "";
+						}
 					},
 				});
 
@@ -251,13 +310,13 @@ export default function NavDropdownContainer({
 
 			gsap.killTweensOf(inner);
 
-			if (backdropRef.current) {
-				gsap.to(backdropRef.current, {
+			if (backdrop) {
+				gsap.to(backdrop, {
 					opacity: 0,
 					duration: MORPH_S * 0.7,
 					ease: EASE_CLOSE,
 					onComplete: () => {
-						if (backdropRef.current) backdropRef.current.style.display = "none";
+						if (backdrop) backdrop.style.display = "none";
 					},
 				});
 			}
@@ -284,11 +343,11 @@ export default function NavDropdownContainer({
 				},
 			});
 		}
-	}, [activePanel]);
+	}, [activePanel, measureAllPanels]);
 
 	return (
 		<div className="hidden lg:contents">
-			<div className="absolute top-[var(--nav-height)] left-0 right-0 z-10 max-w-[1536px] mx-auto px-margin-1 pointer-events-none">
+			<div className="absolute top-[var(--nav-height)] left-0 right-0 z-10 mx-auto px-margin-1 pointer-events-none">
 				<div
 					ref={containerRef}
 					className="pt-[0.6rem] w-fit pointer-events-auto"

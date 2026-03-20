@@ -52,13 +52,13 @@ export default function NavLinkGrid({
 							className="flex items-center gap-8"
 							href={href || undefined}
 						>
-							<h3 className="font-bold">{heading}</h3>
-							{href && (
-								<ArrowRight className="size-20 opacity-50 -translate-y-1" />
-							)}
+							<h3 className={cx("font-bold", !href && "opacity-64")}>
+								{heading}
+							</h3>
+							{href && <ArrowRight className="size-20 opacity-50" />}
 						</HeadingWrapper>
 					)}
-					{blurb && <p className="opacity-65 text-14 mt-8">{blurb}</p>}
+					{blurb && <p className="opacity-40 text-14 mt-4">{blurb}</p>}
 					<LineRow count={40} className="mt-24 !opacity-15" theme="dark" />
 				</div>
 			)}

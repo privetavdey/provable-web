@@ -137,10 +137,17 @@ export default {
 				sections: [
 					{
 						_type: "linkGrid",
-						heading: "Overview",
+						heading: "Our Apps",
 						blurb: "Discover how Provable brings privacy to the world",
 						colSpan: 2,
-						links: [],
+						links: [
+							{
+								label: "Latest",
+								description: "Provable Shield: Privacy Meets Usability",
+								href: "/blog/shield-wallet-announcement",
+								icon: "documentation",
+							},
+						],
 					},
 					{
 						_type: "productCard",
@@ -170,7 +177,8 @@ export default {
 			},
 			{
 				label: "Developers",
-				gridClassName: "md:grid-cols-3 pb-24 lg:w-[min(1440px,calc(100vw-40px))]",
+				gridClassName:
+					"md:grid-cols-3 pb-24 lg:w-[min(1440px,calc(100vw-40px))]",
 				sections: [
 					{
 						_type: "linkGrid",
@@ -267,12 +275,20 @@ export default {
 							thumbnail: "/images/nav_placeholder.jpg",
 							title: "Announcing snarkOS v3.6.x",
 						},
-						links: [],
+						links: [
+							{
+								label: "Latest",
+								description: "Provable Shield: Privacy Meets Usability",
+								href: "/blog/shield-wallet-announcement",
+								icon: "documentation",
+							},
+						],
 					},
 					{
 						_type: "communityCards",
 						cards: [
 							{
+								type: "x",
 								href: "https://x.com/provablehq",
 								logo: "x.svg",
 								handle: "@ProvableHQ",
@@ -302,14 +318,17 @@ export default {
 						links: [
 							{
 								label: "Careers",
+								description: "Join our team and build the future",
 								href: "/careers",
 							},
 							{
 								label: "Terms",
+								description: "Our terms and conditions of service",
 								href: "/termsofuse",
 							},
 							{
 								label: "Privacy",
+								description: "How we handle and protect your data",
 								href: "/privacy",
 							},
 						],

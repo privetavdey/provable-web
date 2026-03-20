@@ -8,6 +8,7 @@ interface LineRowProps {
 	className?: string;
 	theme?: "light" | "dark";
 	animated?: boolean;
+	onAnimationUpdate?: (x: number) => void;
 }
 
 export default function LineRow({
@@ -15,6 +16,7 @@ export default function LineRow({
 	className = "",
 	theme = "light",
 	animated = false,
+	onAnimationUpdate,
 	...rest
 }: LineRowProps) {
 	const themeVariants = {
@@ -22,27 +24,29 @@ export default function LineRow({
 		dark: "bg-black",
 	};
 
-	// biome-ignore lint/correctness/useHookAtTopLevel: animated is stable across renders
-	const { ref } = animated ? useAnimateDotLines() : { ref: null };
+	const { ref } = animated
+		? // biome-ignore lint/correctness/useHookAtTopLevel: animated is stable across renders
+			useAnimateDotLines({ onPositionUpdate: onAnimationUpdate })
+		: { ref: null };
 
 	return (
 		<div
 			data-line-row
 			{...rest}
 			className={cx(
-				"flex opacity-50 lg:[&_div]:block [&_div]:nth-[2]:!hidden justify-between w-full relative overflow-hidden",
+				"flex opacity-30 lg:[&_div]:block [&_div]:nth-[2]:!hidden justify-between w-full relative overflow-hidden",
 				className,
 			)}
 		>
 			{Array.from({ length: count }).map((_, index) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: static decorative lines
-				<div className={cx("h-10 w-1", themeVariants[theme])} key={index} />
+				<div className={cx("h-8 w-1", themeVariants[theme])} key={index} />
 			))}
 
 			{animated && (
 				<div
 					ref={ref as React.RefObject<HTMLDivElement>}
-					className="h-10 w-10 bg-white absolute left-0 top-0"
+					className="h-8 w-8 bg-white absolute left-0 top-0"
 				/>
 			)}
 		</div>

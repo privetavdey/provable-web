@@ -26,7 +26,6 @@ const ArticleCard = ({
 	heading,
 	category,
 	thumbnail = "/images/article_placeholder_pink.jpg",
-	byline,
 	size = "small",
 	href,
 }: ArticleProps) => {

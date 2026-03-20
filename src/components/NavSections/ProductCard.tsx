@@ -41,14 +41,14 @@ export default function ProductCard({
 						/>
 					)}
 					{heading && (
-						<span className="font-bold text-[20px] lg:text-[32px] leading-none tracking-[-0.6px] lg:tracking-[-0.96px]">
+						<span className="font-bold text-[20px] lg:text-[28px] leading-none tracking-[-0.6px] lg:tracking-[-0.84px]">
 							{heading}
 						</span>
 					)}
 				</div>
 				<div className="max-w-[55%]">
 					{title && (
-						<h3 className="font-bold text-[20px] lg:text-[32px] leading-[1.15] tracking-[-0.6px] lg:tracking-[-0.96px]">
+						<h3 className="font-bold text-[20px] lg:text-[24px] leading-[1.15] tracking-[-0.6px] lg:tracking-[-0.72px]">
 							{title}
 							<ArrowRight className="inline-block size-24 lg:size-32 align-middle ml-2 opacity-70 duration-200 ease-quad-out group-hover:opacity-100 group-hover:translate-x-2" />
 						</h3>

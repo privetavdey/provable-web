@@ -14,8 +14,8 @@ export default function LargeImageCard({
 	background,
 }: LargeImageCardProps) {
 	return (
-		<div className="rounded-md overflow-hidden text-white relative min-h-300 flex flex-col justify-between p-24">
-			<p className=" relative z-2 text-12-mono font-mono uppercase">
+		<div className="group rounded-md overflow-hidden text-white relative min-h-300 flex flex-col justify-between p-24">
+			<p className="relative z-2 text-12-mono font-mono uppercase opacity-60">
 				{subhead}
 			</p>
 			<div className="relative z-2">
@@ -26,7 +26,7 @@ export default function LargeImageCard({
 				)}
 				{cta?.label && (
 					<Button
-						className="mt-16"
+						className="mt-16 !px-14 !py-8"
 						label={cta.label}
 						href={cta.href}
 						variant="glass"
@@ -36,7 +36,7 @@ export default function LargeImageCard({
 			</div>
 			<img
 				src={background}
-				className="size-full absolute inset-0 object-cover"
+				className="size-full absolute inset-0 object-cover duration-300 ease-quad-out group-hover:scale-[1.03]"
 				alt=""
 			/>
 		</div>

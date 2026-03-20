@@ -30,7 +30,7 @@ export default function Button({
 	const Component = href ? "a" : "button";
 
 	const themeVariants = {
-		dark: "bg-offblack/70 hover:bg-offblack/65 active:bg-offblack/48 text-white rounded-full shadow-dark-inner",
+		dark: "bg-offblack hover:bg-offblack/90 active:bg-offblack/80 text-white rounded-full shadow-dark-inner",
 		minimal: "bg-transparent text-white rounded-full",
 		outline:
 			"border bg-black/10 backdrop-blur-sm rounded-full text-black/80 border-black/8 hover:border-black/12 hover:bg-black/14 active:bg-black/18 active:border-black/16 shadow-glass-bright",

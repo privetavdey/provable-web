@@ -62,18 +62,31 @@ export default function Leo({ subheading, button, lists, tags }: LeoProps) {
 					{/* Floating tags - mobile: row below image */}
 					<div className="flex flex-wrap justify-center gap-8 mt-24 md:hidden relative z-4">
 						{tags.map((tag, i) => (
-							<Tag key={tag.label} icon={tag.icon} label={tag.label} delay={i * 0.1} />
+							<Tag
+								key={tag.label}
+								icon={tag.icon}
+								label={tag.label}
+								delay={i * 0.1}
+							/>
 						))}
 					</div>
 					{/* Floating tags - tablet+: positioned around code imagery */}
 					<div className="hidden md:block absolute z-4 top-[2%] left-[calc(50%-215px)]">
-						<Tag icon="block" label="Plugins for IDE of your choice" delay={0} />
+						<Tag
+							icon="block"
+							label="Plugins for IDE of your choice"
+							delay={0}
+						/>
 					</div>
 					<div className="hidden md:block absolute z-4 top-[30%] right-[0%]">
 						<Tag icon="programs" label="Intuitive syntax" delay={0.15} />
 					</div>
 					<div className="hidden md:block absolute z-4 bottom-[15%] left-[24px]">
-						<Tag icon="puzzle-rewards" label="Seamless aleo integration" delay={0.3} />
+						<Tag
+							icon="puzzle-rewards"
+							label="Seamless aleo integration"
+							delay={0.3}
+						/>
 					</div>
 					<div className="hidden md:block absolute z-4 bottom-[15%] right-[24px]">
 						<Tag icon="target" label="Open-source" delay={0.45} />
