@@ -123,7 +123,7 @@ export default function ArticlesGrid({
 				<li className="cols-span-1 lg:col-span-2 lg:w-495">
 					<h2
 						ref={headingRef1 as React.RefObject<HTMLHeadingElement>}
-						className="text-28 mb-24 lg:mb-20 lg:text-48 font-bold"
+						className="text-28 mb-24 lg:mb-20 lg:text-48 font-bold whitespace-pre-line"
 					>
 						{heading}
 					</h2>
@@ -142,7 +142,7 @@ export default function ArticlesGrid({
 				<div className="px-margin-1">
 					<h2
 						ref={headingRef2 as React.RefObject<HTMLHeadingElement>}
-						className="text-28 w-3/4 mb-24 lg:mb-20 lg:text-48 font-bold"
+						className="text-28 w-3/4 mb-24 lg:mb-20 lg:text-48 font-bold whitespace-pre-line"
 					>
 						{heading}
 					</h2>

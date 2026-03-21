@@ -140,14 +140,7 @@ export default {
 						heading: "Our Apps",
 						blurb: "Discover how Provable brings privacy to the world",
 						colSpan: 2,
-						links: [
-							{
-								label: "Latest",
-								description: "Provable Shield: Privacy Meets Usability",
-								href: "/blog/shield-wallet-announcement",
-								icon: "documentation",
-							},
-						],
+						links: [],
 					},
 					{
 						_type: "productCard",
@@ -492,7 +485,7 @@ export default {
 		{
 			_type: "pullquote",
 			heading:
-				"Unlock the potential of zero-knowledge technology. Provable equips developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy.",
+				"Unlock the potential of zero-knowledge technology. Provable equips developers to build secure, private applications on Aleo.",
 			upperEyebrow: "Complete Zk Toolkit",
 			lowerEyebrow: "Private by default",
 		},
@@ -607,7 +600,7 @@ export default {
 			sections: [
 				{
 					_type: "articlesGrid",
-					heading: "Read the latest from Provable",
+					heading: "Read the latest\nfrom Provable",
 					cta: {
 						label: "Read more",
 						href: "",

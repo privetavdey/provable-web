@@ -129,7 +129,7 @@ export default function Navbar({
 				<nav
 					ref={el}
 					className={cx(
-						"text-12-mono tracking-[0.01em] duration-500 ease-quint-out uppercase font-mono py-16 px-margin-1 grid-contain mx-auto",
+						"text-12-mono tracking-[0.01em] duration-500 ease-quint-out uppercase font-mono py-16 px-margin-1 max-w-[1536px] mx-auto",
 						isScrolledDown ? "text-black" : "text-white",
 					)}
 				>
@@ -140,7 +140,7 @@ export default function Navbar({
 									<LogoMark className="w-20 h-auto" />
 								</a>
 							)}
-							<ul className="hidden lg:flex gap-24 uppercase">
+							<ul className="hidden lg:flex gap-24 uppercase -ml-15">
 								{panels.map((panel, index) => (
 									<NavDropdownItem
 										key={panel.label}
@@ -150,13 +150,14 @@ export default function Navbar({
 								))}
 							</ul>
 						</div>
-						<div className="flex items-center gap-16">
+						<div className="flex items-center gap-16 -mr-15">
 							<a
 								href={data.navbar.cta.href}
-								className="hidden sm:flex items-center font-mono uppercase text-12-mono gap-8"
+								className="hidden sm:flex relative items-center font-mono uppercase text-12-mono gap-8 px-15 py-7 group"
 							>
-								<div>{data.navbar.cta.label}</div>
-								<ArrowRight className="size-16 -translate-y-1" />
+								<div className="z-2 relative">{data.navbar.cta.label}</div>
+								<ArrowRight className="size-16 z-2 relative" />
+								<div className="from-black/72 opacity-0 bg-linear-to-b to-black/88 absolute inset-0 ease-quint-out scale-105 size-full z-1 duration-150 rounded-[1.2rem] backdrop-blur-[32px] group-hover:opacity-64 group-hover:!scale-100" />
 							</a>
 							<MenuButton isScrolledDown={isScrolledDown} />
 						</div>

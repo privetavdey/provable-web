@@ -77,7 +77,7 @@ export default function Hero({
 				className="absolute -bottom-[50px] left-1/2 -translate-x-1/2 w-full lg:w-[2823px] z-2 pointer-events-none h-auto"
 			/>
 
-			<Slice className="relative z-3 flex flex-col justify-between h-screen pb-72 pt-[var(--nav-height)] !max-w-none">
+			<Slice className="relative z-3 flex flex-col justify-between h-screen pb-72 pt-[var(--nav-height)]">
 				<div className="w-full">
 					<LogoCanvas lerpFactor={0.1} />
 					<div
@@ -108,7 +108,7 @@ export default function Hero({
 					<div className="lg:w-[30%]">
 						<HeroSubhead subhead={subhead} />
 						<Button
-							className="mt-12 justify-between lg:w-auto w-full"
+							className="mt-20 justify-between lg:w-auto w-full"
 							variant="glass"
 							label={cta.label}
 							iconClassName="rotate-90"

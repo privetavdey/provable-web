@@ -30,7 +30,7 @@ export default function Pullquote({
 
 			<h2
 				ref={ref as React.RefObject<HTMLHeadingElement>}
-				className="text-32 relative z-3 lg:text-64 mx-auto text-balance"
+				className="text-32 relative z-3 lg:text-64 mx-auto text-balance lg:max-w-[80%]"
 			>
 				{heading}
 			</h2>

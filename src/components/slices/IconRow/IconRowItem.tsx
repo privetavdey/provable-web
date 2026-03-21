@@ -49,7 +49,7 @@ export default function IconRowItem({ heading, icon, blurb }: IconItemProps) {
 				</div>
 			</div>
 			<h3 className="text-24 lg:text-28 mt-48 font-bold">{heading}</h3>
-			<p className="opacity-65 mt-12">{blurb}</p>
+			<p className="opacity-65 mt-10">{blurb}</p>
 		</div>
 	);
 }

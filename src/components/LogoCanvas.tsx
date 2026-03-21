@@ -314,8 +314,13 @@ export default function LogoCanvas({
 	return (
 		<div
 			ref={setRefs}
-			className="w-full relative"
-			style={{ aspectRatio: "1600/301" }}
+			className="relative"
+			style={{
+				aspectRatio: "1600/301",
+				marginLeft: "-1.5%",
+				marginRight: "-1.5%",
+				width: "calc(100% + 3%)",
+			}}
 		>
 			{/* Fallback image while canvas is loading, not in view, or intro animation not complete */}
 			{(!imagesLoaded || !inView || !introAnimationComplete) && (
