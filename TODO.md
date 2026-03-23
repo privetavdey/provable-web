@@ -2,16 +2,16 @@
 
 ## General Notes
 
-- [ ] Letter spacing inconsistent — set +1% for mono, -2% for sans-serif across all
+- [x] Letter spacing: mono +3% (Caption S token), sans -2% (Body L token)
 - [ ] Buttons: full black color, lighten 10% on hover (current grey isn't working)
 
 ## Top Nav
 
 - [ ] Tweaks from Figma: https://www.figma.com/design/q61fvhYmYwlqNIlNrGNXrx/
-- [ ] Medium weight for all mono fonts (bold feels too heavy)
+- [x] Medium weight (500) for mono fonts via text-12-mono token
 - [ ] Adjusted opacity on un-hovered mono items/button text, full opacity on hover
 - [ ] Hover effect still 1px too high
-- [ ] Add same hover effect to "We're Hiring" as nav elements
+- [x] Add same hover effect to "We're Hiring" as nav elements
 - [ ] Keep nav fixed during scroll, logo appears/blurs in and shifts content across smoothly (not popping in)
 - [ ] Add progressive background blur behind nav (overlaps content sometimes)
 
@@ -49,8 +49,8 @@
 
 ## Hero — Bottom Left
 
-- [ ] Spacing between text and button too tight
-- [ ] Chevron/arrow buttons: add more left padding for optical balance
+- [x] Spacing between text and button (mt-12 → mt-20)
+- [x] Chevron/arrow buttons: asymmetric padding (pl-24 pr-16)
 
 ## Hero — Bottom Right
 
@@ -79,31 +79,31 @@
 
 ## Links
 
-- [ ] Reduce gap between icons and titles
-- [ ] Remove animated lines section below (overkill with other line animations)
+- [x] Reduce gap between icons and titles (gap-8 → gap-6)
+- [x] Remove animated lines section below Leo links
 
 ## 3 Features
 
-- [ ] Tighten spacing between title and body by 1-2px
+- [x] Tighten spacing between title and body (mt-12 → mt-10)
 
 ## Complete ZK Toolkit
 
-- [ ] Tweak copy: "Unlock the potential of zero-knowledge technology. Provable equips developers to build secure, private applications on Aleo"
-- [ ] Make text slightly less wide
+- [x] Tweak ZK Toolkit copy (shortened)
+- [x] Make text slightly less wide (lg:max-w-[80%])
 
 ## 2 Blocks
 
-- [ ] Tighten spacing between title and body inside cards
+- [x] Tighten spacing between title and body inside cards (mb-16 → mb-12)
 - [ ] Secondary buttons feel dark vs Figma
 - [ ] Add bg blur to cards, lines animation continues behind cards
 
 ## Partner Logos
 
-- [ ] Vertically centre "Our Partners"/"Backed by..." text to logos
+- [x] Vertically centre "Our Partners"/"Backed by..." text to logos
 
 ## Blog Section
 
-- [ ] Fix widow — "From" should go onto second line
+- [x] Fix widow — "From" on second line (whitespace-pre-line)
 - [ ] Featured block image quality seems low (asset issue?)
 
 ## Community
@@ -112,7 +112,42 @@
 
 ## Footer
 
-- [ ] Add same opacity/glow effect to Provable logo at bottom
+- [x] Add opacity-50 to Provable logo in footer
+
+---
+
+## Blog Home — Desktop
+
+- [ ] "Read the latest..." title on one line where possible, line break feels off
+- [ ] Animate lines in BG slowly
+- [x] Add image load effect (blur-sm transition on BlurImage)
+- [x] Reduce height of tags (h-48 → h-40) and darken selected state to match text colour
+- [ ] Switch to 2-col at top (featured + latest), then 3-col for rest — removes grid gaps on desktop/responsive
+- [x] Increase gap between image and tag (e.g. "Blog", "Aleo") — too tight
+- [x] Move tag closer to the title (gap-12 → gap-4)
+- [ ] Aspect ratio of grid images doesn't match assets, larger ones seem low quality (asset issue or over-compressed?)
+- [x] Hide filters with only 1 post — removes duplicates
+- [ ] Match card adjustments to homepage blog section versions too
+
+## Blog Home — Tablet
+
+- [ ] Lock aspect ratio of cards, maybe 1-col for first posts (or all) — assets getting messed up
+- [ ] Footer vanishes on tablet + mobile (shows newsletter input but no button or anything else)
+
+## Blog Home — Mobile
+
+- [ ] Menu icon gets covered by X when opened (also on homepage)
+- [ ] Make all fonts same size on mobile — one being bigger is jarring
+- [ ] Make gaps between posts more consistent
+
+## Blog Post
+
+- [ ] Overall looks good
+- [ ] Some assets still cut off by aspect ratio
+- [ ] Same grid logic work needed for "read more" posts when responding
+- [ ] H1 title responds too much, breaks hierarchy with other text
+- [x] H1 area + subtitle bounded to max-w-[720px] matching content width
+- [x] Gap above title on mobile reduced (16rem → 10rem)
 
 ---
 

@@ -43,7 +43,7 @@ export default function Footer() {
 			</section>
 			<img
 				src="/branding/logo_gradient.svg"
-				className="w-full mb-37 h-auto"
+				className="w-full mb-37 h-auto opacity-50"
 				alt="Logo"
 			/>
 		</footer>

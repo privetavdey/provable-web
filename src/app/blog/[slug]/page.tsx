@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPost, getRelatedPosts, getPostSlugs } from "@/lib/blog";
 import { RichText } from "@/lib/richtext";
 import BlurImage from "@/components/BlurImage";
+import BlogAnimationInit from "../BlogAnimationInit";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -46,8 +47,9 @@ export default async function BlogPostPage({
 
 	return (
 		<main>
+			<BlogAnimationInit />
 			{/* Header */}
-			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[16rem] pb-48 relative overflow-hidden">
+			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[10rem] md:pt-[16rem] pb-48 relative overflow-hidden">
 				<div
 					className="absolute top-0 left-0 right-0 hidden md:flex justify-between pointer-events-none overflow-hidden"
 					aria-hidden="true"
@@ -68,12 +70,12 @@ export default async function BlogPostPage({
 						<span className="text-12-mono font-mono uppercase opacity-65">
 							{post.tag}
 						</span>
-						<h1 className="text-32 lg:text-48 font-bold text-center">
+						<h1 className="text-32 lg:text-48 font-bold text-center max-w-[720px]">
 							{post.title}
 						</h1>
 					</div>
 					{post.shortDescription && (
-						<p className="text-16 lg:text-[1.8rem] lg:leading-[2.8rem] text-center opacity-65 font-medium max-w-[924px]">
+						<p className="text-16 lg:text-[1.8rem] lg:leading-[2.8rem] text-center opacity-65 font-medium max-w-[720px]">
 							{post.shortDescription}
 						</p>
 					)}

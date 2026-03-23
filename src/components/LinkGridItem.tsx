@@ -52,8 +52,8 @@ export default function LinkGridItem({
 			<a href={href || undefined} className="block w-full">
 				<div
 					className={cx(
-						"flex items-center gap-8",
-						variant === "vertical" && "flex-col items-start gap-y-18",
+						"flex items-center gap-6",
+						variant === "vertical" && "flex-col items-start gap-y-14",
 					)}
 				>
 					{icon && (

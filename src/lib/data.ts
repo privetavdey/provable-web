@@ -351,13 +351,27 @@ export default {
 				label: "Explore the ecosystem",
 				href: "",
 			},
-			callout: {
-				heading: "Shield",
-				blurb:
-					"The most private way to move stablecoins\u2014whether $100 or $100M",
-				href: "",
-				icon: "/icons/echelon.svg",
-			},
+			callouts: [
+				{
+					heading: "Shield",
+					blurb:
+						"The most private way to move stablecoins\u2014whether $100 or $100M",
+					href: "",
+					icon: "/icons/shield-logo-white.svg",
+				},
+				{
+					heading: "Explorer",
+					blurb: "Navigate and analyze activity on the Aleo blockchain",
+					href: "https://explorer.provable.com/",
+					icon: "/icons/explorer_white.svg",
+				},
+				{
+					heading: "Leo",
+					blurb: "A purpose-built language for zero-knowledge applications",
+					href: "https://www.leo-lang.org/",
+					icon: "/icons/leo.svg",
+				},
+			],
 		},
 		{
 			_type: "shield",
