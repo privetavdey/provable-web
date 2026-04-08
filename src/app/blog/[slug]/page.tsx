@@ -70,7 +70,7 @@ export default async function BlogPostPage({
 						<span className="text-12-mono font-mono uppercase opacity-65">
 							{post.tag}
 						</span>
-						<h1 className="text-32 lg:text-48 font-bold text-center max-w-[720px]">
+						<h1 className="text-32 lg:text-48 font-bold text-center max-w-[924px]">
 							{post.title}
 						</h1>
 					</div>
@@ -88,7 +88,7 @@ export default async function BlogPostPage({
 
 			{/* Hero Image */}
 			<section className="w-full max-w-[1536px] mx-auto px-margin-1 mb-64">
-				<div className="max-w-[924px] mx-auto rounded-[2.4rem] overflow-hidden aspect-[924/440]">
+				<div className="max-w-[924px] mx-auto rounded-[2.4rem] overflow-hidden">
 					<BlurImage
 						src={post.thumbnail}
 						alt={post.title}
