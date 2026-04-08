@@ -22,7 +22,7 @@ export function useAnimateSvgLines(options: AnimateSvgLinesOptions = {}) {
 	const {
 		animation: animationOptions = {
 			duration: 3,
-			ease: "none",
+			ease: "power2.inOut",
 			delay: 0,
 		},
 		intersection: intersectionOptions = {

@@ -41,7 +41,7 @@ interface ContentfulResponse {
 function resolveAssetUrl(
 	assetId: string,
 	assets: ContentfulAsset[],
-	width = 800,
+	width = 1200,
 ): string | undefined {
 	const asset = assets.find((a) => a.sys.id === assetId);
 	if (!asset) return undefined;

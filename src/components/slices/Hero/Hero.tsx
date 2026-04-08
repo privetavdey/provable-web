@@ -142,7 +142,7 @@ export default function Hero({
 				className="absolute -bottom-[50px] left-1/2 -translate-x-1/2 w-full lg:w-[2823px] z-2 pointer-events-none h-auto"
 			/>
 
-			<Slice className="relative z-3 flex flex-col justify-between h-screen pb-72 pt-[var(--nav-height)]">
+			<Slice className="relative z-3 flex flex-col justify-between h-screen pb-80 pt-[var(--nav-height)]">
 				<div className="w-full">
 					<LogoCanvas lerpFactor={0.1} />
 					<div
@@ -180,11 +180,14 @@ export default function Hero({
 							onClick={scrollToNextSection}
 						/>
 					</div>
-					<div className="w-full lg:w-[21%] md:w-1/2">
-						<div className="backdrop-blur-[8px] bg-white/4 px-16 py-16 text-left rounded-[16px] shadow-[inset_0_0_32px_0_rgba(255,255,255,0.12)] overflow-hidden relative">
+					<div className="w-full lg:w-[21%] md:w-1/2 overflow-hidden">
+						<div
+							ref={calloutContentRef}
+							className="backdrop-blur-[8px] bg-white/4 px-16 py-16 text-left rounded-[16px] shadow-[inset_0_0_32px_0_rgba(255,255,255,0.12)]"
+						>
 							<div className="flex justify-between items-center mb-4">
-								<div
-									ref={calloutContentRef}
+								<a
+									href={callouts[activeCallout]?.href || undefined}
 									className="flex items-center gap-6"
 								>
 									{callouts[activeCallout]?.icon && (
@@ -194,16 +197,11 @@ export default function Hero({
 											className="h-12 w-auto shrink-0 opacity-80"
 										/>
 									)}
-									<a
-										href={callouts[activeCallout]?.href || undefined}
-										className="flex items-center gap-6"
-									>
-										<h3 className="text-12-mono tracking-[0.03em] opacity-88">
-											{callouts[activeCallout]?.heading}
-										</h3>
-										<ArrowRight className="size-16" />
-									</a>
-								</div>
+									<h3 className="text-12-mono tracking-[0.03em] opacity-88">
+										{callouts[activeCallout]?.heading}
+									</h3>
+									<ArrowRight className="size-16" />
+								</a>
 								<div className="flex items-center gap-2">
 									{callouts.map((_, i) => (
 										<button

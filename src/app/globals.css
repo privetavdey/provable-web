@@ -156,6 +156,7 @@
 .text-12-mono {
 	font-family: var(--font-provable-mono);
 	text-transform: uppercase;
+	letter-spacing: 0.03em;
 }
 
 @media screen and (max-width: 480px) {
@@ -278,6 +279,7 @@ button {
 	font-weight: 500;
 	color: rgba(7, 5, 4, 0.8);
 	overflow-wrap: break-word;
+	text-wrap: pretty;
 
 	& > * + * {
 		margin-top: 2.4rem;

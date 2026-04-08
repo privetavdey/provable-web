@@ -22,10 +22,10 @@ const hoverColors: Record<string, string> = {
 const Card = ({ type, href, logo, handle, heading, background }: CardProps) => {
 	const hoverBg = hoverColors[type || ""] || "bg-black/20";
 	return (
-		<li>
+		<li className="lg:flex-1 flex">
 			<a
 				href={href}
-				className="group block h-150 w-full lg:h-auto lg:aspect-[2.5/1] rounded-md relative overflow-hidden bg-black/5"
+				className="group block h-150 w-full lg:h-auto rounded-md relative overflow-hidden bg-black/5"
 			>
 				<div
 					className={`absolute inset-0 z-1 ${hoverBg} opacity-0 group-hover:opacity-100 duration-200 ease-quad-out`}
@@ -61,7 +61,7 @@ const Card = ({ type, href, logo, handle, heading, background }: CardProps) => {
 
 export default function CommunityCards({ cards }: CommunityCardsProps) {
 	return (
-		<ul className="lg:ml-[10%] flex flex-col gap-4">
+		<ul className="lg:ml-[10%] flex flex-col gap-4 h-full">
 			{cards.map((card) => (
 				<Card key={card.href} {...card} />
 			))}

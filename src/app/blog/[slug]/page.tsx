@@ -123,27 +123,27 @@ export default async function BlogPostPage({
 								<a
 									key={article.href}
 									href={article.href}
-									className="flex flex-col gap-16"
+									className="flex flex-col gap-24"
 								>
-									<div className="overflow-hidden rounded-[1.2rem] aspect-[332/186] bg-black/4">
+									<div className="overflow-hidden rounded-[1.2rem] aspect-[1.81/1] bg-black/4">
 										<BlurImage
 											src={article.thumbnail}
 											alt={article.heading}
 											blurDataURL={article.blurDataURL}
 										/>
 									</div>
-									<div className="flex flex-col gap-12">
-										<span className="text-12-mono font-mono uppercase opacity-65">
+									<div className="flex flex-col gap-2">
+										<span className="text-12-mono font-mono uppercase opacity-50">
 											{article.category}
 										</span>
-										<div className="flex flex-col gap-12">
-											<h3 className="text-24 font-bold">{article.heading}</h3>
-											{article.byline && (
-												<p className="text-14 font-medium opacity-65 leading-[1.3]">
-													{article.byline}
-												</p>
-											)}
-										</div>
+										<h3 className="text-16 lg:text-24 font-bold">
+											{article.heading}
+										</h3>
+										{article.byline && (
+											<p className="text-14 font-medium opacity-65 leading-[1.3]">
+												{article.byline}
+											</p>
+										)}
 									</div>
 								</a>
 							))}

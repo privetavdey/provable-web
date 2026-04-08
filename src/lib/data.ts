@@ -148,7 +148,7 @@ export default {
 						title: "Privacy first-hand",
 						blurb:
 							"Secure wallet for managing assets and interacting with Aleo",
-						href: "",
+						href: "https://shield.app/",
 						background: "navigation/explorer-bg.webp",
 						image: "galileo/shield_navigation.png",
 						imageClassName: "right-27 top-32 w-[35%]",

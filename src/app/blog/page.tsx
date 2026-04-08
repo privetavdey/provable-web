@@ -28,16 +28,16 @@ export default async function BlogPage() {
 					<img
 						src="/images/blog/graph-left.svg"
 						alt=""
-						className="w-[40%] max-w-[580px] h-auto opacity-60"
+						className="w-[40%] max-w-[580px] h-auto opacity-60 animate-blog-lines-drift"
 					/>
 					<img
 						src="/images/blog/graph-right.svg"
 						alt=""
-						className="w-[40%] max-w-[580px] h-auto opacity-60"
+						className="w-[40%] max-w-[580px] h-auto opacity-60 animate-blog-lines-drift [animation-delay:3s]"
 					/>
 				</div>
 				<div className="relative">
-					<h1 className="text-48 font-bold mb-40 whitespace-nowrap">
+					<h1 className="text-48 font-bold mb-40 md:whitespace-nowrap">
 						Read the latest from Provable
 					</h1>
 					<BlogGrid posts={posts} tags={tags} />

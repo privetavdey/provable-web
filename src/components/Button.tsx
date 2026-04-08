@@ -46,7 +46,7 @@ export default function Button({
 	};
 
 	const baseClasses =
-		"pl-24 pr-16 py-12 text-12-mono !text-[1.3rem] transition-colors duration-250 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center";
+		"pl-24 pr-16 py-12 text-12-mono !text-[1.3rem] transition-colors duration-150 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center active:scale-[0.97]";
 
 	return (
 		<Component
@@ -60,7 +60,7 @@ export default function Button({
 			{!hideIcon && (
 				<ArrowRight
 					className={cx(
-						"size-20 opacity-50 group-hover:opacity-100 duration-400 ease-quad-out",
+						"size-20 opacity-50 group-hover:opacity-100 duration-150 ease-quad-out",
 						iconClasses[variant],
 						iconClassName,
 					)}

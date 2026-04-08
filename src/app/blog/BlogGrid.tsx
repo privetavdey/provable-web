@@ -13,14 +13,14 @@ function ArticleCard({
 	size?: "hero" | "sidebar" | "medium" | "small";
 }) {
 	return (
-		<a href={article.href} className="flex flex-col gap-20 group">
+		<a href={article.href} className="flex flex-col gap-24 group">
 			<div
 				className={cx(
 					"overflow-hidden bg-black/4",
-					size === "hero" && "rounded-[2.4rem] aspect-[925/520]",
-					size === "sidebar" && "rounded-[1.6rem] h-[260px]",
-					size === "medium" && "rounded-[1.6rem] h-[260px]",
-					size === "small" && "rounded-[1.2rem] aspect-[332/186]",
+					size === "hero" && "rounded-[2.4rem] aspect-[1.81/1]",
+					size === "sidebar" && "rounded-[1.6rem] aspect-[1.81/1]",
+					size === "medium" && "rounded-[1.6rem] aspect-[1.81/1]",
+					size === "small" && "rounded-[1.2rem] aspect-[1.81/1]",
 				)}
 			>
 				<BlurImage
@@ -29,8 +29,8 @@ function ArticleCard({
 					blurDataURL={article.blurDataURL}
 				/>
 			</div>
-			<div className="flex flex-col gap-4">
-				<span className="text-12-mono font-mono uppercase opacity-65">
+			<div className="flex flex-col gap-2">
+				<span className="text-12-mono font-mono uppercase opacity-50">
 					{article.category}
 				</span>
 				<h2
@@ -39,13 +39,13 @@ function ArticleCard({
 						size === "hero" && "text-24",
 						size === "sidebar" && "text-24",
 						size === "medium" && "text-24",
-						size === "small" && "text-24",
+						size === "small" && "text-16 lg:text-24",
 					)}
 				>
 					{article.heading}
 				</h2>
 				{article.byline && size === "hero" && (
-					<p className="font-medium opacity-65 leading-[1.3] text-16 max-w-[600px]">
+					<p className="font-medium opacity-65 leading-[1.3] text-16 max-w-[600px] mt-4">
 						{article.byline}
 					</p>
 				)}
@@ -77,16 +77,16 @@ export default function BlogGrid({
 	const restPosts = filtered.slice(2);
 
 	return (
-		<div className="flex flex-col gap-[4.8rem]">
+		<div className="flex flex-col gap-[6.4rem]">
 			{/* Filter tabs */}
 			<div className="flex flex-wrap gap-8">
 				<button
 					type="button"
 					onClick={() => setActiveTag(null)}
 					className={cx(
-						"px-24 h-40 rounded-full text-12-mono font-mono uppercase inline-flex items-center transition-colors duration-250 ease-quad-out",
+						"px-20 h-32 rounded-full text-12-mono font-mono uppercase inline-flex items-center transition-colors duration-150 ease-quad-out",
 						activeTag === null
-							? "bg-offblack text-white shadow-dark-inner"
+							? "bg-black text-white"
 							: "bg-black/4 text-black/65 hover:bg-black/8 backdrop-blur-md",
 					)}
 				>
@@ -98,9 +98,9 @@ export default function BlogGrid({
 						type="button"
 						onClick={() => setActiveTag(activeTag === tag ? null : tag)}
 						className={cx(
-							"px-24 h-40 rounded-full text-12-mono font-mono uppercase inline-flex items-center transition-colors duration-250 ease-quad-out",
+							"px-20 h-32 rounded-full text-12-mono font-mono uppercase inline-flex items-center transition-colors duration-150 ease-quad-out",
 							activeTag === tag
-								? "bg-offblack text-white shadow-dark-inner"
+								? "bg-black text-white"
 								: "bg-black/4 text-black/65 hover:bg-black/8 backdrop-blur-md",
 						)}
 					>
@@ -115,20 +115,16 @@ export default function BlogGrid({
 
 			{/* Top row: 2 columns (featured + latest) */}
 			{topPosts.length > 0 && (
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-24">
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-[6.4rem]">
 					{topPosts.map((post) => (
-						<ArticleCard
-							key={post.href}
-							article={post}
-							size="hero"
-						/>
+						<ArticleCard key={post.href} article={post} size="hero" />
 					))}
 				</div>
 			)}
 
 			{/* Remaining posts: 3 columns */}
 			{restPosts.length > 0 && (
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-24 gap-y-[4.8rem] pt-24">
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-24 gap-y-[6.4rem]">
 					{restPosts.map((post) => (
 						<ArticleCard key={post.href} article={post} size="small" />
 					))}
