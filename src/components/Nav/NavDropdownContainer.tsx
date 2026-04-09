@@ -229,7 +229,7 @@ export default function NavDropdownContainer({
 			<div className="absolute top-[var(--nav-height)] left-0 right-0 z-10 max-w-[1536px] mx-auto px-margin-1 pointer-events-none">
 				<div
 					ref={containerRef}
-					className="pt-[0.6rem] w-fit pointer-events-auto"
+					className="pt-[0.6rem] w-fit pointer-events-auto -ml-15"
 					style={{ display: "none" }}
 				>
 					<div

@@ -7,6 +7,7 @@ import type { ContentfulImage } from "@/types/data";
 
 interface NavLinkGridProps {
 	heading: string;
+	icon?: string;
 	blurb: string;
 	href: string;
 	size: "large" | "small";
@@ -28,6 +29,7 @@ interface NavLinkGridProps {
 
 export default function NavLinkGrid({
 	heading,
+	icon,
 	links,
 	blurb,
 	href,
@@ -53,10 +55,18 @@ export default function NavLinkGrid({
 							className="flex items-center gap-8"
 							href={href || undefined}
 						>
-							<h3 className={cx("font-bold", !href && "opacity-64")}>
-								{heading}
-							</h3>
-							{href && <ArrowRight className="size-20 opacity-50" />}
+							{icon ? (
+								<img
+									src={`/icons/${icon}.svg`}
+									alt={heading}
+									className="h-[15px] w-auto opacity-64"
+								/>
+							) : (
+								<h3 className={cx("font-bold", !href && "opacity-64")}>
+									{heading}
+								</h3>
+							)}
+							{href && <ArrowRight className="size-20 opacity-50 duration-150 ease-quad-out group-hover:translate-x-2 group-hover:opacity-80" />}
 						</HeadingWrapper>
 					)}
 					{blurb && <p className="opacity-40 text-14 mt-4">{blurb}</p>}

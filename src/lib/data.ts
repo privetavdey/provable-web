@@ -176,6 +176,7 @@ export default {
 					{
 						_type: "linkGrid",
 						heading: "Leo",
+						icon: "leo_logo",
 						size: "small",
 						blurb: "A purpose-built language for ZK applications",
 						links: [

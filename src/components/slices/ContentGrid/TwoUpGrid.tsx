@@ -47,7 +47,7 @@ const Card = ({ heading, icon, backgroundImage, href, subtext }: CardProps) => {
 					<div>
 						<div className="flex items-center gap-5">
 							<h3 className="text-24 lg:text-28 font-bold">{heading}</h3>
-							<ArrowRight className="size-24 opacity-48" />
+							<ArrowRight className="size-24 opacity-48 duration-150 ease-quad-out group-hover:translate-x-2 group-hover:opacity-80" />
 						</div>
 						<p className="text-12-mono mt-16 opacity-64">{subtext}</p>
 					</div>
