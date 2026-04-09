@@ -29,7 +29,7 @@ const Card = ({ type, href, logo, handle, heading, background }: CardProps) => {
 			>
 				{background && (
 					<img
-						className="absolute inset-0 size-full object-cover brightness-[10] invert opacity-80"
+						className="absolute inset-0 size-full object-cover brightness-[10] opacity-30"
 						src={background}
 						alt=""
 					/>
