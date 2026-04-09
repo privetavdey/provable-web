@@ -37,7 +37,7 @@ export default async function BlogPage() {
 					/>
 				</div>
 				<div className="relative">
-					<h1 className="text-48 font-bold mb-40 md:whitespace-nowrap">
+					<h1 className="text-48 font-bold mb-24 md:whitespace-nowrap">
 						Read the latest from Provable
 					</h1>
 					<BlogGrid posts={posts} tags={tags} />
