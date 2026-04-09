@@ -19,8 +19,8 @@ export default function Aleo({ subheading, button, tags }: AleoProps) {
 				subheading={subheading}
 				button={button}
 			>
-				<span className="inline-flex items-center gap-15">
-					<AleoLogo className="h-[.8em] w-auto py-3" />
+				<span className="inline-flex items-center gap-8">
+					<AleoLogo className="h-[.9em] w-auto py-3" />
 					Explorer
 				</span>
 			</HeadingGroup>
