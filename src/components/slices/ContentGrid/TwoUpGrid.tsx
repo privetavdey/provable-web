@@ -85,7 +85,7 @@ export default function TwoUpGrid({
 	});
 
 	return (
-		<Slice className="pb-96">
+		<Slice className="pt-80 md:pt-150 pb-96">
 			<h2
 				ref={ref as React.RefObject<HTMLHeadingElement>}
 				className="text-28 mb-24 lg:mb-48 lg:text-48 font-bold"

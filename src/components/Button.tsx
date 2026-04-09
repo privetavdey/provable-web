@@ -46,7 +46,7 @@ export default function Button({
 	};
 
 	const baseClasses =
-		"pl-24 pr-16 py-12 text-12-mono !text-[1.3rem] transition-colors duration-150 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center active:scale-[0.97]";
+		"pl-24 pr-16 py-12 text-12-mono !text-[1.1rem] md:!text-[1.2rem] transition-colors duration-150 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center active:scale-[0.97]";
 
 	return (
 		<Component

@@ -153,7 +153,7 @@ export default function Navbar({
 						<div className="flex items-center gap-16 -mr-15">
 							<a
 								href={data.navbar.cta.href}
-								className="hidden sm:flex relative items-center font-mono uppercase text-12-mono gap-8 px-16 py-8 group"
+								className="hidden sm:flex relative items-center font-mono uppercase text-12-mono text-[1.1rem] md:text-[1.2rem] tracking-[0.01em] gap-8 px-16 py-8 group"
 							>
 								<div className="z-2 relative">{data.navbar.cta.label}</div>
 								<ArrowRight className="size-16 z-2 relative" />

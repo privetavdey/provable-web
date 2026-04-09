@@ -43,6 +43,7 @@ export default function NavLinkGrid({
 				"lg:p-8 flex flex-col pb-16 lg:pb-0 justify-between h-full",
 				borderLeft &&
 					"lg:pl-16 lg:relative lg:before:absolute lg:before:left-0 lg:before:top-[16px] lg:before:bottom-0 lg:before:w-px lg:before:bg-black/10",
+				featured && "lg:min-h-[320px]",
 			)}
 		>
 			{(heading || blurb) && (
@@ -70,6 +71,7 @@ export default function NavLinkGrid({
 				)}
 			>
 				{links?.length > 0 &&
+					!featured &&
 					links.map((link) => (
 						<LinkGridItem
 							key={link.label}

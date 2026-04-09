@@ -268,14 +268,7 @@ export default {
 							thumbnail: "/images/nav_placeholder.jpg",
 							title: "Announcing snarkOS v3.6.x",
 						},
-						links: [
-							{
-								label: "Latest",
-								description: "Provable Shield: Privacy Meets Usability",
-								href: "/blog/shield-wallet-announcement",
-								icon: "documentation",
-							},
-						],
+						links: [],
 					},
 					{
 						_type: "communityCards",
@@ -621,6 +614,11 @@ export default {
 					},
 					articles: [],
 				},
+			],
+		},
+		{
+			_type: "contentGrid",
+			sections: [
 				{
 					_type: "twoUp",
 					heading: "Join the community",
