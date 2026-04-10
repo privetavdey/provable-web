@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPost, getRelatedPosts, getPostSlugs } from "@/lib/blog";
 import { RichText } from "@/lib/richtext";
 import BlurImage from "@/components/BlurImage";
+import BlogAnimationInit from "../BlogAnimationInit";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -46,8 +47,9 @@ export default async function BlogPostPage({
 
 	return (
 		<main>
+			<BlogAnimationInit />
 			{/* Header */}
-			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[16rem] pb-48 relative overflow-hidden">
+			<section className="w-full max-w-[1536px] mx-auto px-margin-1 pt-[10rem] md:pt-[16rem] pb-48 relative overflow-hidden">
 				<div
 					className="absolute top-0 left-0 right-0 hidden md:flex justify-between pointer-events-none overflow-hidden"
 					aria-hidden="true"
@@ -68,12 +70,12 @@ export default async function BlogPostPage({
 						<span className="text-12-mono font-mono uppercase opacity-65">
 							{post.tag}
 						</span>
-						<h1 className="text-32 lg:text-48 font-bold text-center">
+						<h1 className="text-32 lg:text-48 font-bold text-center max-w-[924px]">
 							{post.title}
 						</h1>
 					</div>
 					{post.shortDescription && (
-						<p className="text-16 lg:text-[1.8rem] lg:leading-[2.8rem] text-center opacity-65 font-medium max-w-[924px]">
+						<p className="text-16 lg:text-[1.8rem] lg:leading-[2.8rem] text-center opacity-65 font-medium max-w-[720px]">
 							{post.shortDescription}
 						</p>
 					)}
@@ -86,7 +88,7 @@ export default async function BlogPostPage({
 
 			{/* Hero Image */}
 			<section className="w-full max-w-[1536px] mx-auto px-margin-1 mb-64">
-				<div className="max-w-[924px] mx-auto rounded-[2.4rem] overflow-hidden aspect-[924/440]">
+				<div className="max-w-[924px] mx-auto rounded-[2.4rem] overflow-hidden">
 					<BlurImage
 						src={post.thumbnail}
 						alt={post.title}
@@ -121,27 +123,27 @@ export default async function BlogPostPage({
 								<a
 									key={article.href}
 									href={article.href}
-									className="flex flex-col gap-16"
+									className="flex flex-col gap-24"
 								>
-									<div className="overflow-hidden rounded-[1.2rem] aspect-[332/186] bg-black/4">
+									<div className="overflow-hidden rounded-[1.2rem] aspect-[1.81/1] bg-black/4">
 										<BlurImage
 											src={article.thumbnail}
 											alt={article.heading}
 											blurDataURL={article.blurDataURL}
 										/>
 									</div>
-									<div className="flex flex-col gap-12">
-										<span className="text-12-mono font-mono uppercase opacity-65">
+									<div className="flex flex-col gap-2">
+										<span className="text-12-mono font-mono uppercase opacity-50">
 											{article.category}
 										</span>
-										<div className="flex flex-col gap-12">
-											<h3 className="text-24 font-bold">{article.heading}</h3>
-											{article.byline && (
-												<p className="text-14 font-medium opacity-65 leading-[1.3]">
-													{article.byline}
-												</p>
-											)}
-										</div>
+										<h3 className="text-16 lg:text-24 font-bold">
+											{article.heading}
+										</h3>
+										{article.byline && (
+											<p className="text-14 font-medium opacity-65 leading-[1.3]">
+												{article.byline}
+											</p>
+										)}
 									</div>
 								</a>
 							))}

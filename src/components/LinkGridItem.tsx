@@ -52,8 +52,8 @@ export default function LinkGridItem({
 			<a href={href || undefined} className="block w-full">
 				<div
 					className={cx(
-						"flex items-center gap-8",
-						variant === "vertical" && "flex-col items-start gap-y-18",
+						"flex items-center gap-6",
+						variant === "vertical" && "flex-col items-start gap-y-14",
 					)}
 				>
 					{icon && (
@@ -71,7 +71,7 @@ export default function LinkGridItem({
 						</h3>
 						<ArrowRight
 							className={cx(
-								"opacity-50",
+								"opacity-50 duration-150 ease-quad-out group-hover:translate-x-2 group-hover:opacity-80",
 								variant === "vertical" && "size-20",
 								variant === "horizontal" && "size-20",
 							)}

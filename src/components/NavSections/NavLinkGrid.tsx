@@ -7,6 +7,7 @@ import type { ContentfulImage } from "@/types/data";
 
 interface NavLinkGridProps {
 	heading: string;
+	icon?: string;
 	blurb: string;
 	href: string;
 	size: "large" | "small";
@@ -28,6 +29,7 @@ interface NavLinkGridProps {
 
 export default function NavLinkGrid({
 	heading,
+	icon,
 	links,
 	blurb,
 	href,
@@ -43,6 +45,7 @@ export default function NavLinkGrid({
 				"lg:p-8 flex flex-col pb-16 lg:pb-0 justify-between h-full",
 				borderLeft &&
 					"lg:pl-16 lg:relative lg:before:absolute lg:before:left-0 lg:before:top-[16px] lg:before:bottom-0 lg:before:w-px lg:before:bg-black/10",
+				featured && "lg:min-h-[320px]",
 			)}
 		>
 			{(heading || blurb) && (
@@ -52,13 +55,21 @@ export default function NavLinkGrid({
 							className="flex items-center gap-8"
 							href={href || undefined}
 						>
-							<h3 className="font-bold">{heading}</h3>
-							{href && (
-								<ArrowRight className="size-20 opacity-50 -translate-y-1" />
+							{icon ? (
+								<img
+									src={`/icons/${icon}.svg`}
+									alt={heading}
+									className="h-[15px] w-auto opacity-64"
+								/>
+							) : (
+								<h3 className={cx("font-bold", !href && "opacity-64")}>
+									{heading}
+								</h3>
 							)}
+							{href && <ArrowRight className="size-20 opacity-50 duration-150 ease-quad-out group-hover:translate-x-2 group-hover:opacity-80" />}
 						</HeadingWrapper>
 					)}
-					{blurb && <p className="opacity-65 text-14 mt-8">{blurb}</p>}
+					{blurb && <p className="opacity-40 text-14 mt-4">{blurb}</p>}
 					<LineRow count={40} className="mt-24 !opacity-15" theme="dark" />
 				</div>
 			)}
@@ -70,6 +81,7 @@ export default function NavLinkGrid({
 				)}
 			>
 				{links?.length > 0 &&
+					!featured &&
 					links.map((link) => (
 						<LinkGridItem
 							key={link.label}

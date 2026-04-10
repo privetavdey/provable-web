@@ -7,6 +7,7 @@ import Navbar from "@/components/Nav/Navbar";
 import Footer from "@/components/Footer/Footer";
 import { StaggerProvider } from "@/lib/animation";
 import { getLatestPost } from "@/lib/blog";
+import AgentationWidget from "@/components/AgentationWidget";
 
 export const metadata = baseMetadata;
 
@@ -26,6 +27,7 @@ export default async function RootLayout({
 					<Navbar featuredArticle={featuredArticle} />
 					<Scroll>{children}</Scroll>
 					<Footer />
+					<AgentationWidget />
 				</StaggerProvider>
 			</body>
 		</html>

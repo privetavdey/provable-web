@@ -14,7 +14,7 @@ export default function IconRow({
 	}[];
 }) {
 	return (
-		<Slice className="grid grid-cols-1 lg:grid-cols-3 gap-64 md:gap-80 lg:gap-margin-1 pt-100 pb-80 lg:pb-180">
+		<Slice className="grid grid-cols-1 lg:grid-cols-3 gap-64 md:gap-80 lg:gap-margin-1 pt-80 md:pt-150 pb-80 lg:pb-180">
 			{icons.map((icon) => (
 				<IconRowItem key={icon.heading} {...icon} />
 			))}

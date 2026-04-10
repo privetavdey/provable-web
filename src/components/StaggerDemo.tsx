@@ -9,7 +9,7 @@ export default function StaggerDemo() {
 		stagger: {
 			enabled: true,
 			groupThreshold: 50, // Group elements within 50px vertically (same horizontal line)
-			staggerAmount: 0.15, // 0.15s delay between each element (left to right)
+			staggerAmount: 0.04, // 0.15s delay between each element (left to right)
 		},
 		animation: {
 			delay: 0.2, // Base delay, stagger will be added on top
@@ -20,7 +20,7 @@ export default function StaggerDemo() {
 		stagger: {
 			enabled: true,
 			groupThreshold: 50, // Same threshold - will group with ref3 and ref4 if on same line
-			staggerAmount: 0.15,
+			staggerAmount: 0.04,
 		},
 		animation: {
 			delay: 0.2,
@@ -31,7 +31,7 @@ export default function StaggerDemo() {
 		stagger: {
 			enabled: true,
 			groupThreshold: 50,
-			staggerAmount: 0.15,
+			staggerAmount: 0.04,
 		},
 		animation: {
 			delay: 0.2,
@@ -42,7 +42,7 @@ export default function StaggerDemo() {
 		stagger: {
 			enabled: true,
 			groupThreshold: 50,
-			staggerAmount: 0.15,
+			staggerAmount: 0.04,
 		},
 		animation: {
 			delay: 0.2,
@@ -53,7 +53,7 @@ export default function StaggerDemo() {
 		stagger: {
 			enabled: true,
 			groupThreshold: 50,
-			staggerAmount: 0.15,
+			staggerAmount: 0.04,
 		},
 		animation: {
 			delay: 0.2,
@@ -64,7 +64,7 @@ export default function StaggerDemo() {
 		stagger: {
 			enabled: true,
 			groupThreshold: 50,
-			staggerAmount: 0.15,
+			staggerAmount: 0.04,
 		},
 		animation: {
 			delay: 0.2,

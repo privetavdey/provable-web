@@ -59,7 +59,7 @@ export default function Tag({
 					<img key={ic} src={`/icons/${ic}.svg`} alt="" className="w-24 h-24" />
 				))}
 			</div>
-			<span className="text-12-mono opacity-85 font-mono text-center uppercase">
+			<span className="text-12-mono opacity-88 font-mono text-center uppercase">
 				{label}
 			</span>
 		</div>

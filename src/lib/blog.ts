@@ -41,7 +41,7 @@ interface ContentfulResponse {
 function resolveAssetUrl(
 	assetId: string,
 	assets: ContentfulAsset[],
-	width = 800,
+	width = 1200,
 ): string | undefined {
 	const asset = assets.find((a) => a.sys.id === assetId);
 	if (!asset) return undefined;
@@ -82,8 +82,8 @@ async function resolveBlurDataURLs(
 	const entries = items
 		.filter((item) => item.featuredImage)
 		.map((item) => ({
-			id: item.featuredImage!.sys.id,
-			blurUrl: resolveAssetBlurUrl(item.featuredImage!.sys.id, assets),
+			id: item.featuredImage?.sys.id,
+			blurUrl: resolveAssetBlurUrl(item.featuredImage?.sys.id, assets),
 		}));
 
 	const results = await Promise.all(
@@ -207,8 +207,7 @@ export async function getLatestPosts(limit = 5): Promise<ArticleData[]> {
 			? blurMap.get(item.fields.featuredImage.sys.id)
 			: undefined,
 		byline:
-			item.fields.shortDescription ||
-			extractPlainText(item.fields.content),
+			item.fields.shortDescription || extractPlainText(item.fields.content),
 		href: `/blog/${item.fields.slug}`,
 	}));
 }
@@ -253,8 +252,7 @@ export async function getAllPosts(): Promise<ArticleData[]> {
 			? blurMap.get(item.fields.featuredImage.sys.id)
 			: undefined,
 		byline:
-			item.fields.shortDescription ||
-			extractPlainText(item.fields.content),
+			item.fields.shortDescription || extractPlainText(item.fields.content),
 		href: `/blog/${item.fields.slug}`,
 	}));
 }

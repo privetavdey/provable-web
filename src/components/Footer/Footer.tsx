@@ -10,8 +10,8 @@ export default function Footer() {
 	const year = new Date().getFullYear();
 
 	return (
-		<footer className="grid-contain mt-54 lg:mt-120 px-margin-1 max-w-[1536px] mx-auto">
-			<UpperSvg className="w-full h-auto mb-48" />
+		<footer className="grid-contain mt-54 lg:mt-120 px-margin-1 max-w-[1536px] mx-auto overflow-hidden">
+			<UpperSvg className="w-[200%] md:w-full h-auto mb-48 -ml-[50%] md:ml-0" />
 			<section className="justify-between gap-y-24 flex-col md:flex-row border-b border-offblack/8 flex items-center pb-25 mb-48">
 				<div className="lg:w-auto w-full">
 					<h3 className="text-20">Stay in the loop</h3>
@@ -43,7 +43,7 @@ export default function Footer() {
 			</section>
 			<img
 				src="/branding/logo_gradient.svg"
-				className="w-full mb-37 h-auto"
+				className="w-full mb-37 h-auto opacity-50"
 				alt="Logo"
 			/>
 		</footer>

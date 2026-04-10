@@ -68,6 +68,7 @@ export function CodeBlock({
 					</svg>
 				)}
 			</button>
+			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: server-generated syntax-highlighted HTML */}
 			<div dangerouslySetInnerHTML={{ __html: highlightedHtml }} />
 		</div>
 	);

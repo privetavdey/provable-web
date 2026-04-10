@@ -137,7 +137,7 @@ export default {
 				sections: [
 					{
 						_type: "linkGrid",
-						heading: "Overview",
+						heading: "Our Apps",
 						blurb: "Discover how Provable brings privacy to the world",
 						colSpan: 2,
 						links: [],
@@ -148,7 +148,7 @@ export default {
 						title: "Privacy first-hand",
 						blurb:
 							"Secure wallet for managing assets and interacting with Aleo",
-						href: "",
+						href: "https://shield.app/",
 						background: "navigation/explorer-bg.webp",
 						image: "galileo/shield_navigation.png",
 						imageClassName: "right-27 top-32 w-[35%]",
@@ -170,11 +170,13 @@ export default {
 			},
 			{
 				label: "Developers",
-				gridClassName: "md:grid-cols-3 pb-24 lg:w-[min(1440px,calc(100vw-40px))]",
+				gridClassName:
+					"md:grid-cols-3 pb-24 lg:w-[min(1440px,calc(100vw-40px))]",
 				sections: [
 					{
 						_type: "linkGrid",
 						heading: "Leo",
+						icon: "leo_logo",
 						size: "small",
 						blurb: "A purpose-built language for ZK applications",
 						links: [
@@ -273,6 +275,7 @@ export default {
 						_type: "communityCards",
 						cards: [
 							{
+								type: "x",
 								href: "https://x.com/provablehq",
 								logo: "x.svg",
 								handle: "@ProvableHQ",
@@ -302,14 +305,17 @@ export default {
 						links: [
 							{
 								label: "Careers",
+								description: "Join our team and build the future",
 								href: "/careers",
 							},
 							{
 								label: "Terms",
+								description: "Our terms and conditions of service",
 								href: "/termsofuse",
 							},
 							{
 								label: "Privacy",
+								description: "How we handle and protect your data",
 								href: "/privacy",
 							},
 						],
@@ -339,13 +345,27 @@ export default {
 				label: "Explore the ecosystem",
 				href: "",
 			},
-			callout: {
-				heading: "Shield",
-				blurb:
-					"The most private way to move stablecoins\u2014whether $100 or $100M",
-				href: "",
-				icon: "/icons/echelon.svg",
-			},
+			callouts: [
+				{
+					heading: "Shield",
+					blurb:
+						"The most private way to move stablecoins\u2014whether $100 or $100M",
+					href: "",
+					icon: "/icons/shield-logo-white.svg",
+				},
+				{
+					heading: "Explorer",
+					blurb: "Navigate and analyze activity on the Aleo blockchain",
+					href: "https://explorer.provable.com/",
+					icon: "/icons/explorer_white.svg",
+				},
+				{
+					heading: "Leo",
+					blurb: "A purpose-built language for zero-knowledge applications",
+					href: "https://www.leo-lang.org/",
+					icon: "/icons/leo.svg",
+				},
+			],
 		},
 		{
 			_type: "shield",
@@ -473,7 +493,7 @@ export default {
 		{
 			_type: "pullquote",
 			heading:
-				"Unlock the potential of zero-knowledge technology. Provable equips developers to build secure, private applications on Aleo, redefining trust and empowering digital privacy.",
+				"Unlock the potential of zero-knowledge technology. Provable equips developers to build secure, private applications on Aleo.",
 			upperEyebrow: "Complete Zk Toolkit",
 			lowerEyebrow: "Private by default",
 		},
@@ -588,13 +608,18 @@ export default {
 			sections: [
 				{
 					_type: "articlesGrid",
-					heading: "Read the latest from Provable",
+					heading: "Read the latest\nfrom Provable",
 					cta: {
 						label: "Read more",
 						href: "",
 					},
 					articles: [],
 				},
+			],
+		},
+		{
+			_type: "contentGrid",
+			sections: [
 				{
 					_type: "twoUp",
 					heading: "Join the community",

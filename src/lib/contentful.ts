@@ -7,7 +7,7 @@ export async function contentfulFetch<T>(
 	params?: Record<string, string>,
 ): Promise<T> {
 	const url = new URL(`${BASE_URL}${path}`);
-	url.searchParams.set("access_token", ACCESS_TOKEN!);
+	url.searchParams.set("access_token", ACCESS_TOKEN ?? "");
 	if (params) {
 		for (const [key, value] of Object.entries(params)) {
 			url.searchParams.set(key, value);

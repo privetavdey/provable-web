@@ -30,7 +30,7 @@ export default function Button({
 	const Component = href ? "a" : "button";
 
 	const themeVariants = {
-		dark: "bg-offblack/70 hover:bg-offblack/65 active:bg-offblack/48 text-white rounded-full shadow-dark-inner",
+		dark: "bg-offblack hover:bg-offblack/90 active:bg-offblack/80 text-white rounded-full shadow-dark-inner",
 		minimal: "bg-transparent text-white rounded-full",
 		outline:
 			"border bg-black/10 backdrop-blur-sm rounded-full text-black/80 border-black/8 hover:border-black/12 hover:bg-black/14 active:bg-black/18 active:border-black/16 shadow-glass-bright",
@@ -46,7 +46,7 @@ export default function Button({
 	};
 
 	const baseClasses =
-		"px-18 py-12 text-12-mono transition-colors duration-250 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center";
+		"pl-24 pr-16 py-12 text-12-mono !text-[1.1rem] md:!text-[1.2rem] transition-colors duration-150 ease-quad-out group font-mono uppercase inline-flex gap-8 items-center active:scale-[0.97]";
 
 	return (
 		<Component
@@ -60,7 +60,7 @@ export default function Button({
 			{!hideIcon && (
 				<ArrowRight
 					className={cx(
-						"size-20 opacity-50 group-hover:opacity-100 duration-400 ease-quad-out",
+						"size-20 opacity-50 group-hover:opacity-100 duration-150 ease-quad-out",
 						iconClasses[variant],
 						iconClassName,
 					)}

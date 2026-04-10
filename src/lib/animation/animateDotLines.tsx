@@ -19,12 +19,13 @@ interface AnimateDotLinesOptions {
 		groupThreshold?: number;
 		staggerAmount?: number;
 	};
+	onPositionUpdate?: (x: number) => void;
 }
 
 export function useAnimateDotLines(options: AnimateDotLinesOptions = {}) {
 	const {
 		animation: animationOptions = {
-			duration: 5,
+			duration: 12,
 			ease: "linear",
 			delay: 0,
 		},
@@ -38,6 +39,7 @@ export function useAnimateDotLines(options: AnimateDotLinesOptions = {}) {
 			groupThreshold: 500,
 			staggerAmount: 0.1,
 		},
+		onPositionUpdate,
 	} = options;
 
 	const { ref } = useBaseAnimation(
@@ -60,6 +62,12 @@ export function useAnimateDotLines(options: AnimateDotLinesOptions = {}) {
 						delay: (animationOptions.delay || 0) + staggerDelay,
 						repeat: -1,
 						repeatDelay: 0.2,
+						onUpdate: onPositionUpdate
+							? () => {
+									const currentX = gsap.getProperty(element, "x") as number;
+									onPositionUpdate(currentX);
+								}
+							: undefined,
 					},
 				);
 			},

@@ -10,7 +10,8 @@ export default function UpperSvg({ className }: { className: string }) {
 			ease: "none",
 		},
 		intersection: {
-			threshold: 0.01,
+			threshold: 0,
+			rootMargin: "500px",
 			triggerOnce: false,
 		},
 		selector: ".anim-line",

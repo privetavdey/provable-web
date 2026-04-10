@@ -10,3 +10,19 @@
 @utility animate-infinite-scroll {
 	animation: infinite-scroll 20s linear infinite;
 }
+
+@keyframes blog-lines-drift {
+	0%,
+	100% {
+		transform: translateY(0);
+		opacity: 0.6;
+	}
+	50% {
+		transform: translateY(-6px);
+		opacity: 0.4;
+	}
+}
+
+@utility animate-blog-lines-drift {
+	animation: blog-lines-drift 8s ease-in-out infinite;
+}

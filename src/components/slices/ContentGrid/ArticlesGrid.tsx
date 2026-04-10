@@ -26,7 +26,6 @@ const ArticleCard = ({
 	heading,
 	category,
 	thumbnail = "/images/article_placeholder_pink.jpg",
-	byline,
 	size = "small",
 	href,
 }: ArticleProps) => {
@@ -56,24 +55,28 @@ const ArticleCard = ({
 				size === "large" && "lg:col-span-2",
 			)}
 		>
-			<a href={href || undefined}>
-				<img
-					src={thumbnail}
+			<a href={href || undefined} className="flex flex-col gap-24">
+				<div
 					className={cx(
-						"object-cover overflow-hidden aspect-square mb-16 w-full",
+						"overflow-hidden bg-black/4 w-full aspect-square",
 						size === "small" && "md:aspect-[1.81/1] rounded-[1.2rem]",
 						size === "large" && "md:aspect-[2.06/1] rounded-lg",
 					)}
-					alt={heading}
-				/>
-				<div className="flex flex-col gap-12">
+				>
+					<img
+						src={thumbnail}
+						className="object-cover w-full h-full"
+						alt={heading}
+					/>
+				</div>
+				<div className="flex flex-col gap-2">
 					<h2 className="text-12-mono opacity-50 font-mono uppercase">
 						{category}
 					</h2>
 					<h3
 						className={cx(
 							"font-bold",
-							size === "small" && " text-16 lg:text-24",
+							size === "small" && "text-16 lg:text-24",
 							size === "large" && "text-24 lg:text-28",
 						)}
 					>
