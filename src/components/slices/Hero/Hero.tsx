@@ -170,7 +170,7 @@ export default function Hero({
 				</div>
 
 				<div className="w-full flex-col gap-16 md:flex-row items-end justify-between flex">
-					<div className="lg:w-[30%]">
+					<div className="lg:w-[30%] lg:min-w-[420px]">
 						<HeroSubhead subhead={subhead} />
 						<Button
 							className="mt-20 justify-between lg:w-auto w-full"

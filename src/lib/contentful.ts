@@ -1,12 +1,20 @@
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const ACCESS_TOKEN = process.env.CONTENTFUL_ACCESS_TOKEN;
-const BASE_URL = `https://cdn.contentful.com/spaces/${SPACE_ID}/environments/master`;
+
+export function isContentfulConfigured() {
+	return Boolean(SPACE_ID && ACCESS_TOKEN);
+}
 
 export async function contentfulFetch<T>(
 	path: string,
 	params?: Record<string, string>,
 ): Promise<T> {
-	const url = new URL(`${BASE_URL}${path}`);
+	if (!isContentfulConfigured()) {
+		throw new Error("Contentful is not configured");
+	}
+
+	const baseUrl = `https://cdn.contentful.com/spaces/${SPACE_ID}/environments/master`;
+	const url = new URL(`${baseUrl}${path}`);
 	url.searchParams.set("access_token", ACCESS_TOKEN ?? "");
 	if (params) {
 		for (const [key, value] of Object.entries(params)) {

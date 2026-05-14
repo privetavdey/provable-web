@@ -314,6 +314,7 @@ export default function LogoCanvas({
 	return (
 		<div
 			ref={setRefs}
+			data-hero-wordmark
 			className="relative"
 			style={{
 				aspectRatio: "1600/301",

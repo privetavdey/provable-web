@@ -10,18 +10,24 @@ export default function LinkGridItem({
 	description,
 	icon,
 	variant = "horizontal",
+	spacing = "default",
 	disableStagger = false,
 	disableAnimation = false,
 }: {
 	label: string;
 	href: string;
 	description: string;
-	icon: string;
+	icon?: string;
 	variant: "vertical" | "horizontal";
+	spacing?: "default" | "compact";
 	disableStagger?: boolean;
 	disableAnimation?: boolean;
 }) {
-	const iconSrc = `/icons/${icon}.svg`;
+	const iconSrc = icon
+		? icon.startsWith("/")
+			? icon
+			: `/icons/${icon}.svg`
+		: undefined;
 
 	const { ref } = useAnimateAlpha({
 		disabled: disableAnimation,
@@ -46,7 +52,10 @@ export default function LinkGridItem({
 			className={cx(
 				"group cursor-pointer  duration-200 ease-quad-out group-hover:!bg-white/100 bg-white/0 rounded-md",
 				variant === "vertical" && "p-0",
-				variant === "horizontal" && "pl-0 pr-16 py-12 lg:p-16",
+				variant === "horizontal" &&
+					(spacing === "compact"
+						? "pl-0 pr-16 py-10 lg:px-16 lg:pt-16 lg:pb-8"
+						: "pl-0 pr-16 py-12 lg:p-16"),
 			)}
 		>
 			<a href={href || undefined} className="block w-full">
@@ -57,7 +66,14 @@ export default function LinkGridItem({
 					)}
 				>
 					{icon && (
-						<img className="w-20 opacity-64 h-auto" src={iconSrc} alt={label} />
+						<img
+							className={cx(
+								"h-auto opacity-64",
+								icon.startsWith("/") ? "w-auto" : "w-20",
+							)}
+							src={iconSrc}
+							alt={label}
+						/>
 					)}
 					<div className="flex items-center gap-8">
 						<h3
@@ -82,8 +98,9 @@ export default function LinkGridItem({
 				{description && (
 					<p
 						className={cx(
-							"opacity-65 duration-200 ease-quad-out group-hover:opacity-100 text-14 mt-8",
+							"opacity-65 duration-200 ease-quad-out group-hover:opacity-100 text-14",
 							variant === "horizontal" && "block",
+							spacing === "compact" ? "mt-6" : "mt-8",
 						)}
 					>
 						{description}

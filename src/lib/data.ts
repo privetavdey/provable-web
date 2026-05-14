@@ -136,35 +136,27 @@ export default {
 				gridClassName: "md:grid-cols-2",
 				sections: [
 					{
-						_type: "linkGrid",
-						heading: "Our Apps",
-						blurb: "Discover how Provable brings privacy to the world",
-						colSpan: 2,
-						links: [],
-					},
-					{
 						_type: "productCard",
 						heading: "Shield",
 						title: "Privacy first-hand",
 						blurb:
 							"Secure wallet for managing assets and interacting with Aleo",
 						href: "https://shield.app/",
-						background: "navigation/explorer-bg.webp",
-						image: "galileo/shield_navigation.png",
-						imageClassName: "right-27 top-32 w-[35%]",
-						iconClassName: "h-28 w-auto",
-						productIcon: "shield-logo-white",
+						background: "/shield-background.jpg",
+						image: "/shield-dropdown.png",
+						imageClassName: "right-24 bottom-0 w-[204.3px]",
+						productLogo: "/shield-logo.svg",
 					},
 					{
 						_type: "productCard",
 						heading: "Explorer",
 						title: "Navigate the blockchain",
-						blurb: "Let people stay in control of their data.",
+						blurb: "Let people stay in control\nof their data.",
 						href: "https://explorer.provable.com/",
-						background: "navigation/wallet-bg.webp",
-						image: "developer/developer_explorer_media.png",
-						imageClassName: "right-0 top-0 w-[80%] translate-x-[45%]",
-						productIcon: "explorer_white",
+						background: "/explorer-background.jpg",
+						image: "/explorer-dropdown.png",
+						imageClassName: "right-0 bottom-0 w-[221.4px]",
+						productLogo: "/explorer-logo.svg",
 					},
 				],
 			},
@@ -176,7 +168,7 @@ export default {
 					{
 						_type: "linkGrid",
 						heading: "Leo",
-						icon: "leo_logo",
+						icon: "/leo-logo.svg",
 						size: "small",
 						blurb: "A purpose-built language for ZK applications",
 						links: [
@@ -301,6 +293,8 @@ export default {
 					{
 						_type: "linkGrid",
 						heading: "Company",
+						hideHeader: true,
+						itemSpacing: "compact",
 						blurb: "Building the future of private technology",
 						links: [
 							{
