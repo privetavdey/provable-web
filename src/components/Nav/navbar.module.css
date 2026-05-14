@@ -1,3 +1,68 @@
 .curtain {
-	mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, transparent 100%);
+	height: calc(var(--nav-height) * 2);
+	--curtain-gradient-start: 1;
+	--curtain-gradient-mid: 0.88;
+	--curtain-gradient-end: 0.4;
+	background: linear-gradient(
+		to bottom,
+		rgba(246, 246, 246, var(--curtain-gradient-start)) 0%,
+		rgba(246, 246, 246, var(--curtain-gradient-mid)) 34%,
+		rgba(246, 246, 246, var(--curtain-gradient-end)) 68%,
+		rgba(246, 246, 246, 0) 100%
+	);
+	pointer-events: none;
+}
+
+.curtainHero {
+	--curtain-gradient-start: 0.08;
+	--curtain-gradient-mid: 0.0704;
+	--curtain-gradient-end: 0.032;
+}
+
+.curtainScrolled {
+	--curtain-gradient-start: 1;
+	--curtain-gradient-mid: 0.88;
+	--curtain-gradient-end: 0.4;
+}
+
+.curtain::before,
+.curtain::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	pointer-events: none;
+}
+
+.curtain::before {
+	-webkit-backdrop-filter: blur(28px);
+	backdrop-filter: blur(28px);
+	-webkit-mask-image: linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 1) 0%,
+		rgba(0, 0, 0, 0.75) 36%,
+		rgba(0, 0, 0, 0) 72%
+	);
+	mask-image: linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 1) 0%,
+		rgba(0, 0, 0, 0.75) 36%,
+		rgba(0, 0, 0, 0) 72%
+	);
+}
+
+.curtain::after {
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	-webkit-mask-image: linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 0) 18%,
+		rgba(0, 0, 0, 0.7) 54%,
+		rgba(0, 0, 0, 0) 100%
+	);
+	mask-image: linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 0) 18%,
+		rgba(0, 0, 0, 0.7) 54%,
+		rgba(0, 0, 0, 0) 100%
+	);
 }

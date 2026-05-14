@@ -27,6 +27,9 @@ interface NavLinkGridProps {
 	};
 }
 
+const getIconSrc = (icon: string) =>
+	icon.startsWith("/") ? icon : `/icons/${icon}.svg`;
+
 export default function NavLinkGrid({
 	heading,
 	icon,
@@ -57,16 +60,21 @@ export default function NavLinkGrid({
 						>
 							{icon ? (
 								<img
-									src={`/icons/${icon}.svg`}
+									src={getIconSrc(icon)}
 									alt={heading}
-									className="h-[15px] w-auto opacity-64"
+									className={cx(
+										"w-auto opacity-64",
+										icon.startsWith("/") ? "h-auto" : "h-[15px]",
+									)}
 								/>
 							) : (
 								<h3 className={cx("font-bold", !href && "opacity-64")}>
 									{heading}
 								</h3>
 							)}
-							{href && <ArrowRight className="size-20 opacity-50 duration-150 ease-quad-out group-hover:translate-x-2 group-hover:opacity-80" />}
+							{href && (
+								<ArrowRight className="size-20 opacity-50 duration-150 ease-quad-out group-hover:translate-x-2 group-hover:opacity-80" />
+							)}
 						</HeadingWrapper>
 					)}
 					{blurb && <p className="opacity-40 text-14 mt-4">{blurb}</p>}

@@ -4,6 +4,8 @@
 @import "../styles/fluid-type.css";
 @import "../styles/animations.css";
 
+@source "./style-guide";
+
 @theme inline {
 	--inset-shadow-sm: 0 0 32px rgba(255, 255, 255, 0.2) inset;
 	--inset-shadow-sm-color: rgba(255, 255, 255, 0.2);
@@ -169,6 +171,7 @@ body {
 	/* background: var(--background);
 	color: var(--foreground); */
 	font-family: var(--font-innovator-grotesk), Arial, Helvetica, sans-serif;
+	text-wrap: balance;
 }
 
 @utility grid-contain {
@@ -279,7 +282,7 @@ button {
 	font-weight: 500;
 	color: rgba(7, 5, 4, 0.8);
 	overflow-wrap: break-word;
-	text-wrap: pretty;
+	text-wrap: balance;
 
 	& > * + * {
 		margin-top: 2.4rem;

@@ -66,7 +66,7 @@ export default function MobileNavPanel({
 	return (
 		<div
 			ref={panelRef}
-			className="rounded-t-md lg:!hidden justify-between flex flex-col lg:absolute top-[calc(var(--nav-height)+1.6rem)] h-[calc(100lvh-var(--nav-height))] left-0 pb-16 lg:left-margin-1 lg:right-margin-1 overflow-y-auto z-10 backdrop-blur-[32px] bg-white/80 shadow-glass-bright lg:right-auto right-0"
+			className="absolute top-[var(--nav-height)] left-0 right-0 z-40 rounded-t-md lg:!hidden justify-between flex flex-col h-[calc(100lvh-var(--nav-height))] pb-16 overflow-y-auto backdrop-blur-[32px] bg-white/80 shadow-glass-bright"
 			style={{ display: "none" }}
 		>
 			<div>

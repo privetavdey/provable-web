@@ -1,4 +1,4 @@
-import { contentfulFetch } from "./contentful";
+import { contentfulFetch, isContentfulConfigured } from "./contentful";
 
 interface ContentfulAsset {
 	sys: { id: string };
@@ -36,6 +36,16 @@ interface ContentfulResponse {
 		Asset?: ContentfulAsset[];
 		Entry?: ContentfulEntry[];
 	};
+}
+
+async function fetchBlogEntries(
+	params: Record<string, string>,
+): Promise<ContentfulResponse> {
+	if (!isContentfulConfigured()) {
+		return { total: 0, items: [] };
+	}
+
+	return contentfulFetch<ContentfulResponse>("/entries", params);
 }
 
 function resolveAssetUrl(
@@ -181,7 +191,7 @@ export interface BlogPost {
 }
 
 export async function getLatestPosts(limit = 5): Promise<ArticleData[]> {
-	const data = await contentfulFetch<ContentfulResponse>("/entries", {
+	const data = await fetchBlogEntries({
 		content_type: "pageBlogPost",
 		order: "-fields.publishedDate",
 		limit: String(limit),
@@ -226,7 +236,7 @@ export async function getLatestPost(): Promise<FeaturedArticleData | null> {
 }
 
 export async function getAllPosts(): Promise<ArticleData[]> {
-	const data = await contentfulFetch<ContentfulResponse>("/entries", {
+	const data = await fetchBlogEntries({
 		content_type: "pageBlogPost",
 		order: "-fields.publishedDate",
 		limit: "100",
@@ -258,7 +268,7 @@ export async function getAllPosts(): Promise<ArticleData[]> {
 }
 
 export async function getPost(slug: string): Promise<BlogPost | null> {
-	const data = await contentfulFetch<ContentfulResponse>("/entries", {
+	const data = await fetchBlogEntries({
 		content_type: "pageBlogPost",
 		"fields.slug": slug,
 		limit: "1",
@@ -295,7 +305,7 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
 }
 
 export async function getPostSlugs(): Promise<string[]> {
-	const data = await contentfulFetch<ContentfulResponse>("/entries", {
+	const data = await fetchBlogEntries({
 		content_type: "pageBlogPost",
 		select: "fields.slug",
 		limit: "100",

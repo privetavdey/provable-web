@@ -16,12 +16,16 @@ export default function LinkGridItem({
 	label: string;
 	href: string;
 	description: string;
-	icon: string;
+	icon?: string;
 	variant: "vertical" | "horizontal";
 	disableStagger?: boolean;
 	disableAnimation?: boolean;
 }) {
-	const iconSrc = `/icons/${icon}.svg`;
+	const iconSrc = icon
+		? icon.startsWith("/")
+			? icon
+			: `/icons/${icon}.svg`
+		: undefined;
 
 	const { ref } = useAnimateAlpha({
 		disabled: disableAnimation,
@@ -57,7 +61,14 @@ export default function LinkGridItem({
 					)}
 				>
 					{icon && (
-						<img className="w-20 opacity-64 h-auto" src={iconSrc} alt={label} />
+						<img
+							className={cx(
+								"h-auto opacity-64",
+								icon.startsWith("/") ? "w-auto" : "w-20",
+							)}
+							src={iconSrc}
+							alt={label}
+						/>
 					)}
 					<div className="flex items-center gap-8">
 						<h3
